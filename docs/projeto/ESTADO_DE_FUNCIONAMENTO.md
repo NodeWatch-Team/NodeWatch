@@ -1,0 +1,162 @@
+# Estado de funcionamento do NodeWatch
+
+O que funciona hoje, como isso foi verificado e o que ainda não foi verificado. Este é o retrato a conferir antes
+de documentar, apresentar ou mudar o sistema.
+
+**Atualizado em 07/12/2026.** Diagnóstico feito na branch `Modelagem-RN`, a partir do commit `a5f010b`, no Windows 11
+com Python 3.15.2. Repita a verificação (seção 5) a cada semestre, antes de cada entrega e quando o sistema mudar.
+
+| status | significado |
+|---|---|
+| **Funciona** | Executado de ponta a ponta nesta data, com o resultado esperado |
+| **Funciona com ressalva** | Funciona, mas tem um defeito pequeno registrado no ROADMAP |
+| **Quebrado** | Não faz o que deveria (nenhum item hoje) |
+| **Não verificado** | Não foi possível executar nesta data; o motivo e o que cobre a lacuna estão na tabela |
+
+## 1. Resumo
+
+- **Tudo o que o analista usa funciona.** Envio, validação, análise, Visão geral, Investigação com grafo,
+  Transações, Detalhes, Operação e Assistente no modo local foram executados no ambiente de teste e no servidor
+  real.
+- **Suíte automatizada verde**: 319 testes no início do diagnóstico, com cobertura de 87% das linhas de `src/` e
+  `scripts/`. Os testes de documentação criados depois somam ao total (veja o selo do README).
+- **Três defeitos achados e corrigidos** no mesmo dia: o script de imagens do site regredia capturas, as docstrings
+  citavam scripts removidos e o banner do servidor e o inicializador falavam em "fraude" (seção 4).
+- **Não verificado**: Sentinel AI com chave real, Linux e macOS, leitor de tela, treino com o HI-Small real e
+  `iniciar.bat` por duplo clique.
+
+## 2. Funcionalidades
+
+| área | funcionalidade | status | como foi verificado | evidência |
+|---|---|---|---|---|
+| Servidor | Sobe em `127.0.0.1:5000`, instala e confere o modelo | Funciona | `python src/servidor.py` | `[OK] Modelo de ML pronto: lavagem-20261102T083253Z (já instalado)` |
+| Servidor | `/health` | Funciona | Chamada HTTP | 200, provedor `gemini`, `apiKeyConfigured: false` |
+| Segurança | Só host local e mesma origem | Funciona | Testes | `test_sessao_e_acesso.py` (17 testes) |
+| Sessão | Abrir, pulso de 15 s, expirar em 150 s, encerrar | Funciona | API ponta a ponta + testes | Política lida em `/sessao`; `test_pulso_renova_e_a_sessao_expira_sem_ele` |
+| Datasets | CSV com erros recusado com explicação | Funciona | API ponta a ponta | Status `invalido`, problemas com coluna, linha, valor e correção |
+| Datasets | CSV em português com linhas recusadas | Funciona | API ponta a ponta | `transacoes_inventadas.csv`: 15 lidas, 12 válidas, 3 recusadas (de propósito, para o tutorial) |
+| Datasets | ZIP no formato IBM | Funciona | API ponta a ponta | Válido; análise concluída com 2 pontuadas |
+| Datasets | Datasets do servidor | Funciona | Servidor real | Os dois exemplos de `dados/exemplos/` aparecem na lista |
+| Análise | Análise completa com rótulo | Funciona | Navegador, ambiente de teste | 5.000 pontuadas, 143 alertas, precisão 6,3% e recall 15,5% do arquivo, 3,7 s (1.352 tx/s; 2.095 tx/s só a pontuação) |
+| Análise | Sem rótulo, métricas do arquivo indisponíveis | Funciona | API ponta a ponta | "Este dataset não tem rótulo de lavagem." |
+| Análise | Assumir por outra aba e cancelar | Funciona | API ponta a ponta (200 mil linhas) | Status `cancelada`, parcial de 20.005 de 200.000 |
+| Visão geral | Leitura do recorte, faixas, contas, formatos | Funciona | Navegador | 4.873 de 5.000 no recorte (valor mínimo 1 tira 127); faixas 4.432 / 298 / 143 |
+| Investigação | Contas prioritárias | Funciona com ressalva | Navegador em 1280 px | O ID da conta quebra em 3 linhas na lista (R26) |
+| Investigação | Grafo da conta em foco | Funciona | Navegador | 2 saltos, "30 de 486 contas · 60 de 3.196 arestas", agrupar, valores, ordem no tempo |
+| Transações | Tabela, ordenação, colunas, paginação | Funciona | Navegador | 4.873 registros, 98 páginas, 8 de 16 colunas |
+| Transações | Detalhe da transação | Funciona com ressalva | Navegador | Previsão, origem e destino, motivos; ainda mostra "sugestão de recusa ou bloqueio" na faixa (R01) |
+| Detalhes | Score e metodologia, Legenda | Funciona | Navegador | 5 blocos em cada aba |
+| Operação | Desempenho, logs do sistema e de ML, métricas oficiais | Funciona | Navegador | RAM e CPU a cada 3 s; latências por operação |
+| Assistente | Modo local | Funciona com ressalva | Navegador | Mostra o que vai junto; responde com os números da análise. Pergunta com duas intenções recebe resposta a uma só (R28) |
+| Assistente | Verificar conexão sem chave | Funciona | API ponta a ponta | Estado `nao_configurado`, categoria `sem_chave`, ação "Defina GEMINI_API_KEY…" |
+| Assistente | Sentinel AI com chave real (Gemini e Anthropic) | Não verificado | Sem chave nesta data | Erros e montagem do contexto cobertos por `test_sentinel_erros.py` e `test_assistente_sentinel.py` (R09) |
+| Modelo | Provisionamento e SHA-256 | Funciona | `python -m src.ml.provisionamento --sem-download` | OK; download pela `URL_PADRAO` conferido em 07/12/2026 (R02) |
+| Treino (CLI) | Ajuda, `tarefas`, `prever` | Funciona | Linha de comando | `tarefas`: "lavagem: treinada"; `prever` no exemplo IBM: 2 previsões |
+| Treino (CLI) | `auditar`, `treinar`, `avaliar` com o HI-Small | Não verificado | Precisa do HI-Small e do `ml_config.local.toml` | Cobertos por `test_treino_cli.py` com dados sintéticos |
+| Scripts | `scripts/gerar_exemplos.py` | Funciona | Execução | Arquivos idênticos aos versionados |
+| Scripts | `scripts/site/preparar_imagens.py` | Funciona (corrigido) | Execução + teste | Corrigido em `8e5741b`; `test_imagens_do_site.py` |
+| Scripts | `scripts/docs/gerar_pdf.py` | Funciona | Execução | Manual com 33 páginas e apresentação com 19, com todas as figuras |
+| Inicialização | `iniciar.sh` | Funciona com ressalva | `bash -n` (sintaxe) | Não executado em Linux nem macOS (R30) |
+| Inicialização | `iniciar.bat` | Não verificado | Abre o navegador e prende o terminal | As etapas (.venv, pip, provisionamento, servidor, `/api/painel/estado`) são cobertas por `test_rotas_e_inicio.py`; falta o duplo clique (R30) |
+| Site | 7 seções e 3 demonstrações | Funciona | Navegador | Sem erros no console |
+| CI | GitHub Actions | Não verificado | Só roda depois do push | YAML válido; matriz Windows com Python 3.14 e 3.15 |
+| Acessibilidade | Leitor de tela, `forced-colors`, movimento reduzido | Não verificado | Precisa de NVDA ou Narrador | R10 |
+
+## 3. Testes e cobertura
+
+**Testes por área** (no início do diagnóstico, 319 no total):
+
+| pasta | arquivos e quantidade |
+|---|---|
+| `testes/ml/` (72) | financeiro 8, formatos e resultados 8, HI-Large 15, incremental 10, inferência determinística 3, provisionamento 17, referência financeira 9, CLI de treino 2 |
+| `testes/painel/` (247) | ambiente de teste 5, API 13, armazenamento 42, assistente e Sentinel 13, datasets 23, exibição 6, revisão da interface 8, log da análise 25, ordem, valor e score 15, pipeline 17, rotas e início 18, score 23, erros do Sentinel 22, sessão e acesso 17 |
+| `testes/documentacao/` (criada em 07/12/2026) | links e caminhos citados nos `.md`, imagens do site, termos proibidos de comunicação (RN-C03) |
+
+**Cobertura de linhas** (`src/` e `scripts/`, 87% de 5.032 linhas):
+
+| faixa | módulos |
+|---|---|
+| 100% | `formatos`, `resultados_oficiais`, `score` |
+| 94% a 99% | `preparacao` 99, `incremental` 96, `armazenamento` 96, `config` 96, `serializacao` 96, `pipeline` 95, `avaliacao` 95, `api` 94, `datasets` 94, `sessoes` 94, `seguranca_local` 94 |
+| 83% a 93% | `tipologias` 93, `relatorio` 91, `contexto_sentinel` 90, `util` 88, `modelos` 87, `ingestao` 84, `sentinel_ia` 84, `experimentos` 84, `provisionamento` 83 |
+| abaixo de 80% | `tempo` 80, `cli` 79, `sistema` 77, `assistente` 72, `servidor` 69, `previsao` 69, `ambiente_teste` 66, `auditoria` 53, `esquemas` 41 |
+| 0% nos testes, verificados rodando | `modelo_ativo` (só roda no servidor real), `gerar_exemplos` |
+
+Os testes mais lentos são os de concorrência do log da análise (cerca de 10 s), a escrita atômica do pipeline (8 s)
+e o estado incremental (7 s). A suíte inteira leva cerca de 2 minutos.
+
+## 4. Defeitos e pendências
+
+**Corrigidos em 07/12/2026** (branch `Modelagem-RN`):
+
+| defeito | correção |
+|---|---|
+| `preparar_imagens.py` trocava as capturas atuais do site pelas antigas e gerava uma imagem que o site não usa | `8e5741b`: capturas atuais copiadas sem mudança; teste `test_imagens_do_site.py` |
+| Docstrings citavam o script de eventos removido, o "processamento de eventos" e a pasta antiga dos scripts do HI-Large | `de7314b` |
+| Banner do servidor ("Análise de Fraudes") e inicializador ("FRAUD DETECTION") contrariavam RN-C03 | `694db74`; teste `test_comunicacao.py` |
+
+**Pendentes** (no [ROADMAP](ROADMAP.md)):
+
+| item | o quê |
+|---|---|
+| R01 | Texto das faixas no detalhe da transação ("sugestão de recusa ou bloqueio") |
+| R09 | Sentinel AI com chave real |
+| R10 | Acessibilidade com leitor de tela |
+| R26 | ID da conta quebra em 3 linhas na lista de contas prioritárias em 1280 px |
+| R27 | Capturas antigas: `tela-dataset` e `tela-grafo` do site e as capturas de reserva da apresentação |
+| R28 | Assistente local responde só uma intenção por pergunta |
+| R29 | Diários das Sprints de LFA com o nome do Scrum Master por preencher (só os autores decidem) |
+| R30 | `iniciar.bat` por duplo clique e `iniciar.sh` em Linux ou macOS |
+
+## 5. Como repetir a verificação
+
+**1. Suíte e cobertura**
+
+```powershell
+.venv\Scripts\python.exe -m pytest -q --durations=15
+.venv\Scripts\python.exe -m compileall -q src scripts pesquisa testes
+```
+
+Para a cobertura, instale o `coverage` fora do `.venv` (por exemplo, com `pip install --target <pasta> coverage`
+e `PYTHONPATH=<pasta>`) e rode `python -m coverage run --source=src,scripts -m pytest -q` seguido de
+`python -m coverage report`.
+
+**2. Ambiente de teste** (porta 5001, pasta `artefatos_teste/`, não mexe em `artefatos_ml/`):
+
+```powershell
+.venv\Scripts\python.exe scripts/ambiente_teste.py --porta 5001
+```
+
+Roteiro no navegador:
+1. Enviar um CSV com erro e ver os problemas.
+2. Validar e analisar um dataset rotulado.
+3. Percorrer Visão geral, Investigação (contas e grafo), Transações (filtro, ordenação, página, detalhe) e Detalhes.
+4. Abrir a gaveta Operação.
+5. Perguntar ao Assistente no modo local.
+6. Iniciar uma análise grande, assumir por outra aba e cancelar.
+7. Conferir o console do navegador.
+
+**3. Servidor real e modelo**
+
+```powershell
+.venv\Scripts\python.exe -m src.ml.provisionamento --sem-download
+.venv\Scripts\python.exe src/servidor.py
+```
+
+**4. Linha de comando e scripts**
+
+```powershell
+.venv\Scripts\python.exe -m src.treino.cli tarefas
+.venv\Scripts\python.exe -m src.treino.cli prever --help
+.venv\Scripts\python.exe scripts/gerar_exemplos.py
+git status --short dados/exemplos
+```
+
+**5. O que fica para a equipe**
+- Sentinel AI com chave real (R09).
+- Leitor de tela (R10).
+- `iniciar.bat` por duplo clique e `iniciar.sh` fora do Windows (R30).
+- Treino com o HI-Small.
+
+Registre o resultado atualizando este documento: troque a data, ajuste a matriz e mova os itens resolvidos para
+"Corrigidos".

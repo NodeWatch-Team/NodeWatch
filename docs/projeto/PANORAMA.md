@@ -2,7 +2,9 @@
 
 > **Nota (07/12/2026).** Depois deste retrato, `docs/` foi reorganizada (decisão 0002): manual, painel,
 > Sentinel AI e inicializador foram para `docs/guias/`, a apresentação e o site para `docs/apresentacao/`, e
-> capturas e marca para `docs/img/`. Os caminhos citados aqui já são os novos; os fatos não mudaram.
+> capturas e marca para `docs/img/`. O catálogo de regras de negócio passou a ser a seção 9 de
+> `docs/DOCUMENTO_PRINCIPAL.md`, com os mesmos identificadores. Os caminhos citados aqui já são os novos; os fatos
+> não mudaram.
 
 Foto do projeto em **07/12/2026**, tirada da `main` no commit `5453187` (18/11/2026; nenhum commit depois disso).
 Serve para saber o que existe, em que situação está, o que deve ficar como está e o que precisa de revisão.
@@ -12,7 +14,7 @@ Serve para saber o que existe, em que situação está, o que deve ficar como es
 | **Verificado agora** | Executado em 07/12/2026 para este documento. |
 | **Documentado** | Lido na documentação ou no código, sem executar de novo. |
 
-Regras de negócio: [`REGRAS_DE_NEGOCIO.md`](REGRAS_DE_NEGOCIO.md). Escopo e como propor mudanças:
+Regras de negócio: [`DOCUMENTO_PRINCIPAL.md`, seção 9](../DOCUMENTO_PRINCIPAL.md#9-regras-de-negócio). Escopo e como propor mudanças:
 [`ESCOPO_E_DIRETRIZES.md`](ESCOPO_E_DIRETRIZES.md). Trabalho futuro: [`ROADMAP.md`](ROADMAP.md).
 
 ---

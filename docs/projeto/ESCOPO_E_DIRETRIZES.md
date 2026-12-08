@@ -3,7 +3,7 @@
 Versão 1.0, de **07/12/2026**. Define o que o NodeWatch é, o que ele não é, os princípios que orientam as escolhas
 e o caminho para propor uma adição sem tirar o projeto do rumo.
 
-Estado atual: [`PANORAMA.md`](PANORAMA.md). Regras que o sistema cumpre: [`REGRAS_DE_NEGOCIO.md`](REGRAS_DE_NEGOCIO.md).
+Estado atual: [`PANORAMA.md`](PANORAMA.md). Regras que o sistema cumpre: [`DOCUMENTO_PRINCIPAL.md`, seção 9](../DOCUMENTO_PRINCIPAL.md#9-regras-de-negócio).
 Trabalho futuro já classificado: [`ROADMAP.md`](ROADMAP.md).
 
 ---
@@ -105,7 +105,7 @@ Responda, nesta ordem. A primeira resposta que leva a uma classe decide.
 | Classe | O que é | O que precisa |
 |---|---|---|
 | **A · Manutenção** | Correção que deixa o sistema mais fiel às regras | Commit com teste (quando há código) e documentos do mapa de impacto |
-| **B · Evolução dentro do escopo** | Função nova que respeita todas as regras | Descrição curta no PR: qual diretriz atende, quais regras toca, como foi testada. Regra nova, se houver, entra em `REGRAS_DE_NEGOCIO.md` |
+| **B · Evolução dentro do escopo** | Função nova que respeita todas as regras | Descrição curta no PR: qual diretriz atende, quais regras toca, como foi testada. Regra nova, se houver, entra na seção 9 do `DOCUMENTO_PRINCIPAL.md` |
 | **C · Muda regra ou escopo** | Altera uma regra de negócio, o modelo ou o que sai da máquina | **Decisão registrada antes do código** (4.2), aprovada pela equipe; depois a regra é atualizada com nota datada |
 | **D · Fora do escopo** | Contraria a missão ou uma regra central | Não entra. Se a ideia tiver valor, registre-a no `ROADMAP.md`, seção 5, com o motivo |
 
@@ -145,10 +145,23 @@ Como voltar atrás.
 ### 4.3 Depois da decisão
 
 1. Implemente com teste para cada regra nova ou alterada.
-2. Atualize `REGRAS_DE_NEGOCIO.md` (nota datada no topo; regra antiga riscada, nova com `-v2`).
+2. Atualize o catálogo de regras (seção 9 do `DOCUMENTO_PRINCIPAL.md`), como diz a seção 4.4.
 3. Atualize os documentos da seção 5.
 4. Atualize o `PANORAMA.md` quando o estado do sistema mudar (componente novo, removido ou número de referência).
 5. Rode a suíte inteira e use o checklist da seção 6.
+
+### 4.4 Mudar, acrescentar ou revogar uma regra
+
+O catálogo de regras é a seção 9 do [`DOCUMENTO_PRINCIPAL.md`](../DOCUMENTO_PRINCIPAL.md#9-regras-de-negócio)
+(até 07/12/2026 ficava em `REGRAS_DE_NEGOCIO.md`, nesta pasta). Cada regra tem um identificador estável:
+`RN-` + categoria + número.
+
+- **Mudar:** registre a decisão em `docs/decisoes/` (seção 4.2) e acrescente uma nota datada no topo da seção 9,
+  dizendo qual regra mudou e por qual decisão. Não apague o texto original: marque a regra antiga como
+  ~~substituída~~ e escreva a nova logo abaixo, com o mesmo identificador seguido de `-v2`.
+- **Acrescentar:** use o próximo número livre da categoria. Um identificador nunca é reaproveitado. Diga onde a
+  regra está no código e qual teste a garante; sem teste, escreva "sem teste".
+- **Revogar:** risque a regra e diga a data e a decisão. Ela continua na tabela.
 
 ## 5. Mapa de impacto: se mudar isto, confira aquilo
 
@@ -157,15 +170,16 @@ Como voltar atrás.
 | **Lista ou número de atributos** | `src/ml/preparacao.py` e `src/ml/incremental.py` juntos (e `VERSAO_ESTADO`); `testes/ml/referencia_financeira.py`; retreino e os três arquivos de `modelos/`; `src/sentinel_ia.py` e `src/painel/contexto_sentinel.py` (citam "49"); README; manual (6.3, 8); apresentação; site (`index.html`, `site-assets/js/artigo.js`); `docs/ml/`; `docs/img/arquitetura.svg`. Procure com `git grep -nE "49 (atributos|colunas)"` (os registros de `docs/academico/` e de `pesquisa/` não mudam) |
 | **Modelo ou limiar** | `modelos/` (modelo, manifesto, metadados, `resultados/`) com `--preparar-distribuicao`; números do README, do manual (8.3, 13), do painel (`docs/guias/PAINEL_ANALISTA.md`), da apresentação e do site (inclusive a fórmula com 0,0910 em `index.html`); `docs/ml/RELATORIO_ML.md` |
 | **Escala, faixas ou textos do score** | `src/painel/score.py`; `testes/painel/test_score.py` e `test_ordem_valor_score.py`; vista Detalhes (`painel-secoes.js`); simulador do site (`artigo.js`); `PROMPT_PAINEL`; README; manual 8.4; `PAINEL_ANALISTA.md` |
-| **Motivos verificáveis** | `preparacao.py` (`motivos`), `previsao.py`; manual 6.6; RFC não muda (é registro); `REGRAS_DE_NEGOCIO.md` RN-S05 |
+| **Motivos verificáveis** | `preparacao.py` (`motivos`), `previsao.py`; manual 6.6; RFC não muda (é registro); `DOCUMENTO_PRINCIPAL.md` seção 8 e RN-S05 |
 | **Formato de entrada ou validação** | `src/ml/formatos.py`, `src/painel/datasets.py`, `src/ml/esquemas.py`; `python -m src.treino.cli documentar` (dicionário e esquemas); `python scripts/gerar_exemplos.py`; README ("Formato de entrada"); manual 9; `PAINEL_ANALISTA.md` (Datasets) |
-| **Rotas da API** | `src/painel/api.py`; tabela "API" de `PAINEL_ANALISTA.md`; `testes/painel/test_api_painel.py` e `test_rotas_e_inicio.py` |
+| **Rotas da API** | `src/painel/api.py`; seção 6 do `DOCUMENTO_PRINCIPAL.md`; tabela "API" de `PAINEL_ANALISTA.md`; `testes/painel/test_api_painel.py` e `test_rotas_e_inicio.py` |
 | **Telas ou capturas** | `docs/img/capturas/`; depois `python scripts/site/preparar_imagens.py` (regenera `site-assets/img/`); `docs/img/` do README; `test_interface_revisao.py` e `test_exibicao.py` |
 | **Assistente ou prompt** | `src/sentinel_ia.py`, `src/painel/assistente.py`, `contexto_sentinel.py`; `docs/guias/SENTINEL_AI.md`; seção do assistente em `PAINEL_ANALISTA.md`; `test_assistente_sentinel.py`, `test_sentinel_erros.py` |
 | **Inicializadores** | `iniciar.bat`, `iniciar.sh` (LF), `scripts/iniciar_nodewatch.ps1`; `docs/guias/INICIALIZADOR_WINDOWS.md`; `test_rotas_e_inicio.py` |
 | **Equipe, grupo ou endereços oficiais** | README, ficha do site (`index.html`), capas do manual e da apresentação e seus PDFs, `src/ml/provisionamento.py` e `modelos/MANIFESTO_MODELO.json` (endereço de download). `docs/academico/` não muda |
 | **Manual ou apresentação (`.md`)** | Gerar o PDF de novo: `python scripts/docs/gerar_pdf.py` (com `--fonte` para a apresentação) |
-| **Uma regra de negócio** | Decisão em `docs/decisoes/`; nota datada em `REGRAS_DE_NEGOCIO.md`; `PANORAMA.md` se o estado mudou |
+| **Uma regra de negócio** | Decisão em `docs/decisoes/`; nota datada na seção 9 do `DOCUMENTO_PRINCIPAL.md`; `PANORAMA.md` se o estado mudou |
+| **Arquitetura, fluxos, telas, dados, configuração ou pastas** | A seção correspondente do `docs/DOCUMENTO_PRINCIPAL.md` (3 a 12) e, se o que funciona mudou, `docs/projeto/ESTADO_DE_FUNCIONAMENTO.md` |
 
 ## 6. Checklist antes do commit
 
