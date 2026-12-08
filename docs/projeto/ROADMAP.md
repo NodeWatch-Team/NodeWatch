@@ -1,0 +1,89 @@
+# Roadmap do NodeWatch
+
+Versão 1.0, de **07/12/2026**. Lista o que pode ser feito a partir do estado descrito em
+[`PANORAMA.md`](PANORAMA.md), já classificado pelo filtro de escopo de
+[`ESCOPO_E_DIRETRIZES.md`](ESCOPO_E_DIRETRIZES.md) (seção 4.1).
+
+| Classe | Significado | O que precisa antes do código |
+|---|---|---|
+| **A** | Manutenção: deixa o sistema mais fiel às regras | Nada além do teste e dos documentos |
+| **B** | Evolução dentro do escopo, sem mudar regra | Descrição no PR |
+| **C** | Muda uma regra, o modelo ou o que sai da máquina | Decisão registrada em `docs/decisoes/` |
+| **D** | Fora do escopo | Não entra; fica registrado com o motivo |
+
+**Como usar.** Ao pegar um item, ponha seu nome na coluna "Responsável" e a data. Ao terminar, risque a linha e diga
+o commit. Item novo entra no horizonte certo, com a classe e as regras afetadas.
+
+---
+
+## 1. Agora: manutenção e coerência (classe A, salvo indicação)
+
+Corrigem as divergências V1 a V12 do panorama. Baixo risco, sem mudar o comportamento acordado.
+
+| ID | Item | Origem | Regras | Classe | Responsável |
+|---|---|---|---|---|---|
+| R01 | Decidir o texto das faixas: tirar "aprovação automática" e "recusa ou bloqueio" ou justificar mantê-los | V1; RFC, "pontos para validação humana" | RN-P01, RN-S03 | **C** (texto visível de uma regra central) | |
+| R02 | Trocar o endereço de download do modelo para o repositório oficial | V2 | RN-M06 | A | |
+| R03 | Deixar claro "Grupo 4 (Teoria dos Grafos) e Grupo 1 (LFA)" no README e no site | V3 | RN-C | A | |
+| R04 | Corrigir as capas do manual e da apresentação (quatro integrantes) e gerar os PDFs de novo | V4 | RN-C | A | |
+| R05 | Atualizar `docs/ui/PAINEL_ANALISTA.md` (contagem de testes, menção a eventos, limitação dos PDFs) e `docs/site/README.md` (fonte "49 e 21", estrutura em 7 blocos) | V5, V6 | RN-C02 | A | |
+| R06 | Corrigir a ajuda local sobre a Legenda, que hoje fica em Detalhes | V7 | RN-A04 | A | |
+| R07 | Fixar as versões principais de `requirements.txt`; documentar `SENTINEL_MODEL` e `ANTHROPIC_API_KEY` no `.env.example`; conferir o modelo padrão da Anthropic | V8, V9 | RN-A02, RN-O06 | A | |
+| R08 | Integração contínua: GitHub Actions rodando `python -m pytest -q` a cada push e PR | V12 | RN-O06 | A | |
+| R09 | Confirmar o Sentinel AI com chave real (Gemini) depois da revisão do prompt de 17/11/2026 e registrar a data | Manual 14.4 | RN-A02 a RN-A05 | A | |
+| R10 | Ouvir o painel com um leitor de tela (NVDA ou Narrador) e testar `forced-colors` e `prefers-reduced-motion` no navegador | `PAINEL_ANALISTA.md`, Limitações | D10 | A | |
+
+## 2. Próximo: evoluções dentro do escopo (classe B)
+
+Não mudam nenhuma regra. Cada uma precisa de teste e dos documentos do mapa de impacto.
+
+| ID | Item | Por que ajuda o analista | Cuidados | Responsável |
+|---|---|---|---|---|
+| R11 | Exportar o recorte atual (tabela filtrada) em CSV | Levar a fila para o caso de investigação | Exportar só o que a tela já mostra; manter o rótulo oculto enquanto `EXIBIR.rotulo = false` (RN-S08); sem somar moedas (RN-I02) | |
+| R12 | Notas do analista por transação ou conta, guardadas no SQLite da análise | Registrar o que já foi conferido | A nota é do analista, nunca entra no modelo (RN-M01, RN-M02); não vai ao Sentinel AI sem autorização (RN-A02) | |
+| R13 | Comparar duas análises do histórico (mesma versão de modelo) | Ver o que mudou entre períodos | Só com o mesmo limiar (RN-S04); avisar quando as versões diferem | |
+| R14 | Tema claro | Uso em sala e impressão | Precisa de variante da logo para fundo claro; sem biblioteca nova (RN-O05) | |
+
+Estas ideias ainda **não foram pedidas** por ninguém: estão aqui como exemplos do que cabe no escopo. Só entram se a
+equipe quiser.
+
+## 3. Depois: exigem decisão registrada (classe C)
+
+Vêm dos trabalhos futuros já documentados no manual (13.7), no RFC (seção 12), na Sprint 4 (5.3) e na decisão 0001
+(4.7). Cada um precisa de uma decisão em `docs/decisoes/` antes do código, e os que mexem no modelo seguem RN-M08 e
+RN-M11.
+
+| ID | Item | Regras afetadas | Pré-requisito | Valor esperado |
+|---|---|---|---|---|
+| R15 | **Histórico anterior ao arquivo** no painel (o estado incremental já tem carga inicial e a linha de comando já aceita `--historico`) | RN-M05 | Definir de onde vem o histórico e como o analista o escolhe sem rota que aceite caminho (RN-D08) | Alto: reduz o `historico_incompleto` (no LI-Small, 41% das transações; recall 0,084 contra 0,242) |
+| R16 | Medir candidatos congelados pela validação num **período novo** (ex.: HI-Medium), incluindo o XGBoost | RN-M08, RN-M11 | Dados do período novo; XGBoost como dependência só se vencer | Alto: única forma de trocar o modelo com evidência |
+| R17 | Escolher o limiar por **custo de erro ou capacidade de investigação** em vez do máximo F1 | RN-S02 (o 701 continua sendo o limiar; o bruto muda) | Custos ou capacidade fornecidos por alguém da área | Médio |
+| R18 | **Calibrar** o valor bruto (isotônica ou Platt na validação), mantendo o corte em 701 | RN-S01, RN-S04 | Medir se a leitura das faixas melhora | Médio |
+| R19 | **Rever os limites dos motivos** dominados por poucas contas (19.667 e 14.230) | RN-S05 | Proposta de limites e medição de quantos alertas ganham motivo | Médio |
+| R20 | Atributos de grafo ainda não medidos (ciclo de 3 saltos com janela, grau distinto em janela), com várias sementes | RN-M03, RN-M04 | Experimento em `pesquisa/atributos_grafo/`; só vai para `src/` com ganho (D2) | Incerto: o último experimento não teve ganho |
+| R21 | Reduzir o **viés de ACH** (≈ 87% da lavagem do treino) e investigar os positivos sem padrão (recall 0,02) | RN-M08 | Pesquisa em `pesquisa/` | Alto, mas incerto |
+| R22 | Manter scores **comparáveis entre versões** do modelo | RN-S04 | Definir a regra de comparação | Médio |
+| R23 | **Explicação por transação** (contribuição de atributos) | RN-S05, RN-A04, RN-O05 se trouxer biblioteca | Medir custo por bloco; deixar claro que é aproximação | Médio |
+| R24 | **Fonte ao vivo** de transações (fila ou streaming) em vez de arquivo | RN-P04, RN-E01, RN-E02 | Redesenho da sessão e da execução | Baixo para o objetivo acadêmico |
+| R25 | **Avaliação em dados reais** | RN-C01, RN-D11 | Acesso legal a dados, anonimização | Alto, fora do alcance atual |
+
+## 4. Ordem sugerida
+
+1. **R01** primeiro: é a única divergência que contradiz a regra central do projeto, e o texto aparece na tela.
+2. **R02 a R08** num bloco de manutenção (podem ir em commits separados, um por item).
+3. **R09 e R10**: verificações que só pedem tempo de uma pessoa.
+4. Depois, a equipe escolhe entre **R15** (maior ganho para o analista sem trocar o modelo) e **R16** (base para
+   qualquer troca de modelo).
+
+## 5. Fora do escopo (classe D): já avaliado, não reabrir sem decisão
+
+| Ideia | Por que não | Onde foi decidido |
+|---|---|---|
+| Bloquear, aprovar ou recusar transações; integrar com banco | O sistema prioriza; a decisão é humana (RN-P01) | README, RFC 4, site bloco 6 |
+| Retreinar pela interface | Inferência reproduzível (RN-M01) | RFC 4 |
+| Usar rótulo ou tipologias como atributo | Vazamento (RN-M02) | RFC 4.3, manual 8.7 |
+| DFS, Kosaraju ou centralidade no score ou no painel; busca global de ciclos | Implementado, medido e descartado: AP +0,003, precisão −2,5 p.p.; nenhuma lavagem nova nas 60 contas medidas | [Decisão 0001](../decisoes/0001-grafos-e-ml.md) |
+| Telemetria de rede e fusão rede-transação | Outro problema, sem chave comum nem sobreposição temporal | Decisão 0001; removido em 17/11/2026 |
+| Score por conta | Número sem validação (RN-S06) | `armazenamento.py` (`REGRA_CONTAS`) |
+| Servidor em rede, multiusuário, produção | Sem autenticação; segurança por ser local (RN-O01) | `PAINEL_ANALISTA.md`, Acesso local |
+| Detectar fraude em geral | Outro problema e outros dados (RN-P03) | Manual 1.2 |

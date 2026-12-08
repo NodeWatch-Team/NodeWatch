@@ -166,6 +166,7 @@ NodeWatch/
 | treinar, avaliar ou entender o modelo | [`docs/ml/README.md`](docs/ml/README.md) e [`docs/ml/RELATORIO_ML.md`](docs/ml/RELATORIO_ML.md) |
 | saber como o modelo chega à máquina | [`modelos/README.md`](modelos/README.md) |
 | entender por que o modelo usa só grafo de 1 salto | [`docs/decisoes/0001-grafos-e-ml.md`](docs/decisoes/0001-grafos-e-ml.md) |
+| conhecer o escopo, as regras de negócio e como propor uma mudança | [`docs/projeto/README.md`](docs/projeto/README.md) |
 | apresentar o projeto | [`docs/APRESENTACAO_NODEWATCH.md`](docs/APRESENTACAO_NODEWATCH.md) |
 
 ---
