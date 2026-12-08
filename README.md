@@ -2,11 +2,15 @@
 
 **Priorização de investigações de lavagem de dinheiro com Machine Learning e grafos.**
 
-![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB) ![scikit--learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E) ![Flask](https://img.shields.io/badge/Flask-3-000000) ![Testes](https://img.shields.io/badge/testes-319%20passando-2EA44F) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB) ![scikit--learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E) ![Flask](https://img.shields.io/badge/Flask-3-000000) ![Testes](https://img.shields.io/badge/testes-382%20passando-2EA44F) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
 
-O NodeWatch lê um arquivo de transações financeiras, pontua cada transação com um modelo de Machine Learning
-treinado no IBM AML HI-Small (dados sintéticos) e entrega ao analista uma fila de prioridades: score de 0 a 1000,
-alertas com motivos verificáveis, contas que concentram alertas e o grafo de quem enviou e recebeu o dinheiro.
+O NodeWatch lê um arquivo de transações financeiras e pontua cada transação com um modelo de Machine Learning
+treinado no IBM AML HI-Small (dados sintéticos). O analista recebe uma fila de prioridades:
+- score de 0 a 1000;
+- alertas com motivos verificáveis;
+- contas que concentram alertas;
+- o grafo de quem enviou e recebeu o dinheiro.
+
 **Ele não bloqueia nem aprova nada**: o score indica o que investigar primeiro, e a decisão é sempre do analista.
 
 Projeto acadêmico de Ciência da Computação, orientado pela Profa. Dra. Andrea Ono Sakai. A mesma equipe é o Grupo 4
@@ -14,6 +18,56 @@ em Teoria dos Grafos e o Grupo 1 em Linguagens Formais e Autômatos.
 Site de apresentação: [nodewatch-team.github.io/NodeWatch](https://nodewatch-team.github.io/NodeWatch/).
 
 ![Painel do analista: visão geral de uma análise](docs/img/painel_visao.jpg)
+
+## Sumário
+
+1. [O problema e a proposta](#o-problema-e-a-proposta)
+2. [Funcionalidades](#funcionalidades)
+3. [Como funciona](#como-funciona)
+4. [Início rápido](#início-rápido)
+5. [Formato de entrada](#formato-de-entrada)
+6. [Resultados do modelo](#resultados-do-modelo)
+7. [Arquitetura e pastas](#arquitetura-e-pastas)
+8. [Documentação](#documentação)
+9. [Estado atual e próximos passos](#estado-atual-e-próximos-passos)
+10. [Desenvolvimento](#desenvolvimento)
+11. [Trajetória acadêmica](#trajetória-acadêmica)
+12. [Limitações](#limitações)
+13. [Equipe e orientação](#equipe-e-orientação)
+14. [Licença e dados](#licença-e-dados)
+
+---
+
+## O problema e a proposta
+
+Na prevenção à lavagem de dinheiro, há muito mais transações do que pessoas para investigá-las, e os casos reais são
+raros: no HI-Small, 0,11% das transações do período de teste são lavagem. O analista precisa saber **por onde
+começar**.
+
+O NodeWatch não tenta decidir. Ele:
+- **ordena** as transações por prioridade, com um score em que 701 é exatamente o limiar de alerta;
+- **mostra por quê**, com fatos conferíveis, como par de contas novo, valor atípico ou dinheiro repassado em menos
+  de uma hora;
+- **reúne as contas** que concentram alertas e desenha a rede da conta em foco, salto a salto, marcando só os
+  repasses com horários compatíveis;
+- **deixa a decisão com o analista**: arquivar, escalar ou comunicar acontece fora do sistema.
+
+---
+
+## Funcionalidades
+
+| vista | o que oferece |
+|---|---|
+| **Análise** | Envio de CSV ou ZIP sem limite de tamanho, ou escolha de um dataset da máquina. A validação explica cada linha recusada (coluna, exemplo e correção). A análise roda em 5 etapas com progresso real, pode ser cancelada e guarda o parcial; há histórico das análises |
+| **Visão geral** | Leitura do recorte, totais, alertas, distribuição por faixa, contas prioritárias e formatos de pagamento |
+| **Investigação** | Contas prioritárias e o grafo da conta em foco: até 3 saltos, quatro disposições, agrupamento, valores por moeda e caminho até o foco |
+| **Transações** | Tabela paginada no servidor, com ordenação e colunas opcionais. O detalhe de cada transação mostra score, faixa, motivos, origem e destino |
+| **Detalhes** | Como ler o score, as faixas, a conversão, os limites e a legenda de cores, estados e símbolos |
+| Operação (gaveta) | CPU, RAM, latências, vazão, logs do sistema e de ML e métricas oficiais do modelo |
+| Assistente de dúvidas | Respostas locais sobre a análise aberta. Com chave e autorização, usa o Sentinel AI (Gemini ou Anthropic) com o contexto verificado |
+
+Os filtros (período, moeda, valor mínimo, bancos, conta, score, alerta) formam **um único recorte**, que vale para
+todas as vistas.
 
 ---
 
@@ -32,10 +86,14 @@ flowchart LR
 
 1. **Validação.** Datas, bancos, contas, valores e moedas são conferidos linha a linha. Nada é corrigido nem
    inventado: cada problema vem com a coluna, uma linha de exemplo e como corrigir.
-2. **Atributos.** Para cada transação, o sistema mantém o estado de cada conta e calcula 49 atributos usando só
-   transações de minutos anteriores: contagens e somas em janelas de 6, 24 e 72 h, tempo desde o último
-   recebimento, desvio do valor, se o par de contas é novo, quantas contrapartes distintas cada conta tem,
-   formato de pagamento e moeda.
+2. **Atributos.** O sistema mantém o estado de cada conta e calcula 49 atributos por transação, usando só
+   transações de minutos anteriores:
+   - contagens e somas em janelas de 6, 24 e 72 h;
+   - tempo desde o último recebimento;
+   - desvio do valor;
+   - se o par de contas é novo;
+   - quantas contrapartes distintas cada conta tem;
+   - formato de pagamento e moeda.
 3. **Modelo.** Um Random Forest (scikit-learn, 100 árvores) devolve um valor de 0 a 1. Ele não é uma
    probabilidade calibrada: o painel o converte numa escala de prioridade de 0 a 1000, em que **701 corresponde
    exatamente ao limiar de alerta** escolhido na validação.
@@ -43,30 +101,50 @@ flowchart LR
    as contas pela quantidade de alertas e desenha a rede da conta em foco, salto a salto, mostrando quais
    repasses têm horários compatíveis.
 
-O **Assistente de dúvidas** (tecnologia Sentinel AI) explica a análise aberta: responde localmente, sem serviço
-externo, e, com a sua autorização e uma chave de API, usa o Gemini ou a Anthropic com o contexto verificado.
+O **Assistente de dúvidas** (tecnologia Sentinel AI) explica a análise aberta. Ele responde localmente, sem serviço
+externo. Com a sua autorização e uma chave de API, usa o Gemini ou a Anthropic com o contexto verificado.
+
+Os fluxos completos estão no [documento principal](docs/DOCUMENTO_PRINCIPAL.md#4-fluxos): análise, estados, sessão,
+assistente, provisionamento e treino.
 
 ---
 
 ## Início rápido
 
-Precisa de **Python 3.12 ou mais novo** (testado no 3.14) e de internet no primeiro uso, para instalar as
+Precisa de **Python 3.12 ou mais novo** (testado no 3.14 e no 3.15) e de internet no primeiro uso, para instalar as
 bibliotecas. Não precisa de GPU, do dataset nem de chave de API.
 
-| Sistema | Comando |
+| sistema | comando |
 |---|---|
 | Windows | clique duas vezes em **`iniciar.bat`** |
 | Linux e macOS | `./iniciar.sh` |
 
-O inicializador cria o `.venv`, instala as dependências, instala e confere o modelo e sobe o servidor. Depois:
+O inicializador:
+1. cria o `.venv`;
+2. instala as dependências;
+3. instala e confere o modelo;
+4. sobe o servidor.
+
+Depois:
 
 | endereço | o que é |
 |---|---|
 | `http://127.0.0.1:5000/` | **Painel do analista**, a interface do NodeWatch |
 | `http://127.0.0.1:5000/health` | situação do servidor e do Sentinel AI |
 
-Para testar sem dados próprios, escolha `transacoes_inventadas.csv` na lista de datasets do painel, valide e
-clique em **Analisar**.
+**Primeiro uso, passo a passo:**
+
+1. Abra `http://127.0.0.1:5000/`. A vista **Análise** aparece primeiro.
+2. Em *Escolher dataset*, selecione `transacoes_inventadas.csv`, um exemplo inventado que vem com o repositório.
+3. Leia a validação: 15 linhas lidas, 12 válidas e 3 recusadas de propósito, cada uma com o motivo.
+4. Clique em **Analisar** e acompanhe as cinco etapas.
+5. Percorra **Visão geral**, **Investigação** e **Transações**. Clique numa transação para ver score, faixa e
+   motivos.
+6. Dúvidas sobre a tela vão para o **Assistente**, no canto inferior direito.
+
+Com tão poucas transações, o exemplo serve para conhecer as telas. Para ver alertas e o grafo com volume, use o
+ambiente de teste (seção [Desenvolvimento](#desenvolvimento)). O tutorial completo está na
+[seção 4 do manual](docs/guias/COMO_FUNCIONA_O_NODEWATCH.md).
 
 <details>
 <summary><b>Instalação manual (terminal)</b></summary>
@@ -91,10 +169,13 @@ confere o SHA-256. Saída esperada:
 <details>
 <summary><b>Chave do Sentinel AI (opcional)</b></summary>
 
-Copie `.env.example` para `.env` e preencha `GEMINI_API_KEY` (ou `SENTINEL_PROVIDER=anthropic` e
-`ANTHROPIC_API_KEY`). Sem chave, o painel funciona inteiro e o assistente responde no modo local. O `.env` está no
-`.gitignore` e a chave nunca aparece na tela nem nos logs. No Windows, o `iniciar.bat` pergunta o token uma vez.
-Detalhes em [`docs/guias/SENTINEL_AI.md`](docs/guias/SENTINEL_AI.md).
+Copie `.env.example` para `.env` e preencha:
+- `GEMINI_API_KEY`, para o Gemini;
+- ou `SENTINEL_PROVIDER=anthropic` e `ANTHROPIC_API_KEY`, para a Anthropic.
+
+Sem chave, o painel funciona inteiro e o assistente responde no modo local. O `.env` está no `.gitignore`, e a
+chave nunca aparece na tela nem nos logs. No Windows, o `iniciar.bat` pergunta o token uma vez. Detalhes em
+[`docs/guias/SENTINEL_AI.md`](docs/guias/SENTINEL_AI.md).
 
 | variável | padrão | para que serve |
 |---|---|---|
@@ -119,8 +200,9 @@ aceitos ([`src/ml/formatos.py`](src/ml/formatos.py)):
 | IBM AML | `Timestamp,From Bank,Account,To Bank,Account,Amount Received,Receiving Currency,Amount Paid,Payment Currency,Payment Format` | `Is Laundering` |
 | Português | `id_transacao,timestamp,banco_origem,conta_origem,banco_destino,conta_destino,valor_pago,moeda_pagamento,valor_recebido,moeda_recebimento,formato` | `rotulo` |
 
-Com o rótulo, o painel mostra também precisão e recall daquele arquivo. Regras completas em
-[`docs/guias/PAINEL_ANALISTA.md`](docs/guias/PAINEL_ANALISTA.md).
+Com o rótulo, o painel mostra também precisão e recall daquele arquivo. Uma conta é o par `banco-conta`, e até 20
+colunas extras são guardadas sem entrar no modelo. Regras completas no
+[documento principal, seção 7](docs/DOCUMENTO_PRINCIPAL.md#7-dados-e-persistência).
 
 ---
 
@@ -140,52 +222,96 @@ Os números valem para dados sintéticos e não se transferem automaticamente pa
 
 ---
 
-## Estrutura do repositório
+## Arquitetura e pastas
+
+Um servidor Flask local (`127.0.0.1`) serve o painel e a API, roda a análise com o modelo distribuído e grava os
+resultados num SQLite por análise. O treino é feito à parte, pela linha de comando. Diagrama de componentes e árvore
+completa: [documento principal, seções 3 e 10](docs/DOCUMENTO_PRINCIPAL.md#3-arquitetura).
 
 ```
 NodeWatch/
 ├── iniciar.bat, iniciar.sh  início com um comando (Windows / Linux e macOS)
-├── src/
-│   ├── servidor.py          servidor Flask: painel em /, API em /api/painel, /health
-│   ├── seguranca_local.py   só aceita pedidos locais e da própria página
-│   ├── sentinel_ia.py       motor do Sentinel AI (provedores e prompts)
-│   ├── painel/              API, pipeline da análise, datasets, SQLite, score, sessões, assistente, logs
-│   ├── ml/                  atributos, modelo, inferência e instalação do modelo (usado pelo servidor)
-│   └── treino/              treino e avaliação offline (python -m src.treino.cli)
-├── interface/               painel do analista (painel.html + assets, React 18 sem build)
+├── src/                     servidor, painel (API, pipeline, SQLite, score, sessão, assistente), ml/ e treino/
+├── interface/               painel do analista (React 18 sem build)
 ├── modelos/                 modelo distribuído, manifesto com SHA-256, metadados e avaliação
 ├── dados/exemplos/          transações inventadas para testar o painel
-├── testes/                  testes do painel e do módulo de ML
-├── scripts/                 inicializador do Windows, ambiente de teste, exemplos e imagens do site
+├── testes/                  pytest: painel, ml e documentação
+├── scripts/                 inicializador do Windows, ambiente de teste, exemplos, PDF e imagens do site
 ├── pesquisa/                estudos que não entram no modelo distribuído (HI-Large, atributos de grafo)
-├── docs/                    manual, ML, interface, decisões, marca e material acadêmico
-└── index.html, site-assets/ site de apresentação (GitHub Pages)
+├── docs/                    documentação do sistema e, separado, o material acadêmico
+├── index.html, site-assets/ site de apresentação (GitHub Pages)
+├── CONTRIBUTING.md          padrões do repositório
+└── CLAUDE.md                instruções para sessões do Claude Code
 ```
 
-| quero... | leia |
+Cada pasta tem um `README.md` com o conteúdo, como usar e as regras.
+
+---
+
+## Documentação
+
+| quero… | leia |
 |---|---|
-| entender o sistema inteiro | [`docs/guias/COMO_FUNCIONA_O_NODEWATCH.md`](docs/guias/COMO_FUNCIONA_O_NODEWATCH.md) |
+| entender o projeto em 5 minutos | [`docs/projeto/CONTEXTO.md`](docs/projeto/CONTEXTO.md) |
+| a referência do sistema: arquitetura, fluxos, telas, API, dados, regras de negócio, pastas | [`docs/DOCUMENTO_PRINCIPAL.md`](docs/DOCUMENTO_PRINCIPAL.md) |
+| saber o que funciona hoje | [`docs/projeto/ESTADO_DE_FUNCIONAMENTO.md`](docs/projeto/ESTADO_DE_FUNCIONAMENTO.md) |
+| aprender o sistema passo a passo | [`docs/guias/COMO_FUNCIONA_O_NODEWATCH.md`](docs/guias/COMO_FUNCIONA_O_NODEWATCH.md) (também em PDF) |
 | usar e conhecer o painel | [`docs/guias/PAINEL_ANALISTA.md`](docs/guias/PAINEL_ANALISTA.md) |
 | treinar, avaliar ou entender o modelo | [`docs/ml/README.md`](docs/ml/README.md) e [`docs/ml/RELATORIO_ML.md`](docs/ml/RELATORIO_ML.md) |
 | saber como o modelo chega à máquina | [`modelos/README.md`](modelos/README.md) |
 | entender por que o modelo usa só grafo de 1 salto | [`docs/decisoes/0001-grafos-e-ml.md`](docs/decisoes/0001-grafos-e-ml.md) |
-| conhecer o escopo, as regras de negócio e como propor uma mudança | [`docs/projeto/README.md`](docs/projeto/README.md) |
+| propor uma mudança ou contribuir | [`docs/projeto/ESCOPO_E_DIRETRIZES.md`](docs/projeto/ESCOPO_E_DIRETRIZES.md) e [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | apresentar o projeto | [`docs/apresentacao/APRESENTACAO_NODEWATCH.md`](docs/apresentacao/APRESENTACAO_NODEWATCH.md) |
+| ver tudo o que existe em `docs/` | [`docs/README.md`](docs/README.md) |
+
+---
+
+## Estado atual e próximos passos
+
+Em 07/12/2026, tudo o que o analista usa foi executado de ponta a ponta e funciona: envio, validação, análise,
+visão geral, investigação com grafo, transações, detalhes, operação e assistente no modo local. A suíte automatizada
+passa inteira.
+
+Ainda **não foram verificados**:
+- o Sentinel AI com chave real;
+- Linux e macOS;
+- o leitor de tela;
+- o treino com o HI-Small completo;
+- o `iniciar.bat` por duplo clique.
+
+Matriz completa e evidências: [`ESTADO_DE_FUNCIONAMENTO.md`](docs/projeto/ESTADO_DE_FUNCIONAMENTO.md).
+
+O [ROADMAP](docs/projeto/ROADMAP.md) classifica o trabalho futuro em quatro classes:
+- **agora:** o texto das faixas (R01), correções pequenas da interface e do assistente (R26 a R28) e as
+  verificações pendentes (R09, R10, R30);
+- **depois, com decisão registrada:** histórico anterior ao arquivo (R15) ou medição num período novo (R16),
+  entre outros;
+- **fora do escopo:** bloquear transações, retreinar pela interface, score por conta e outros já avaliados.
 
 ---
 
 ## Desenvolvimento
 
 ```bash
-python -m pytest -q                       # 319 testes, dados sintéticos, nenhum precisa do HI-Small nem de chave
+python -m pytest -q                       # 382 testes, dados sintéticos, nenhum precisa do HI-Small nem de chave
+python -m pytest -q testes/documentacao   # links, caminhos citados, imagens do site e termos proibidos
 python scripts/ambiente_teste.py          # painel de teste em http://127.0.0.1:5001/, numa pasta isolada (artefatos_teste/)
 python -m src.treino.cli --help           # auditar, treinar, avaliar, prever, relatorio (precisa do HI-Small)
 ```
 
-O ambiente de teste traz datasets sintéticos prontos (5 mil e 200 mil transações, com e sem rótulo) e não toca
-em `artefatos_ml/`. Para treinar de novo, baixe o IBM AML no
-[Kaggle](https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml) (licença
-CDLA-Sharing-1.0), copie `ml_config.exemplo.toml` para `ml_config.local.toml` e aponte os caminhos.
+- **Ambiente de teste:** traz datasets sintéticos prontos (5 mil e 200 mil transações, com e sem rótulo) e não toca
+  em `artefatos_ml/`.
+- **CI:** o GitHub Actions ([`.github/workflows/testes.yml`](.github/workflows/testes.yml)) roda a suíte no
+  Windows, com Python 3.14 e 3.15, a cada push e pull request.
+- **Treino:** baixe o IBM AML no
+  [Kaggle](https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml) (licença
+  CDLA-Sharing-1.0), copie `ml_config.exemplo.toml` para `ml_config.local.toml` e aponte os caminhos.
+- **Como contribuir:**
+  - leia o [`CONTRIBUTING.md`](CONTRIBUTING.md);
+  - passe a ideia pelo filtro de escopo de
+    [`ESCOPO_E_DIRETRIZES.md`](docs/projeto/ESCOPO_E_DIRETRIZES.md);
+  - escreva teste para todo comportamento novo;
+  - use Conventional Commits, com o tipo em inglês e a descrição em português.
 
 <details>
 <summary><b>Erros comuns</b></summary>
@@ -203,6 +329,21 @@ CDLA-Sharing-1.0), copie `ml_config.exemplo.toml` para `ml_config.local.toml` e 
 
 ---
 
+## Trajetória acadêmica
+
+| período | disciplina | o que foi feito |
+|---|---|---|
+| 1º semestre de 2026 | Teoria dos Grafos (Grupo 4) | Proposta, design técnico e MVP: multigrafo de transações com ciclos (DFS), componentes fortemente conexos (Kosaraju) e centralidade |
+| 2º semestre de 2026 | Linguagens Formais e Autômatos (Grupo 1) | RFC e Sprints 1 a 4. O autômato previsto foi descartado na reta final, e a entrega foi o modelo de ML com o painel do analista |
+| próximo semestre | a definir | O projeto continua |
+| TCC | a definir | O NodeWatch é a base do Trabalho de Conclusão de Curso |
+
+Os grafos da primeira fase foram medidos como atributos do modelo e não trouxeram ganho. Hoje o modelo usa só
+medidas de 1 salto, e o grafo serve à investigação ([decisão 0001](docs/decisoes/0001-grafos-e-ml.md)). O material
+de cada disciplina fica separado, em [`docs/academico/`](docs/academico/README.md).
+
+---
+
 ## Limitações
 
 - Protótipo acadêmico, treinado e avaliado em dados **sintéticos**; não é um sistema de produção.
@@ -211,14 +352,26 @@ CDLA-Sharing-1.0), copie `ml_config.exemplo.toml` para `ml_config.local.toml` e 
   (a tela avisa).
 - Uma análise por vez, com o dataset validado em memória durante a análise.
 - Não há explicação por transação do modelo: os motivos mostrados são fatos verificáveis por regras fixas.
+- Roda numa estação, em `127.0.0.1`, sem autenticação: a sessão da aba organiza o uso e não é login.
 
 ---
 
-## Equipe
+## Equipe e orientação
 
 - Caio Winkler Marangoni — 39968545
 - Guilherme Lombardi — 38054264
 - Ryan dos Santos Veloso — 37732005
 - Guilherme Libório Camargo — 48490181
 
-Licença [MIT](LICENSE). Dados de treino: IBM Transactions for Anti Money Laundering (AML), CDLA-Sharing-1.0.
+Orientação: Profa. Dra. Andrea Ono Sakai.
+
+---
+
+## Licença e dados
+
+- **Código:** licença [MIT](LICENSE).
+- **Dados de treino:** IBM Transactions for Anti Money Laundering (AML), HI-Small, sob a licença CDLA-Sharing-1.0.
+  Os dados não estão no repositório.
+- **Citação pedida pelos autores do dataset:** Altman et al., *Realistic Synthetic Financial Transactions for
+  Anti-Money Laundering Models*, arXiv:2306.16424 (NeurIPS 2023).
+- **Modelo distribuído:** é um resultado do uso dos dados. Detalhes em [`modelos/README.md`](modelos/README.md).
