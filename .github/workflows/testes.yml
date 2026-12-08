@@ -1,0 +1,44 @@
+# Roda a suíte inteira (python -m pytest -q) a cada push na main e a cada pull request.
+# Os testes usam só dados sintéticos e o modelo de modelos/: não precisam do HI-Small, de chave de API nem de rede.
+# Windows é o ambiente em que a suíte foi escrita; Python 3.14 é o do treino (MANIFESTO_MODELO.json) e 3.15, o do
+# .venv de desenvolvimento.
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    name: pytest (Windows, Python ${{ matrix.python }})
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.14", "3.15"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ml.txt
+
+      - name: Instalar as dependências
+        run: python -m pip install -r requirements.txt -r requirements-ml.txt
+
+      - name: Rodar a suíte
+        run: python -m pytest -q
