@@ -155,10 +155,10 @@ $ETAPAS = @(
     @('DATA ENGINE',      'numpy, pandas, pyarrow, scipy'),
     @('MACHINE LEARNING', 'modelo de deteccao (modelos/ -> artefatos_ml/)'),
     @('SENTINEL AI',      'token do Gemini (opcional)'),
-    @('FRAUD DETECTION',  'servidor, API do painel e modelo carregado'),
+    @('AML TRIAGE',       'servidor, API do painel e modelo carregado'),
     @('SYSTEM READY',     'painel do analista')
 )
-$DESTAQUE = @(5, 7)  # MACHINE LEARNING e FRAUD DETECTION: o nucleo antifraude
+$DESTAQUE = @(5, 7)  # MACHINE LEARNING e AML TRIAGE: o nucleo da priorizacao de lavagem
 # Manifesto de boot: todos os modulos comecam em [WAITING]
 function Manifesto {
     for ($i = 0; $i -lt $TOTAL; $i++) {
@@ -517,7 +517,7 @@ if ([Environment]::GetEnvironmentVariable($VAR_TOKEN) -and ($EXEMPLOS -notcontai
 Progresso 6
 
 # =========================================================================================================
-# 07 FRAUD DETECTION - inicia o servidor pelo comando oficial, na raiz do projeto, e confirma pela API
+# 07 AML TRIAGE - inicia o servidor pelo comando oficial, na raiz do projeto, e confirma pela API
 # =========================================================================================================
 Etapa 7
 Info "Iniciando o NodeWatch (python src\servidor.py)..."
@@ -560,9 +560,9 @@ try {
         Ok "Painel disponivel. Abrindo o navegador em $URL"
         Progresso 8
         if ($modeloOk) {
-            Quadro @("{b}NODE{v}WATCH{b} ONLINE", "{b}FRAUD DETECTION SYSTEM READY", "{b}SYSTEM STATUS: {g}OPERATIONAL") 'vermelho'
+            Quadro @("{b}NODE{v}WATCH{b} ONLINE", "{b}AML TRIAGE SYSTEM READY", "{b}SYSTEM STATUS: {g}OPERATIONAL") 'vermelho'
         } else {
-            Quadro @("{b}NODE{v}WATCH{b} ONLINE", "{b}FRAUD DETECTION: {a}MODELO PENDENTE", "{b}SYSTEM STATUS: {a}DEGRADED") 'amarelo'
+            Quadro @("{b}NODE{v}WATCH{b} ONLINE", "{b}AML TRIAGE: {a}MODELO PENDENTE", "{b}SYSTEM STATUS: {a}DEGRADED") 'amarelo'
         }
         Titulo "NodeWatch - online ($URL)"
         Write-Host ""

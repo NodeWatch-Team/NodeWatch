@@ -21,12 +21,12 @@ A janela abre com o banner **NODEWATCH** e uma lista das oito etapas em `[WAITIN
 | 04 DATA ENGINE | mostra as versões de numpy, pandas, pyarrow e scipy carregadas na etapa 03 |
 | 05 MACHINE LEARNING | `python -m src.ml.provisionamento`: instala e valida o modelo (a saída dele aparece inteira) |
 | 06 SENTINEL AI | token do Gemini (opcional), como descrito abaixo |
-| 07 FRAUD DETECTION | inicia `python src\servidor.py` (as mensagens do servidor aparecem como sempre) e lê `/api/painel/estado` para confirmar o modelo carregado e o estado do Sentinel AI |
-| 08 SYSTEM READY | abre o painel e mostra **NODEWATCH ONLINE / FRAUD DETECTION SYSTEM READY / SYSTEM STATUS: OPERATIONAL** |
+| 07 AML TRIAGE | inicia `python src\servidor.py` (as mensagens do servidor aparecem como sempre) e lê `/api/painel/estado` para confirmar o modelo carregado e o estado do Sentinel AI |
+| 08 SYSTEM READY | abre o painel e mostra **NODEWATCH ONLINE / AML TRIAGE SYSTEM READY / SYSTEM STATUS: OPERATIONAL** |
 
 **Identidade visual:** é a mesma da logo.
 - **Banner:** o símbolo (hexágono com o anel central e os seis nós) aparece em ASCII, em vermelho, ao lado de NODEWATCH. O "NODE" fica em branco `#F5F5F5` e o "WATCH" em vermelho `#FF2B1B`, sobre o fundo preto do console.
-- **Vermelho:** etapas, divisores, barra de progresso e indicador de carregamento. MACHINE LEARNING e FRAUD DETECTION aparecem em destaque, com `► … [ CORE ]` e divisor duplo.
+- **Vermelho:** etapas, divisores, barra de progresso e indicador de carregamento. MACHINE LEARNING e AML TRIAGE (triagem antilavagem) aparecem em destaque, com `► … [ CORE ]` e divisor duplo.
 - **Verde:** só para operações concluídas com sucesso.
 - **Quadro final:** NODEWATCH segue a logo, com NODE em branco e WATCH em vermelho.
 - **Como as cores são aplicadas:** as cores exatas usam sequências ANSI de 24 bits. O inicializador testa se o console as interpreta; se não interpretar, usa as 16 cores do console. Para forçar as 16 cores, defina `NODEWATCH_CORES_BASICAS=1`.

@@ -128,7 +128,7 @@ def linhas_de_inicio(host: str = HOST, porta: int = PORT, origens_extras=None) -
 
 if __name__ == "__main__":
     print("=" * 55)
-    print("  Sentinel AI - Assistente de Analise de Fraudes")
+    print("  NodeWatch - Sentinel AI (Assistente de duvidas)")
     print("=" * 55)
     print(f"\n  Provider: {PROVIDER}")
     print(f"  Modelo:   {_get_model_name()}")

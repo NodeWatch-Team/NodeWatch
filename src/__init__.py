@@ -1,1 +1,1 @@
-"""Pacote raiz do MVP de detecção de fraudes em transações financeiras."""
+"""Pacote raiz do NodeWatch: priorização de investigações de lavagem de dinheiro."""
