@@ -1,8 +1,8 @@
 # Roda a suíte inteira (python -m pytest -q) a cada push, em qualquer branch, e a cada pull request. Qualquer branch
 # porque o trabalho corrente fica fora da main (hoje, na Modelagem-RN) até a equipe decidir levá-lo.
 # Os testes usam só dados sintéticos e o modelo de modelos/: não precisam do HI-Small, de chave de API nem de rede.
-# Windows é o ambiente em que a suíte foi escrita; Python 3.14 é o do treino (MANIFESTO_MODELO.json) e 3.15, o do
-# .venv de desenvolvimento.
+# Roda em Windows, onde a suíte foi escrita, e em Ubuntu, porque o painel também é iniciado por iniciar.sh em Linux e
+# macOS. Python 3.14 é o do treino (MANIFESTO_MODELO.json) e 3.15, o do .venv de desenvolvimento.
 name: Testes
 
 on:
@@ -20,12 +20,13 @@ concurrency:
 
 jobs:
   pytest:
-    name: pytest (Windows, Python ${{ matrix.python }})
-    runs-on: windows-latest
+    name: pytest (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
+        os: [windows-latest, ubuntu-latest]
         python: ["3.14", "3.15"]
     steps:
       - uses: actions/checkout@v4

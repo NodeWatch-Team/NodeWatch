@@ -545,7 +545,7 @@ NodeWatch/
 ├── ml_config.exemplo.toml     modelo da configuração do treino
 ├── conftest.py                configuração do pytest na raiz
 ├── index.html, site-assets/, .nojekyll   site de apresentação (GitHub Pages publica a raiz da main)
-├── .github/workflows/         CI: testes no Windows com Python 3.14 e 3.15
+├── .github/workflows/         CI: testes no Windows e no Ubuntu, Python 3.14 e 3.15
 ├── src/                       código do sistema (servidor, painel, ML, treino)
 ├── interface/                 painel do analista (HTML, JS, CSS, React vendorizado)
 ├── modelos/                   modelo distribuído, manifesto com SHA-256, metadados e resultados oficiais

@@ -302,7 +302,7 @@ python -m src.treino.cli --help           # auditar, treinar, avaliar, prever, r
 - **Ambiente de teste:** traz datasets sintéticos prontos (5 mil e 200 mil transações, com e sem rótulo) e não toca
   em `artefatos_ml/`.
 - **CI:** o GitHub Actions ([`.github/workflows/testes.yml`](.github/workflows/testes.yml)) roda a suíte no
-  Windows, com Python 3.14 e 3.15, a cada push e pull request.
+  Windows e no Ubuntu, com Python 3.14 e 3.15, a cada push e pull request.
 - **Treino:** baixe o IBM AML no
   [Kaggle](https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml) (licença
   CDLA-Sharing-1.0), copie `ml_config.exemplo.toml` para `ml_config.local.toml` e aponte os caminhos.

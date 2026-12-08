@@ -54,7 +54,7 @@ sem o HI-Small, sem chave de API e sem rede: usa dados sintéticos e pastas temp
 .venv\Scripts\python.exe -m pytest -q -k sessao                # por nome
 ```
 
-O CI (`.github/workflows/testes.yml`) roda a suíte no Windows com Python 3.14 e 3.15.
+O CI (`.github/workflows/testes.yml`) roda a suíte no Windows e no Ubuntu, com Python 3.14 e 3.15.
 
 ## Regras
 
