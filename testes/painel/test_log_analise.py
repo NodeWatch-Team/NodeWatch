@@ -2,7 +2,7 @@
 parciais (acumulados no pipeline) e a marcação "base usada no treino do modelo".
 
 Também confere, sem navegador, as regras estáticas da interface (ordem dos scripts, layout em duas colunas que
-empilha em telas estreitas e textos obrigatórios do log). A verificação visual fica em docs/ui/PAINEL_ANALISTA.md.
+empilha em telas estreitas e textos obrigatórios do log). A verificação visual fica em docs/guias/PAINEL_ANALISTA.md.
 """
 
 from __future__ import annotations

@@ -4,10 +4,10 @@ Uso, na raiz do repositório (precisa de Pillow: `pip install pillow`):
     python scripts/site/preparar_imagens.py
 
 Entradas (os originais nunca são alterados):
-    docs/marca/nodewatch-logo-transparente.png   logo oficial (IMG-08)
-    docs/ui/capturas/depois_desktop_*.jpg      capturas do painel, recortadas aqui (CAPTURAS)
-    docs/ui/capturas/atual_desktop_*.jpg       capturas já no tamanho do site, copiadas sem
-                                               recompressão (CAPTURAS_PRONTAS)
+    docs/img/marca/nodewatch-logo-transparente.png   logo oficial (IMG-08)
+    docs/img/capturas/depois_desktop_*.jpg           capturas do painel, recortadas aqui (CAPTURAS)
+    docs/img/capturas/atual_desktop_*.jpg            capturas já no tamanho do site, copiadas sem
+                                                     recompressão (CAPTURAS_PRONTAS)
 
 Saídas em `site-assets/img/`:
     logo.png, favicon.ico, apple-touch-icon.png    derivados do logo
@@ -31,8 +31,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
 RAIZ = Path(__file__).resolve().parents[2]
-LOGO = RAIZ / "docs" / "marca" / "nodewatch-logo-transparente.png"
-CAPTURAS_ORIGINAIS = RAIZ / "docs" / "ui" / "capturas"
+LOGO = RAIZ / "docs" / "img" / "marca" / "nodewatch-logo-transparente.png"
+CAPTURAS_ORIGINAIS = RAIZ / "docs" / "img" / "capturas"
 SAIDA = RAIZ / "site-assets" / "img"
 
 # (original, recorte (esq, topo, dir, base) ou None, arquivo no site). Recortes em 16:10.

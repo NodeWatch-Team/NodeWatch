@@ -60,9 +60,9 @@ Sete blocos, na ordem do menu (`index.html`):
 |---|---|
 | 5.078.345 transações, 5.177 positivas, 8 tipologias, recall por tipologia | `docs/ml/RELATORIO_ML.md`, seção 1 |
 | AP 0,464; precisão 0,627; recall 0,407 (teste) | `docs/ml/RELATORIO_ML.md`, seção 1.3 |
-| 49 atributos (27 de comportamento, 7 de formato, 15 de moeda) | `modelos/metadados_modelo.json`; `docs/COMO_FUNCIONA_O_NODEWATCH.md`, seção 6.3 |
+| 49 atributos (27 de comportamento, 7 de formato, 15 de moeda) | `modelos/metadados_modelo.json`; `docs/guias/COMO_FUNCIONA_O_NODEWATCH.md`, seção 6.3 |
 | Faixas 0–300 / 301–700 / 701–1000 e conversão ancorada no limiar 0,0910 | `src/painel/score.py` |
 
 ## Imagens
 
-`python scripts/site/preparar_imagens.py` (na raiz, precisa de Pillow) regenera `site-assets/img/` a partir de `docs/ui/capturas/` e `docs/marca/nodewatch-logo-transparente.png`, sem alterar os originais. As capturas são de uma análise do HI-Small de 01/09/2022 a 03/09/2022, dias que estão no treino do modelo; o artigo avisa que elas ilustram a interface e não medem desempenho.
+`python scripts/site/preparar_imagens.py` (na raiz, precisa de Pillow) regenera `site-assets/img/` a partir de `docs/img/capturas/` e `docs/img/marca/nodewatch-logo-transparente.png`, sem alterar os originais. As capturas são de uma análise do HI-Small de 01/09/2022 a 03/09/2022, dias que estão no treino do modelo; o artigo avisa que elas ilustram a interface e não medem desempenho.

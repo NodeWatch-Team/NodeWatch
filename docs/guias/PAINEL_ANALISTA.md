@@ -38,7 +38,7 @@ Todos os valores (cores, faixas do score, espaçamento em escala de 4 px, tipogr
 
 **Movimento.** Entrada da vista em sequência curta, barras que crescem, marcador do score que desliza, abertura suave de detalhes, diálogos e gavetas, indicador de atividade na execução. Tudo para com `prefers-reduced-motion`; em `forced-colors` os contornos voltam ao padrão do sistema.
 
-A logo é a oficial, `docs/marca/nodewatch-logo-transparente.png`. Os arquivos servidos são derivados dela só por recorte das margens e redução proporcional: `assets/nodewatch-logo.png` (navegação lateral) e `assets/nodewatch-simbolo.png` (navegação recolhida, topo em tela estreita, carregamento e ícone da aba). Capturas de antes e depois em `docs/ui/capturas/` (tema Carbon em `docs/ui/capturas/carbon/`).
+A logo é a oficial, `docs/img/marca/nodewatch-logo-transparente.png`. Os arquivos servidos são derivados dela só por recorte das margens e redução proporcional: `assets/nodewatch-logo.png` (navegação lateral) e `assets/nodewatch-simbolo.png` (navegação recolhida, topo em tela estreita, carregamento e ícone da aba). Capturas de antes e depois em `docs/img/capturas/` (tema Carbon em `docs/img/capturas/carbon/`).
 
 ## Sessão da interface
 
@@ -285,7 +285,7 @@ Respostas do Sentinel AI aparecem com um traço ciano, o motor usado, a base env
 
 **Estado da conexão.** Abaixo do título, um selo mostra o estado real: *Modo local (Sentinel AI desligado)*, *Sentinel AI: conexão não verificada*, *Sentinel AI conectado* ou *Sentinel AI indisponível: motivo*. **Testar conexão** faz uma chamada mínima ao provedor (`POST /assistente/verificar`).
 
-**Falhas.** Se o provedor falhar, o erro é classificado (chave inválida, limite, tempo esgotado, sem conexão, serviço indisponível etc., ver `docs/SENTINEL_AI.md`) e **não** aparece como "pergunta fora da base". Se o modo local tem resposta, ela vem com o aviso do motivo; senão, a resposta diz que o Sentinel AI não respondeu. A pergunta fica guardada e a mensagem ganha **Tentar de novo**. O detalhe técnico fica nos logs do sistema (evento `assistente_sentinel_falhou`, chave mascarada, sem a pergunta e sem dados de contas).
+**Falhas.** Se o provedor falhar, o erro é classificado (chave inválida, limite, tempo esgotado, sem conexão, serviço indisponível etc., ver `docs/guias/SENTINEL_AI.md`) e **não** aparece como "pergunta fora da base". Se o modo local tem resposta, ela vem com o aviso do motivo; senão, a resposta diz que o Sentinel AI não respondeu. A pergunta fica guardada e a mensagem ganha **Tentar de novo**. O detalhe técnico fica nos logs do sistema (evento `assistente_sentinel_falhou`, chave mascarada, sem a pergunta e sem dados de contas).
 
 ## API
 
@@ -365,7 +365,7 @@ Não verificados nesta rodada: NVDA (fala), `forced-colors` e `prefers-reduced-m
 
 ## Evolução 3.0 — inteligência visual (16/11/2026)
 
-- **Investigação:** o grafo virou uma área de trabalho na altura da tela, com enquadramento automático, quatro disposições, grupos expansíveis, rótulos adaptativos, caminho até o foco, tela cheia e o inspetor com a leitura do recorte (ver **Grafo**). Antes, numa conta com 30 vértices, o SVG tinha 910 px de altura e começava a 510 px do topo, e a página precisava de 1.911 px; agora, em 1440×900, o palco termina antes do fim da janela, e o mesmo vale em 1024×768 e no celular, sem rolagem horizontal. Capturas em `docs/ui/capturas/vivo/`.
+- **Investigação:** o grafo virou uma área de trabalho na altura da tela, com enquadramento automático, quatro disposições, grupos expansíveis, rótulos adaptativos, caminho até o foco, tela cheia e o inspetor com a leitura do recorte (ver **Grafo**). Antes, numa conta com 30 vértices, o SVG tinha 910 px de altura e começava a 510 px do topo, e a página precisava de 1.911 px; agora, em 1440×900, o palco termina antes do fim da janela, e o mesmo vale em 1024×768 e no celular, sem rolagem horizontal. Capturas em `docs/img/capturas/vivo/`.
 - **Informação sem cópias:** o ranking de contas tem um nome só (**Contas prioritárias**: 5 na Visão geral como acesso rápido, 10 na Investigação); score mínimo/mediano/máximo, alertas e registros aparecem uma vez na Visão geral; a regra completa das contas, a interpretação do score e as descrições das tipologias ficam só em Detalhes; símbolos e cores ficam só na Legenda, a segunda seção de Detalhes; RAM, CPU e latência ficam em Operação; nome e status do dataset ficam no topo.
 - **Estados reais do pipeline:** a execução mostra uma faixa com as etapas do manifesto (leitura, ordenação, pontuação — "Carregando o modelo" até o primeiro bloco, depois "Pontuando transações" —, índices e manifesto), um tique a cada bloco gravado (`ultimo_bloco.medido_em`), contadores que sobem até o valor real e um cartão de conclusão (concluída, parcial, cancelada ou erro, com causa e o que fazer). Nenhuma etapa fictícia: atributos, inferência e gravação acontecem dentro de cada bloco e aparecem só como tempos do último bloco.
 - **Acabamento:** indicador ativo do menu, topo com vidro discreto e linha de luz, cartões com hierarquia tipográfica, tabelas com separadores finos e marcador vermelho nas linhas com alerta, luz ambiente vermelha muito lenta no fundo. Tudo para com `prefers-reduced-motion`.

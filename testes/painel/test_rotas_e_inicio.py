@@ -88,13 +88,13 @@ def test_inicializadores_apontam_para_o_servidor_e_o_painel():
 
 
 # -- documentação --------------------------------------------------------------------------
-DOCS_ATUAIS = ("README.md", "docs/ui/PAINEL_ANALISTA.md", "docs/SENTINEL_AI.md", "docs/ml/README.md",
-               "docs/inicializador-windows.md", "docs/COMO_FUNCIONA_O_NODEWATCH.md",
-               "docs/APRESENTACAO_NODEWATCH.md")
+DOCS_ATUAIS = ("README.md", "docs/guias/PAINEL_ANALISTA.md", "docs/guias/SENTINEL_AI.md", "docs/ml/README.md",
+               "docs/guias/INICIALIZADOR_WINDOWS.md", "docs/guias/COMO_FUNCIONA_O_NODEWATCH.md",
+               "docs/apresentacao/APRESENTACAO_NODEWATCH.md")
 
 
 def test_documentacao_indica_o_painel_em_raiz():
-    painel = (RAIZ / "docs" / "ui" / "PAINEL_ANALISTA.md").read_text(encoding="utf-8")
+    painel = (RAIZ / "docs" / "guias" / "PAINEL_ANALISTA.md").read_text(encoding="utf-8")
     assert "| `http://127.0.0.1:5000/` | **Painel do analista**" in painel
     readme = (RAIZ / "README.md").read_text(encoding="utf-8")
     assert "| `http://127.0.0.1:5000/` | **Painel do analista**" in readme
@@ -112,7 +112,7 @@ def test_documentos_atuais_nao_mandam_para_a_interface_antiga(arquivo):
 
 
 def test_documentacao_trata_null_como_excecao_temporaria_com_o_risco():
-    painel = (RAIZ / "docs" / "ui" / "PAINEL_ANALISTA.md").read_text(encoding="utf-8")
+    painel = (RAIZ / "docs" / "guias" / "PAINEL_ANALISTA.md").read_text(encoding="utf-8")
     trecho = painel[painel.index("**Exceção: liberar uma origem extra.**"):painel.index("## Fluxo de uso")]
     assert "Não é um modo normal de acesso" in trecho and "**temporariamente**" in trecho
     assert "iframe" in trecho and "sandbox" in trecho and "**Para desligar:**" in trecho and "Remove-Item Env:NODEWATCH_ORIGENS" in trecho

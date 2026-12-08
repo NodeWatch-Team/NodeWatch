@@ -1,4 +1,4 @@
-"""Gera os arquivos INVENTADOS do tutorial de docs/COMO_FUNCIONA_O_NODEWATCH.md.
+"""Gera os arquivos INVENTADOS do tutorial de docs/guias/COMO_FUNCIONA_O_NODEWATCH.md.
 
 Nenhuma linha vem de um dado real: contas, bancos, valores e datas foram criados à
 mão para ilustrar o formato e a leitura do resultado. Os scores desses arquivos não

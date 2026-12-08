@@ -94,7 +94,7 @@ confere o SHA-256. Saída esperada:
 Copie `.env.example` para `.env` e preencha `GEMINI_API_KEY` (ou `SENTINEL_PROVIDER=anthropic` e
 `ANTHROPIC_API_KEY`). Sem chave, o painel funciona inteiro e o assistente responde no modo local. O `.env` está no
 `.gitignore` e a chave nunca aparece na tela nem nos logs. No Windows, o `iniciar.bat` pergunta o token uma vez.
-Detalhes em [`docs/SENTINEL_AI.md`](docs/SENTINEL_AI.md).
+Detalhes em [`docs/guias/SENTINEL_AI.md`](docs/guias/SENTINEL_AI.md).
 
 | variável | padrão | para que serve |
 |---|---|---|
@@ -120,7 +120,7 @@ aceitos ([`src/ml/formatos.py`](src/ml/formatos.py)):
 | Português | `id_transacao,timestamp,banco_origem,conta_origem,banco_destino,conta_destino,valor_pago,moeda_pagamento,valor_recebido,moeda_recebimento,formato` | `rotulo` |
 
 Com o rótulo, o painel mostra também precisão e recall daquele arquivo. Regras completas em
-[`docs/ui/PAINEL_ANALISTA.md`](docs/ui/PAINEL_ANALISTA.md).
+[`docs/guias/PAINEL_ANALISTA.md`](docs/guias/PAINEL_ANALISTA.md).
 
 ---
 
@@ -164,13 +164,13 @@ NodeWatch/
 
 | quero... | leia |
 |---|---|
-| entender o sistema inteiro | [`docs/COMO_FUNCIONA_O_NODEWATCH.md`](docs/COMO_FUNCIONA_O_NODEWATCH.md) |
-| usar e conhecer o painel | [`docs/ui/PAINEL_ANALISTA.md`](docs/ui/PAINEL_ANALISTA.md) |
+| entender o sistema inteiro | [`docs/guias/COMO_FUNCIONA_O_NODEWATCH.md`](docs/guias/COMO_FUNCIONA_O_NODEWATCH.md) |
+| usar e conhecer o painel | [`docs/guias/PAINEL_ANALISTA.md`](docs/guias/PAINEL_ANALISTA.md) |
 | treinar, avaliar ou entender o modelo | [`docs/ml/README.md`](docs/ml/README.md) e [`docs/ml/RELATORIO_ML.md`](docs/ml/RELATORIO_ML.md) |
 | saber como o modelo chega à máquina | [`modelos/README.md`](modelos/README.md) |
 | entender por que o modelo usa só grafo de 1 salto | [`docs/decisoes/0001-grafos-e-ml.md`](docs/decisoes/0001-grafos-e-ml.md) |
 | conhecer o escopo, as regras de negócio e como propor uma mudança | [`docs/projeto/README.md`](docs/projeto/README.md) |
-| apresentar o projeto | [`docs/APRESENTACAO_NODEWATCH.md`](docs/APRESENTACAO_NODEWATCH.md) |
+| apresentar o projeto | [`docs/apresentacao/APRESENTACAO_NODEWATCH.md`](docs/apresentacao/APRESENTACAO_NODEWATCH.md) |
 
 ---
 

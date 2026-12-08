@@ -1,5 +1,9 @@
 # Panorama do NodeWatch
 
+> **Nota (07/12/2026).** Depois deste retrato, `docs/` foi reorganizada (decisão 0002): manual, painel,
+> Sentinel AI e inicializador foram para `docs/guias/`, a apresentação e o site para `docs/apresentacao/`, e
+> capturas e marca para `docs/img/`. Os caminhos citados aqui já são os novos; os fatos não mudaram.
+
 Foto do projeto em **07/12/2026**, tirada da `main` no commit `5453187` (18/11/2026; nenhum commit depois disso).
 Serve para saber o que existe, em que situação está, o que deve ficar como está e o que precisa de revisão.
 
@@ -81,7 +85,7 @@ transação do modelo, retomada de análise interrompida.
 | Teste (09–10/09/2022) | AP 0,464; precisão 0,627; recall 0,407; 2,7 falsos alertas por 10 mil | `modelos/resultados/avaliacao_lavagem.json` |
 | Recall por grupo | tipologias 0,55–0,72; positivos sem padrão 0,02 | idem |
 | Modelo distribuído | 3,0 MB; servidor com o modelo carregado ≈ 210 MB | `modelos/README.md` |
-| Análise de 200 mil transações | ≈ 46 s | `docs/COMO_FUNCIONA_O_NODEWATCH.md`, 13.5 |
+| Análise de 200 mil transações | ≈ 46 s | `docs/guias/COMO_FUNCIONA_O_NODEWATCH.md`, 13.5 |
 | Versões fixadas | Python 3.14.0, scikit-learn 1.9.1, NumPy 2.5.4, pandas 3.1.0, joblib 1.6.0 | `requirements-ml.txt` |
 
 ## 5. Mapa do repositório e cuidados de cada pasta
@@ -99,8 +103,8 @@ transação do modelo, retomada de análise interrompida.
 | `pesquisa/` | Estudos que não entram no modelo distribuído | Não importar a partir de `src/` |
 | `docs/academico/` | Entregas, RFC e sprints, como foram escritos | **Não editar** |
 | `docs/decisoes/` | Registro de decisões numeradas | Atualização entra como nota datada no topo, sem apagar o original |
-| `docs/` (demais) | Manual, painel, Sentinel AI, ML, apresentação, site | PDFs gerados por `docs/gerar_pdf_como_funciona.py` |
-| `index.html`, `site-assets/` | Site (GitHub Pages) | Caminhos `./site-assets/…`, nomes em minúsculas, sem Flask nem CDN (`docs/site/README.md`) |
+| `docs/` (demais) | Manual, painel, Sentinel AI, ML, apresentação, site | PDFs gerados por `scripts/docs/gerar_pdf.py` |
+| `index.html`, `site-assets/` | Site (GitHub Pages) | Caminhos `./site-assets/…`, nomes em minúsculas, sem Flask nem CDN (`docs/apresentacao/SITE.md`) |
 | `artefatos_ml/`, `artefatos_teste/` | Pastas de trabalho de cada máquina | Ignoradas pelo Git; nunca versionar |
 
 ## 6. O que manter
@@ -131,9 +135,9 @@ Nada abaixo foi corrigido neste levantamento. As prioridades e os responsáveis 
 | V1 | `src/painel/score.py` (`FAIXAS`) e a tela | Faixas com "sugestão de aprovação automática" e "sugestão de recusa ou bloqueio", enquanto a regra central diz que o sistema não aprova nem bloqueia (o próprio RFC deixou isso em "pontos para validação humana") | Decidir o texto (ex.: "prioridade baixa", "revisão manual", "investigar primeiro") e registrar como decisão | **Decisão da equipe** |
 | V2 | `src/ml/provisionamento.py:72` e `modelos/MANIFESTO_MODELO.json` (`download.url`) | O download de reserva do modelo aponta para `1s4ntos/NodeWatch`; o remoto oficial é `NodeWatch-Team/NodeWatch` | Confirmar o endereço oficial e trocar nos dois lugares (sem mexer no fim de linha do JSON); rodar `testes/ml/test_provisionamento.py` | Correção |
 | V3 | `README.md` ("Grupo 4") × site, RFC e sprints ("Grupo 1") | O número do grupo muda conforme a disciplina, mas o leitor não sabe disso | Dizer as duas disciplinas onde o grupo aparece | Texto |
-| V4 | Capas de `docs/COMO_FUNCIONA_O_NODEWATCH.md` e `docs/APRESENTACAO_NODEWATCH.md` | Listam cinco integrantes; a equipe atual tem quatro | Corrigir as capas e gerar os PDFs de novo | Texto |
-| V5 | `docs/ui/PAINEL_ANALISTA.md` | "177 testes em `testes/painel/`… 385" (hoje: 247 e 319); "os mesmos do processamento de eventos" (removido); limitação "PDFs desatualizados" (os PDFs foram gerados de novo em 17/11/2026) | Atualizar os três trechos | Texto |
-| V6 | `docs/site/README.md` | Fonte de "49 e 21 atributos" (o 21 era da telemetria removida); "Estrutura do artigo" com 5 partes, enquanto o `index.html` tem 7 blocos | Atualizar a tabela e a estrutura | Texto |
+| V4 | Capas de `docs/guias/COMO_FUNCIONA_O_NODEWATCH.md` e `docs/apresentacao/APRESENTACAO_NODEWATCH.md` | Listam cinco integrantes; a equipe atual tem quatro | Corrigir as capas e gerar os PDFs de novo | Texto |
+| V5 | `docs/guias/PAINEL_ANALISTA.md` | "177 testes em `testes/painel/`… 385" (hoje: 247 e 319); "os mesmos do processamento de eventos" (removido); limitação "PDFs desatualizados" (os PDFs foram gerados de novo em 17/11/2026) | Atualizar os três trechos | Texto |
+| V6 | `docs/apresentacao/SITE.md` | Fonte de "49 e 21 atributos" (o 21 era da telemetria removida); "Estrutura do artigo" com 5 partes, enquanto o `index.html` tem 7 blocos | Atualizar a tabela e a estrutura | Texto |
 | V7 | `src/painel/assistente.py` (ajuda "Legenda") | "O botão Legenda, no topo…": a Legenda hoje é a segunda seção da vista Detalhes | Corrigir a resposta local e o teste correspondente, se houver | Correção |
 | V8 | `src/sentinel_ia.py:22` | Modelo padrão da Anthropic fixado em `claude-sonnet-4-20250514` | Conferir se ainda está disponível; documentar `SENTINEL_MODEL` e `ANTHROPIC_API_KEY` no `.env.example` | Manutenção |
 | V9 | `requirements.txt` | `flask`, `flask-cors`, `anthropic`, `google-genai` e `python-dotenv` só com limite inferior (o ML é fixado); `pytest` aparece nos dois arquivos com regras diferentes | Fixar ou limitar as versões principais | Manutenção |
@@ -144,7 +148,7 @@ Nada abaixo foi corrigido neste levantamento. As prioridades e os responsáveis 
 ## 8. Limitações conhecidas (não são defeitos)
 
 Já documentadas e aceitas no escopo atual; estão aqui para ninguém tratá-las como bug nem prometê-las como
-resolvidas. Detalhes em `docs/COMO_FUNCIONA_O_NODEWATCH.md`, 13.6.
+resolvidas. Detalhes em `docs/guias/COMO_FUNCIONA_O_NODEWATCH.md`, 13.6.
 
 - Modelo aprendido e medido só em dados **sintéticos**; desempenho em dados reais desconhecido.
 - Positivos sem tipologia conhecida: recall de 0,02.

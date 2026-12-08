@@ -155,16 +155,16 @@ Como voltar atrás.
 | Se mudar… | Confira também |
 |---|---|
 | **Lista ou número de atributos** | `src/ml/preparacao.py` e `src/ml/incremental.py` juntos (e `VERSAO_ESTADO`); `testes/ml/referencia_financeira.py`; retreino e os três arquivos de `modelos/`; `src/sentinel_ia.py` e `src/painel/contexto_sentinel.py` (citam "49"); README; manual (6.3, 8); apresentação; site (`index.html`, `site-assets/js/artigo.js`); `docs/ml/`; `docs/img/arquitetura.svg`. Procure com `git grep -nE "49 (atributos|colunas)"` (os registros de `docs/academico/` e de `pesquisa/` não mudam) |
-| **Modelo ou limiar** | `modelos/` (modelo, manifesto, metadados, `resultados/`) com `--preparar-distribuicao`; números do README, do manual (8.3, 13), do painel (`docs/ui/PAINEL_ANALISTA.md`), da apresentação e do site (inclusive a fórmula com 0,0910 em `index.html`); `docs/ml/RELATORIO_ML.md` |
+| **Modelo ou limiar** | `modelos/` (modelo, manifesto, metadados, `resultados/`) com `--preparar-distribuicao`; números do README, do manual (8.3, 13), do painel (`docs/guias/PAINEL_ANALISTA.md`), da apresentação e do site (inclusive a fórmula com 0,0910 em `index.html`); `docs/ml/RELATORIO_ML.md` |
 | **Escala, faixas ou textos do score** | `src/painel/score.py`; `testes/painel/test_score.py` e `test_ordem_valor_score.py`; vista Detalhes (`painel-secoes.js`); simulador do site (`artigo.js`); `PROMPT_PAINEL`; README; manual 8.4; `PAINEL_ANALISTA.md` |
 | **Motivos verificáveis** | `preparacao.py` (`motivos`), `previsao.py`; manual 6.6; RFC não muda (é registro); `REGRAS_DE_NEGOCIO.md` RN-S05 |
 | **Formato de entrada ou validação** | `src/ml/formatos.py`, `src/painel/datasets.py`, `src/ml/esquemas.py`; `python -m src.treino.cli documentar` (dicionário e esquemas); `python scripts/gerar_exemplos.py`; README ("Formato de entrada"); manual 9; `PAINEL_ANALISTA.md` (Datasets) |
 | **Rotas da API** | `src/painel/api.py`; tabela "API" de `PAINEL_ANALISTA.md`; `testes/painel/test_api_painel.py` e `test_rotas_e_inicio.py` |
-| **Telas ou capturas** | `docs/ui/capturas/`; depois `python scripts/site/preparar_imagens.py` (regenera `site-assets/img/`); `docs/img/` do README; `test_interface_revisao.py` e `test_exibicao.py` |
-| **Assistente ou prompt** | `src/sentinel_ia.py`, `src/painel/assistente.py`, `contexto_sentinel.py`; `docs/SENTINEL_AI.md`; seção do assistente em `PAINEL_ANALISTA.md`; `test_assistente_sentinel.py`, `test_sentinel_erros.py` |
-| **Inicializadores** | `iniciar.bat`, `iniciar.sh` (LF), `scripts/iniciar_nodewatch.ps1`; `docs/inicializador-windows.md`; `test_rotas_e_inicio.py` |
+| **Telas ou capturas** | `docs/img/capturas/`; depois `python scripts/site/preparar_imagens.py` (regenera `site-assets/img/`); `docs/img/` do README; `test_interface_revisao.py` e `test_exibicao.py` |
+| **Assistente ou prompt** | `src/sentinel_ia.py`, `src/painel/assistente.py`, `contexto_sentinel.py`; `docs/guias/SENTINEL_AI.md`; seção do assistente em `PAINEL_ANALISTA.md`; `test_assistente_sentinel.py`, `test_sentinel_erros.py` |
+| **Inicializadores** | `iniciar.bat`, `iniciar.sh` (LF), `scripts/iniciar_nodewatch.ps1`; `docs/guias/INICIALIZADOR_WINDOWS.md`; `test_rotas_e_inicio.py` |
 | **Equipe, grupo ou endereços oficiais** | README, ficha do site (`index.html`), capas do manual e da apresentação e seus PDFs, `src/ml/provisionamento.py` e `modelos/MANIFESTO_MODELO.json` (endereço de download). `docs/academico/` não muda |
-| **Manual ou apresentação (`.md`)** | Gerar o PDF de novo: `python docs/gerar_pdf_como_funciona.py` (com `--fonte` para a apresentação) |
+| **Manual ou apresentação (`.md`)** | Gerar o PDF de novo: `python scripts/docs/gerar_pdf.py` (com `--fonte` para a apresentação) |
 | **Uma regra de negócio** | Decisão em `docs/decisoes/`; nota datada em `REGRAS_DE_NEGOCIO.md`; `PANORAMA.md` se o estado mudou |
 
 ## 6. Checklist antes do commit

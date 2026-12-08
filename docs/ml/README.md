@@ -1,6 +1,6 @@
 # Módulo de ML do NodeWatch (`src/ml`)
 
-Manual completo do sistema: [`docs/COMO_FUNCIONA_O_NODEWATCH.md`](../COMO_FUNCIONA_O_NODEWATCH.md).
+Manual completo do sistema: [`docs/guias/COMO_FUNCIONA_O_NODEWATCH.md`](../guias/COMO_FUNCIONA_O_NODEWATCH.md).
 
 Uma tarefa, em scikit-learn: a cabeça `lavagem`, com o preparador `financeiro`, salva em um único artefato (`modelos/modelo_unificado.joblib`, instalado em `artefatos_ml/`).
 
@@ -83,7 +83,7 @@ python -m pytest testes/ml
 
 ### Usar o modelo no painel
 
-`python src/servidor.py` (com `requirements.txt` e `requirements-ml.txt` instalados) e abra `http://127.0.0.1:5000/`. O painel do analista valida um dataset de transações e, com a ação **Analisar**, pontua cada transação com o modelo salvo, sem treinar nada. O financeiro usa `src/ml/incremental.py`, que calcula os mesmos 49 atributos do treino a partir de um estado por conta. Fluxo, formatos e limites: [`docs/ui/PAINEL_ANALISTA.md`](../ui/PAINEL_ANALISTA.md).
+`python src/servidor.py` (com `requirements.txt` e `requirements-ml.txt` instalados) e abra `http://127.0.0.1:5000/`. O painel do analista valida um dataset de transações e, com a ação **Analisar**, pontua cada transação com o modelo salvo, sem treinar nada. O financeiro usa `src/ml/incremental.py`, que calcula os mesmos 49 atributos do treino a partir de um estado por conta. Fluxo, formatos e limites: [`docs/guias/PAINEL_ANALISTA.md`](../guias/PAINEL_ANALISTA.md).
 
 A interface antiga (exploração de previsões, Analisar dataset, eventos, replay e laboratório de simulação) foi removida; ela continua no histórico do Git.
 

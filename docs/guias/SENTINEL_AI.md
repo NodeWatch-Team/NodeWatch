@@ -35,7 +35,7 @@ interface/painel.html          src/painel/api.py                 src/sentinel_ia
 3. O bloco `PROMPT_PAINEL` de `src/sentinel_ia.py` define as regras do painel: só o contexto enviado vale como fonte;
    fatos, inferências, hipóteses e limitações ficam separados; nada de explicação inventada para decisões do modelo.
 
-Detalhes da tela e do que é enviado: [docs/ui/PAINEL_ANALISTA.md](ui/PAINEL_ANALISTA.md#assistente-de-dúvidas-tecnologia-sentinel-ai).
+Detalhes da tela e do que é enviado: [docs/guias/PAINEL_ANALISTA.md](PAINEL_ANALISTA.md#assistente-de-dúvidas-tecnologia-sentinel-ai).
 
 ## Modos de linguagem
 
@@ -53,7 +53,7 @@ python src/servidor.py
 ```
 
 Abra `http://127.0.0.1:5000/` e use o botão do Assistente de dúvidas, no canto inferior direito. No Windows, o
-[`iniciar.bat`](inicializador-windows.md) faz tudo isso e pergunta o token uma vez.
+[`iniciar.bat`](INICIALIZADOR_WINDOWS.md) faz tudo isso e pergunta o token uma vez.
 
 ## Conexao com o Gemini: chave, verificacao e erros
 

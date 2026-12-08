@@ -34,7 +34,7 @@ A ideia original vem da disciplina de Teoria dos Grafos. Um grafo é um conjunto
 
 > **O NodeWatch não prova lavagem nem fraude.** Um alerta é um pedido de atenção, não um veredito. A decisão é sempre de uma pessoa, com outras evidências.
 
-![Figura 1 — Papel de um alerta numa investigação. O sistema entrega as três primeiras etapas.](img/alerta_investigacao.svg)
+![Figura 1 — Papel de um alerta numa investigação. O sistema entrega as três primeiras etapas.](../img/alerta_investigacao.svg)
 
 ## 1.2 Três coisas que não se confundem
 
@@ -56,7 +56,7 @@ A ideia original vem da disciplina de Teoria dos Grafos. Um grafo é um conjunto
 | XGBoost | Avaliado em scripts isolados; **não implementado** | Não está no código nem nas dependências. |
 | Fonte de dados ao vivo, autenticação | **Não existem** | O servidor é feito para rodar em `127.0.0.1`. |
 
-**Removido em 17/11/2026** (continua no histórico do Git): a interface antiga, a linha de comando de grafos (ciclos por DFS, componentes fortemente conexos e centralidade), o processamento de eventos e o módulo didático de telemetria de rede. A decisão sobre os grafos está em [`decisoes/0001-grafos-e-ml.md`](decisoes/0001-grafos-e-ml.md).
+**Removido em 17/11/2026** (continua no histórico do Git): a interface antiga, a linha de comando de grafos (ciclos por DFS, componentes fortemente conexos e centralidade), o processamento de eventos e o módulo didático de telemetria de rede. A decisão sobre os grafos está em [`docs/decisoes/0001-grafos-e-ml.md`](../decisoes/0001-grafos-e-ml.md).
 
 # 2 Que dados o sistema recebe
 
@@ -173,7 +173,7 @@ Os resultados ficam em `artefatos_ml/painel/analises/<id>/` (`manifesto.json` e 
 
 ## 5.1 Componentes
 
-![Figura 2 — Componentes do sistema. Azul: navegador. Verde: núcleo de pontuação. Âmbar: treino, só pela linha de comando. Tracejado: serviço externo opcional.](img/arquitetura.svg)
+![Figura 2 — Componentes do sistema. Azul: navegador. Verde: núcleo de pontuação. Âmbar: treino, só pela linha de comando. Tracejado: serviço externo opcional.](../img/arquitetura.svg)
 
 | Componente | Onde | Papel |
 |---|---|---|
@@ -193,7 +193,7 @@ Os resultados ficam em `artefatos_ml/painel/analises/<id>/` (`manifesto.json` e 
 
 ## 5.2 Caminho dos dados
 
-![Figura 3 — Do envio do arquivo à investigação. A ação explícita separa validar de analisar.](img/fluxo_analise.svg)
+![Figura 3 — Do envio do arquivo à investigação. A ação explícita separa validar de analisar.](../img/fluxo_analise.svg)
 
 | Etapa da tela | O que faz | Unidade do progresso |
 |---|---|---|
@@ -239,7 +239,7 @@ Uma conta é `banco-conta`: o mesmo número em bancos diferentes são contas dif
 
 Cada janela é `[t − w, t)`, em minutos inteiros. O próprio minuto `t` fica de fora, porque o horário tem resolução de minuto e a ordem dentro dele não é confiável. Esse cuidado de só usar o passado se chama *point-in-time*.
 
-![Figura 4 — Janela de 24 h para a transação no minuto t. O limite superior é aberto.](img/janela_tempo.svg)
+![Figura 4 — Janela de 24 h para a transação no minuto t. O limite superior é aberto.](../img/janela_tempo.svg)
 
 ## 6.3 Os 49 atributos
 
@@ -335,7 +335,7 @@ Ciclos por DFS, componentes fortemente conexos (Kosaraju) e centralidade de grau
 - **No modelo:** 49 atributos contra 49 + 3 de grafo (reciprocidade, profundidade de cadeia, fecha ciclo), com a mesma semente, divisão e hiperparâmetros. AP de teste 0,4657 → 0,4691; precisão 0,642 → 0,617; recall por tipologia oscila de 1 a 4 casos, sem ganho consistente.
 - **Na tela:** rodando sobre o grafo da conta em foco, quase nenhum grafo do recorte tinha ciclo ou componente além da própria conta.
 
-Sem ganho, os dois ficaram de fora, e o código da linha de comando saiu do repositório em 17/11/2026. Experimento: `pesquisa/atributos_grafo/`. Decisão: [`decisoes/0001-grafos-e-ml.md`](decisoes/0001-grafos-e-ml.md).
+Sem ganho, os dois ficaram de fora, e o código da linha de comando saiu do repositório em 17/11/2026. Experimento: `pesquisa/atributos_grafo/`. Decisão: [`docs/decisoes/0001-grafos-e-ml.md`](../decisoes/0001-grafos-e-ml.md).
 
 # 8 Machine Learning de ponta a ponta
 
@@ -396,7 +396,7 @@ Nenhuma tela nem rota da API treina. Atualizar o estado de uma conta não muda o
 
 ## 8.6 O artefato e a distribuição
 
-![Figura 5 — O artefato distribuído: um codificador e uma cabeça.](img/modelo_unificado.svg)
+![Figura 5 — O artefato distribuído: um codificador e uma cabeça.](../img/modelo_unificado.svg)
 
 - `modelos/modelo_unificado.joblib` (3,0 MB) e `modelos/MANIFESTO_MODELO.json` (SHA-256, versões das bibliotecas, origem e licença dos dados) vêm no repositório. A avaliação deste modelo fica em `modelos/resultados/`.
 - Ao iniciar, `src/ml/provisionamento.py` confere as bibliotecas (scikit-learn igual; NumPy, pandas e joblib na mesma versão principal), copia o modelo para `artefatos_ml/` só se o SHA-256 conferir (ou o baixa e confere) e faz uma previsão de teste. Uma cópia de versão distribuída anterior é trocada sozinha; um modelo treinado na própria máquina nunca é sobrescrito.
@@ -408,7 +408,7 @@ Nenhuma tela nem rota da API treina. Atualizar o estado de uma conta não muda o
 
 *Vazamento* é usar informação que não estaria disponível na hora da previsão, o que torna a avaliação otimista demais.
 
-![Figura 6 — Divisão temporal.](img/divisao_temporal.svg)
+![Figura 6 — Divisão temporal.](../img/divisao_temporal.svg)
 
 | Cuidado | Como é aplicado |
 |---|---|
@@ -465,7 +465,7 @@ Com o rótulo, o painel mostra precisão, recall e F1 daquele arquivo, além das
 | **Detalhes** | Metodologia do score, faixas, conversão, definições e legenda |
 | **Operação** | Latência, RAM, CPU, desempenho da análise, logs do sistema e de ML, métricas oficiais |
 
-Os filtros (período, moeda, valor mínimo, bancos, conta, score, alerta) geram o mesmo recorte para os indicadores, a tabela, as contas e o grafo. Detalhes da tela em [`ui/PAINEL_ANALISTA.md`](ui/PAINEL_ANALISTA.md).
+Os filtros (período, moeda, valor mínimo, bancos, conta, score, alerta) geram o mesmo recorte para os indicadores, a tabela, as contas e o grafo. Detalhes da tela em [`PAINEL_ANALISTA.md`](PAINEL_ANALISTA.md).
 
 ## 10.2 Sessão
 
@@ -618,12 +618,12 @@ As versões fixadas em `requirements-ml.txt` são as do treino documentado: Pyth
 | `python -m src.treino.cli prever --entrada a.csv --historico h.zip --saida s.csv` | Pontua um arquivo, com o histórico das contas, sem o painel |
 | `python -m src.ml.provisionamento --preparar-distribuicao` | (Mantenedores) leva o modelo treinado para `modelos/` e regrava o manifesto |
 | `python scripts/gerar_exemplos.py` | Refaz os arquivos do tutorial |
-| `python docs/gerar_pdf_como_funciona.py` | Gera o PDF deste manual (`pip install markdown pymupdf`) |
+| `python scripts/docs/gerar_pdf.py` | Gera o PDF deste manual (`pip install markdown pymupdf`) |
 | `python -m pytest -q` | Testes |
 
 ## 14.3 Arquivos
 
-A estrutura do repositório está no [README](../README.md#estrutura-do-repositório). Pastas geradas e ignoradas pelo Git: `artefatos_ml/` (trabalho de cada máquina) e `artefatos_teste/` (ambiente de teste).
+A estrutura do repositório está no [README](../../README.md#estrutura-do-repositório). Pastas geradas e ignoradas pelo Git: `artefatos_ml/` (trabalho de cada máquina) e `artefatos_teste/` (ambiente de teste).
 
 ## 14.4 Verificações deste manual
 

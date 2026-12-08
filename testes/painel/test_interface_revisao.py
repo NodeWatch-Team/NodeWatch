@@ -1,7 +1,7 @@
 """Regressões da revisão de aceitação (interface): telas estreitas, carregamento inicial e página aberta como arquivo.
 
 Os três defeitos foram reproduzidos no Chrome; aqui fica a garantia de que as regras que os corrigem continuam no lugar.
-A verificação visual em si (320, 390, 768, 1280 e 1440 px) é feita no navegador e está em docs/ui/PAINEL_ANALISTA.md.
+A verificação visual em si (320, 390, 768, 1280 e 1440 px) é feita no navegador e está em docs/guias/PAINEL_ANALISTA.md.
 """
 
 from __future__ import annotations

@@ -356,9 +356,9 @@ A ação usa só 15 linhas inventadas: validar e analisar levam menos de um segu
 
 **Se falhar:** se o servidor não responder em cerca de 10 segundos, vá para o slide 2 com as capturas abaixo e troque "selecionamos" por "nesta captura, selecionamos". O resto da fala continua igual.
 
-![Captura de reserva 1: análise concluída, com as cinco etapas medidas (17/11/2026).](img/apresentacao_demo_analise.jpg)
+![Captura de reserva 1: análise concluída, com as cinco etapas medidas (17/11/2026).](../img/apresentacao_demo_analise.jpg)
 
-![Captura de reserva 2: transações da análise, com TX-11 sem alerta (17/11/2026).](img/apresentacao_demo_resultados.jpg)
+![Captura de reserva 2: transações da análise, com TX-11 sem alerta (17/11/2026).](../img/apresentacao_demo_resultados.jpg)
 
 # 4 Lembretes para o ensaio
 
@@ -387,7 +387,7 @@ Esta seção não faz parte das falas. **Repositório de pesquisa** é o clone `
 
 | Assunto | Arquivo |
 |---|---|
-| Manual completo do sistema | `docs/COMO_FUNCIONA_O_NODEWATCH.md` |
+| Manual completo do sistema | `docs/guias/COMO_FUNCIONA_O_NODEWATCH.md` |
 | AP, precisão, recall, recall por grupo | `modelos/resultados/avaliacao_lavagem.json`; `docs/ml/RELATORIO_ML.md`, seção 1 |
 | Candidatos na validação | `modelos/resultados/treino_lavagem.json` |
 | Atributos em NumPy e testes contra força bruta | `src/ml/preparacao.py`; `src/ml/incremental.py`; `testes/ml/test_referencia_financeira.py`; `testes/ml/test_incremental.py` |
@@ -396,7 +396,7 @@ Esta seção não faz parte das falas. **Repositório de pesquisa** é o clone `
 | Grafos no modelo: experimento e decisão | `docs/decisoes/0001-grafos-e-ml.md`; `pesquisa/atributos_grafo/` |
 | HI-Large (XGBoost e mais dados) | `pesquisa/hi_large/RELATORIO_HI_LARGE.md` |
 | Auditoria: XGBoost, regras, métricas próprias | Repositório de pesquisa: `auditoria/ml_feedback_professora/` |
-| Sessão e expiração | `src/painel/sessoes.py`; `docs/ui/PAINEL_ANALISTA.md` |
+| Sessão e expiração | `src/painel/sessoes.py`; `docs/guias/PAINEL_ANALISTA.md` |
 | Exemplo inventado | `dados/exemplos/transacoes_inventadas.csv` |
 
 ## 5.3 O que confirmar antes da apresentação

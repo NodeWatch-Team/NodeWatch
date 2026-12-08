@@ -1,16 +1,18 @@
-"""Gera docs/COMO_FUNCIONA_O_NODEWATCH.pdf a partir do Markdown (fonte principal).
+"""Gera o PDF de um documento Markdown com bloco ``<!--capa``, ao lado do próprio ``.md``.
+
+Por padrão gera ``docs/guias/COMO_FUNCIONA_O_NODEWATCH.pdf``; com ``--fonte``, a apresentação.
 
 Uso (da raiz do projeto)::
 
-    python docs/gerar_pdf_como_funciona.py
-    python docs/gerar_pdf_como_funciona.py --fonte docs/APRESENTACAO_NODEWATCH.md
-    python docs/gerar_pdf_como_funciona.py --png pasta_paginas   # também salva cada página em PNG
+    python scripts/docs/gerar_pdf.py
+    python scripts/docs/gerar_pdf.py --fonte docs/apresentacao/APRESENTACAO_NODEWATCH.md
+    python scripts/docs/gerar_pdf.py --png pasta_paginas   # também salva cada página em PNG
 
 Requisitos: Chrome ou Edge (impressão headless) e ``pip install markdown pymupdf``.
 Nenhum dos dois faz parte das dependências de execução do NodeWatch.
 
-Passos: converte o Markdown em HTML (figuras SVG embutidas), imprime em A4,
-localiza a página de cada título, preenche o sumário, imprime de novo até os
+Passos: converte o Markdown em HTML (figuras SVG embutidas; as demais imagens são lidas da pasta do
+``.md``), imprime em A4, localiza a página de cada título, preenche o sumário, imprime de novo até os
 números estabilizarem, grava os marcadores e confere margens e páginas vazias.
 """
 
@@ -27,9 +29,8 @@ import tempfile
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-PASTA = Path(__file__).resolve().parent
-FONTE = PASTA / "COMO_FUNCIONA_O_NODEWATCH.md"
-DESTINO = PASTA / "COMO_FUNCIONA_O_NODEWATCH.pdf"
+RAIZ = Path(__file__).resolve().parents[2]
+FONTE = RAIZ / "docs" / "guias" / "COMO_FUNCIONA_O_NODEWATCH.md"
 MARGEM_PT = 18 / 25.4 * 72
 CANDIDATOS = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -110,7 +111,8 @@ def _limpo(trecho: str) -> str:
     return " ".join(html_mod.unescape(re.sub(r"<[^>]+>", "", trecho)).split())
 
 
-def para_html(texto: str) -> Tuple[str, List[Tuple[int, str, str]]]:
+def para_html(texto: str, base: Path) -> Tuple[str, List[Tuple[int, str, str]]]:
+    """HTML do corpo e lista de títulos; ``base`` é a pasta do ``.md``, de onde saem as imagens."""
     import markdown
 
     md = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc"], extension_configs={
@@ -118,10 +120,18 @@ def para_html(texto: str) -> Tuple[str, List[Tuple[int, str, str]]]:
     corpo = md.convert(texto)
 
     def embutir(m: re.Match) -> str:  # figuras SVG embutidas, com o título como legenda
-        svg = (PASTA / m.group(2)).read_text(encoding="utf-8")
+        svg = (base / m.group(2)).read_text(encoding="utf-8")
         return f'<div style="break-inside:avoid;margin:6pt 0 10pt">{svg}<p class="legenda">{m.group(1)}</p></div>'
 
     corpo = re.sub(r'<p><img alt="([^"]*)" src="([^"]+\.svg)"\s*/?></p>', embutir, corpo)
+
+    def absoluta(m: re.Match) -> str:  # o HTML é impresso de uma pasta temporária
+        src = m.group(2)
+        if re.match(r"^[a-z][a-z0-9+.-]*:", src, re.I):
+            return m.group(0)
+        return m.group(1) + (base / src).resolve().as_uri() + m.group(3)
+
+    corpo = re.sub(r'(<img [^>]*src=")([^"]+)(")', absoluta, corpo)
     corpo = re.sub(r"<svg ", '<svg style="width:100%;height:auto;display:block" ', corpo)
     corpo = re.sub(r'<h1 id="(s-parte-[^"]*)">', r'<h1 class="parte" id="\1">', corpo)
     titulos = [(int(n), ident, _limpo(t)) for n, ident, t in
@@ -202,7 +212,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             + "</div></div>")
     # o título do documento no Markdown não se repete: a capa já o traz
     corpo_md = re.sub(r"^# " + re.escape(campos["titulo"]) + r"\n", "", texto[m.end():], count=1, flags=re.M)
-    corpo, titulos = para_html(corpo_md)
+    corpo, titulos = para_html(corpo_md, fonte.parent)
     navegador = achar_navegador(a.navegador)
     paginas: Dict[str, int] = {}
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
