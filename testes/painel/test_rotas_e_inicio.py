@@ -57,6 +57,15 @@ def test_inicio_mostra_so_o_painel():
     assert "Origens extras" not in texto and "[AVISO]" not in texto
 
 
+def test_health_e_o_inicio_mostram_a_versao_do_sistema(cliente):
+    import src
+    saude = cliente.get("/health").get_json()
+    assert saude["status"] == "ok" and saude["version"] == src.__version__
+    assert {"provider", "model", "apiKeyConfigured"} <= set(saude)  # os campos de antes continuam
+    linhas = linhas_de_inicio("127.0.0.1", 5000, [])
+    assert linhas[0].strip() == f"Versao:   NodeWatch {src.__version__} (o que mudou: CHANGELOG.md)"
+
+
 def test_inicio_avisa_do_risco_quando_null_esta_liberada():
     linhas = linhas_de_inicio("127.0.0.1", 5000, ["null"])
     texto = "\n".join(linhas)

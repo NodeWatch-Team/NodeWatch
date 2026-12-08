@@ -55,6 +55,7 @@ from typing import Any, Callable, Dict, List, Optional
 import numpy as np
 import pandas as pd
 
+from src import __version__ as VERSAO_SISTEMA
 from src.ml.incremental import EstadoFinanceiro
 from src.ml.previsao import pontuar_lavagem
 from src.painel import armazenamento as arm
@@ -229,7 +230,7 @@ class GerenciadorAnalises:
         with self._trava:
             ms = sorted(self._manifestos.values(), key=lambda m: (m.get("ordem", 0), m["criada_em"]), reverse=True)[:max(1, int(limite))]
             return [{"id": m["id"], "dataset": {"nome": m["dataset"]["nome"], "id": m["dataset"]["id"]},
-                     "criada_em": m["criada_em"], "status": m["status"],
+                     "criada_em": m["criada_em"], "status": m["status"], "versao_sistema": m.get("versao_sistema"),
                      "descricao_status": DESCRICAO_STATUS.get(m["status"], ""),
                      "registros": m.get("contagens", {}).get("pontuadas"),
                      "alertas": m.get("contagens", {}).get("alertas"),
@@ -296,7 +297,7 @@ class GerenciadorAnalises:
             val = reg["validacao"]
             m: Dict[str, Any] = {
                 "id": aid, "criada_em": agora_iso(), "ordem": time.time_ns(), "iniciada_em": agora_iso(),
-                "concluida_em": None,
+                "concluida_em": None, "versao_sistema": VERSAO_SISTEMA,
                 "status": "em_andamento", "motivo": "",
                 "dataset": {"id": reg["id"], "nome": reg["nome"], "origem": reg["origem"], "bytes": reg["bytes"],
                             "sha256": val["sha256"], "formato": val["formato"], "formato_nome": val["formato_nome"],

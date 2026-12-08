@@ -293,7 +293,7 @@ respondem JSON, menos `/` e `/assets`. As de `/api/painel` exigem host local e m
 |---|---|---|
 | GET | `/` | Painel do analista (`interface/painel.html`) |
 | GET | `/assets/<arquivo>` | Arquivos estáticos do painel |
-| GET | `/health` | Situação do servidor e do Sentinel AI (provedor, modelo, se há chave) |
+| GET | `/health` | Versão do NodeWatch (`version`) e situação do servidor e do Sentinel AI (provedor, modelo, se há chave) |
 | GET | `/api/painel/estado` | Modelo carregado, limiar, faixas, limites e situação do assistente |
 | POST | `/api/painel/sessao` | Abre a sessão da aba |
 | POST | `/api/painel/sessao/pulso` | Mantém a sessão viva (410 se expirou) |
@@ -311,7 +311,7 @@ respondem JSON, menos `/` e `/assets`. As de `/api/painel` exigem host local e m
 | GET | `/api/painel/analises/<id>/fluxo` | Log da execução: transações já gravadas de `de` a `ate` (até 200), também durante a análise |
 | GET | `/api/painel/analises/<id>/visao` | Indicadores do recorte |
 | GET | `/api/painel/analises/<id>/transacoes` | Página da tabela (filtros, ordenação, tamanho) |
-| GET | `/api/painel/analises/<id>/transacoes/<id_exibicao>` | Detalhe de uma transação |
+| GET | `/api/painel/analises/<id>/transacoes/<id_exibicao>` | Detalhe de uma transação, com a versão do modelo e a versão do sistema que fizeram a análise |
 | GET | `/api/painel/analises/<id>/grafo` | Grafo da conta em foco, com limites e sequências |
 | GET | `/api/painel/operacao/desempenho` | CPU, RAM, latências e vazão |
 | GET | `/api/painel/operacao/logs` | Logs do sistema ou de ML (`tipo=sistema\|ml`) |
@@ -338,7 +338,7 @@ no modelo (regras RN-D01 a RN-D11).
 | `artefatos_ml/modelo_unificado.joblib`, `metadados_modelo.json` | Modelo instalado a partir de `modelos/` | Trocado quando a versão do manifesto muda |
 | `artefatos_ml/painel/datasets/<id>/` | Arquivo enviado (`dados.csv` ou `dados.zip`) e registro | 10 enviados mais recentes |
 | `artefatos_ml/painel/analises/<id>/resultados.sqlite` | Uma linha por transação: IDs, contas, valores, score bruto e 0–1000, alerta, motivos, colunas extras | 20 análises mais recentes |
-| `artefatos_ml/painel/analises/<id>/manifesto.json` | Status, etapas, contagens, versão e limiar do modelo, avisos (escrita atômica) | Junto com a análise |
+| `artefatos_ml/painel/analises/<id>/manifesto.json` | Status, etapas, contagens, versão do sistema (`versao_sistema`; ausente nas análises anteriores a 08/12/2026), versão e limiar do modelo, avisos (escrita atômica) | Junto com a análise |
 | `artefatos_ml/painel/logs/sistema.jsonl`, `ml.jsonl` | Eventos sem contas, linhas, chaves nem caminhos | Até 500 entradas na tela; arquivo gira em 2 MB |
 
 **Datasets do servidor** (aparecem na lista sem envio): `dados/`, `dados/exemplos/` (exemplos inventados
@@ -673,7 +673,7 @@ Convenções de nomes e de documentos: [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 | HI-Small | Dataset sintético do IBM AML usado no treino e no teste |
 | ID de exibição | Número sequencial (TX-000001…) dado pela ordem cronológica; não é o ID original |
 | Limiar | Valor bruto 0,0910, escolhido na validação, que vira o score 701 |
-| Manifesto | `manifesto.json` da análise: status, etapas, contagens, versão e limiar |
+| Manifesto | `manifesto.json` da análise: status, etapas, contagens, versão do sistema, versão e limiar do modelo |
 | Motivos verificáveis | Fatos conferíveis por regras fixas; não explicam a decisão do modelo |
 | Point-in-time | Calculado só com o que aconteceu antes da transação |
 | Recorte | Conjunto de transações que passa pelos filtros; vale para todas as vistas |

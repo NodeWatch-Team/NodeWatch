@@ -8,6 +8,9 @@ com Python 3.15.2. Repita a verificação (seção 5) a cada semestre, antes de 
 
 **Atualização de 08/12/2026:** R26, R27 e R28 corrigidos (seção 4), e a suíte rodou também em Ubuntu, num clone limpo
 (linha CI da seção 2).
+Depois veio o R33. A versão do sistema aparece no `/health`, no início do servidor, no manifesto de cada análise nova
+e em Dados técnicos, no detalhe da transação. Isso foi conferido no ambiente de teste com uma análise nova e com
+uma antiga, que mostra "—".
 
 | status | significado |
 |---|---|
@@ -33,7 +36,7 @@ com Python 3.15.2. Repita a verificação (seção 5) a cada semestre, antes de 
 | área | funcionalidade | status | como foi verificado | evidência |
 |---|---|---|---|---|
 | Servidor | Sobe em `127.0.0.1:5000`, instala e confere o modelo | Funciona | `python src/servidor.py` | `[OK] Modelo de ML pronto: lavagem-20261102T083253Z (já instalado)` |
-| Servidor | `/health` | Funciona | Chamada HTTP | 200, provedor `gemini`, `apiKeyConfigured: false` |
+| Servidor | `/health` | Funciona | Chamada HTTP | 200, provedor `gemini`, `apiKeyConfigured: false`; em 08/12/2026, também `version: 1.0.1` |
 | Segurança | Só host local e mesma origem | Funciona | Testes | `test_sessao_e_acesso.py` (17 testes) |
 | Sessão | Abrir, pulso de 15 s, expirar em 150 s, encerrar | Funciona | API ponta a ponta + testes | Política lida em `/sessao`; `test_pulso_renova_e_a_sessao_expira_sem_ele` |
 | Datasets | CSV com erros recusado com explicação | Funciona | API ponta a ponta | Status `invalido`, problemas com coluna, linha, valor e correção |

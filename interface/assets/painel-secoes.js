@@ -709,6 +709,7 @@
             /* score, faixa e alerta já estão no medidor e no título: aqui só o que é técnico */
             h(Pares, { itens: [['Score original do modelo', f.numero(t.score_bruto, 4) + ' (0 a 1, não calibrado)'],
               ['Limiar do modelo', f.numero(mod.limiar_alerta, 4) + ' na escala de 0 a 1'], ['Versão do modelo', mod.versao],
+              ['Versão do sistema', d.versao_sistema],
               ['Histórico da conta', t.historico_incompleto ? 'incompleto: menos de 72 h observadas antes desta transação' : 'ao menos 72 h observadas'],
               ['ID de exibição', f.idExibicao(t.id_exibicao, total)], ['ID original do arquivo', t.id_original || 'o arquivo não tem coluna de identificador'],
               ['Linha no arquivo', f.inteiro(t.linha_arquivo) + ' (o cabeçalho é a linha 1)']].concat(

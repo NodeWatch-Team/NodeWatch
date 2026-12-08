@@ -115,7 +115,20 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
 
 ## Não lançado
 
-Nada ainda. A próxima mudança entra aqui.
+### Adicionado
+- A versão do sistema aparece com ele rodando (R33). Ela fica:
+  - no `/health` (campo `version`);
+  - na primeira linha do início do servidor;
+  - no manifesto de cada análise nova (`versao_sistema`);
+  - no histórico de análises;
+  - em Dados técnicos, no detalhe da transação.
+- Análises gravadas antes desta mudança abrem normalmente e mostram "—" no lugar da versão.
+
+### Regras e decisões
+- Nenhuma regra mudou. É uma mudança de classe B: ao fechar, esta versão será a 1.1.0.
+
+### Ao atualizar
+- Nada.
 
 ---
 

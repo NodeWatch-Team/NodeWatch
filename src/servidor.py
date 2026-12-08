@@ -4,7 +4,7 @@ Rotas:
     /                 painel do analista (interface/painel.html)
     /assets/<arquivo> arquivos estáticos do painel (interface/assets)
     /api/painel/*     API do painel (src/painel/api.py)
-    /health           situação do servidor e do Sentinel AI
+    /health           versão do NodeWatch e situação do servidor e do Sentinel AI
 
 Ao iniciar, instala e confere o modelo de ML (src/ml/provisionamento.py) e só
 aceita pedidos locais (src/seguranca_local.py). O painel funciona sem chave de
@@ -34,6 +34,7 @@ if str(_PROJECT_ROOT) not in sys.path:
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 
+from src import __version__ as VERSAO_SISTEMA  # noqa: E402  (histórico de versões: CHANGELOG.md)
 from src.painel.api import bp as painel_bp  # noqa: E402
 
 # ---------------------------------------------------------------------------
@@ -92,9 +93,10 @@ def serve_assets(filename):
 
 @app.route("/health", methods=["GET"])
 def health():
-    """Health check do Sentinel AI."""
+    """Versão do NodeWatch e situação do servidor e do Sentinel AI."""
     return jsonify({
         "status": "ok",
+        "version": VERSAO_SISTEMA,
         "service": "Sentinel AI",
         "provider": PROVIDER,
         "model": _get_model_name(),
@@ -109,7 +111,7 @@ def linhas_de_inicio(host: str = HOST, porta: int = PORT, origens_extras=None) -
     """Endereços mostrados ao iniciar (e avisos de acesso fora do padrão local)."""
     origens_extras = ORIGENS_EXTRAS if origens_extras is None else origens_extras
     base = f"http://{host}:{porta}"
-    linhas = [f"  Servidor: {base}"]
+    linhas = [f"  Versao:   NodeWatch {VERSAO_SISTEMA} (o que mudou: CHANGELOG.md)", f"  Servidor: {base}"]
     if not seguranca_local.host_local(host):
         linhas.append(f"  [AVISO] SENTINEL_HOST={host}: o servidor deixa de ser so local. A API continua recusando"
                       " pedidos de outras origens, mas os dados ficam visiveis para quem alcancar esta maquina.")

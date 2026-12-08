@@ -66,6 +66,19 @@ def test_analise_completa_registra_etapas_reais_e_manifesto(ambiente, cenario):
     assert ambiente.cargas_do_modelo == 1
 
 
+def test_manifesto_e_historico_gravam_a_versao_do_sistema(ambiente, cenario):
+    import src
+    m = ambiente.analisar(cenario["dados"])
+    em_disco = json.loads((ambiente.raiz / pl.PASTA / m["id"] / "manifesto.json").read_text(encoding="utf-8"))
+    assert em_disco["versao_sistema"] == src.__version__ and em_disco["modelo"]["versao"] == "teste-painel-v1"
+    assert ambiente.analises.listar()[0]["versao_sistema"] == src.__version__
+    # análise gravada antes de a versão existir no manifesto: reabre e aparece no histórico sem versão
+    del em_disco["versao_sistema"]
+    gravar_json_atomico(ambiente.raiz / pl.PASTA / m["id"] / "manifesto.json", em_disco)
+    outro = pl.GerenciadorAnalises(ambiente.raiz, ambiente.datasets, lambda: None, ambiente.registro)
+    assert outro.obter(m["id"])["status"] == "concluida" and outro.listar()[0]["versao_sistema"] is None
+
+
 def test_analise_nao_tem_etapa_nem_dados_de_tipologias(ambiente, cenario):
     # a etapa "Tipologias registradas no dataset" saiu do fluxo: nenhuma etapa pulada, nada de tipologias no manifesto
     m = ambiente.analisar(cenario["dados"])

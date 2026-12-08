@@ -122,7 +122,7 @@ Os testes usam um provedor falso (nada sai do computador) e cobrem: leitura da c
 
 ## Validação
 
-- `python src/servidor.py` sobe o servidor; `/health` informa o provedor, o modelo e se há chave configurada;
+- `python src/servidor.py` sobe o servidor; `/health` informa a versão do NodeWatch, o provedor, o modelo e se há chave configurada;
 - sem chave, o painel e o assistente funcionam no modo local;
 - com chave, **Testar conexão** mostra *Sentinel AI conectado* ou o motivo da falha;
 - `.env` fora do controle de versão.

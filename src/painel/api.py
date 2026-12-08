@@ -528,7 +528,8 @@ def analises_detalhe(aid: str, id_exibicao: int):
         d = arm.detalhe(con, id_exibicao)
     finally:
         con.close()
-    return _json({"transacao": d, "modelo": m.get("modelo"), "conversao_score": m.get("conversao_score"),
+    return _json({"transacao": d, "modelo": m.get("modelo"), "versao_sistema": m.get("versao_sistema"),
+                  "conversao_score": m.get("conversao_score"),
                   "faixas": sc.FAIXAS, "aviso_faixas": sc.AVISO_FAIXAS,
                   "rotulo_disponivel": m["rotulo"]["disponivel"], "tipologias_disponiveis": _tem_tipologias(m),
                   "dataset": {"nome": m["dataset"]["nome"], "colunas": m["dataset"]["colunas"]}})

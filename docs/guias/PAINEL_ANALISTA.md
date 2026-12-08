@@ -11,7 +11,7 @@ Na raiz do projeto, com o ambiente virtual ativo. O terminal mostra o endereço 
 | endereço | o que é |
 |---|---|
 | `http://127.0.0.1:5000/` | **Painel do analista**: dataset, análise, filtros, contas, grafo e tabela. |
-| `http://127.0.0.1:5000/health` | situação do servidor e do Sentinel AI |
+| `http://127.0.0.1:5000/health` | versão do NodeWatch e situação do servidor e do Sentinel AI |
 
 A interface antiga (`/legado`: grafos de demonstração, seção de ML antiga, eventos e chat) foi removida em 17/11/2026; ela continua no histórico do Git. Endereços antigos com `/legado`, `#ml` ou `#grafos` não levam mais a lugar nenhum.
 
@@ -188,7 +188,7 @@ Cada entrada, do principal ao secundário: posição no fluxo (igual ao ID de ex
 
 ## Persistência
 
-- **Manifesto:** `artefatos_ml/painel/analises/<id>/manifesto.json`, com id, dataset, hash SHA-256, datas, status, etapas (a de pontuação com `ultimo_bloco`), duração, versão do modelo (com `sha256_treino` e `limites_treino` quando os metadados os têm), limiar, conversão do score, contagens, `metricas_parciais` (datasets com rótulo), avisos e erros. RAM e CPU não são gravadas. A escrita é atômica (arquivo temporário na mesma pasta e `os.replace`, com novas tentativas no Windows).
+- **Manifesto:** `artefatos_ml/painel/analises/<id>/manifesto.json`, com id, dataset, hash SHA-256, datas, status, versão do sistema (`versao_sistema`, que também aparece em Dados técnicos, no detalhe da transação), etapas (a de pontuação com `ultimo_bloco`), duração, versão do modelo (com `sha256_treino` e `limites_treino` quando os metadados os têm), limiar, conversão do score, contagens, `metricas_parciais` (datasets com rótulo), avisos e erros. RAM e CPU não são gravadas. A escrita é atômica (arquivo temporário na mesma pasta e `os.replace`, com novas tentativas no Windows).
 - **Resultados por transação:** `resultados.sqlite`, um arquivo por análise.
 
 **Por que SQLite e não JSON.** A tabela, os indicadores, as contas e o grafo filtram, ordenam e paginam no servidor. Um JSON teria de ser lido e percorrido inteiro a cada filtro. Medido com 2.076.752 transações (HI-Small, 01–03/09/2022): arquivo de 636 MB, visão geral em 0,4–1,7 s, página da tabela em 0,1–0,3 s, grafo em 0,1–0,2 s. O SQLite é da biblioteca padrão, grava em blocos durante a pontuação (o parcial fica consultável) e tem índices nos campos filtráveis.

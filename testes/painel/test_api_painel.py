@@ -115,6 +115,7 @@ def test_fluxo_completo_pela_api(cliente, analise):
     t = det["transacao"]
     assert t["alerta"] and t["faixa"] == "alta" and 0 <= t["score_bruto"] <= 1 and t["historico_incompleto"] is True
     assert det["modelo"]["versao"] == "teste-painel-v1" and det["modelo"]["limiar_alerta"] == 0.5
+    assert det["versao_sistema"] == analise["versao_sistema"] and det["versao_sistema"]  # gravada no manifesto
     assert det["rotulo_disponivel"] and det["tipologias_disponiveis"] is False and "não há integração bancária" in det["aviso_faixas"]
     assert "motivo_sem_tipologias" not in det and visao["tipologias"]["disponivel"] is False
     assert isinstance(t["motivos"], list)

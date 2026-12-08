@@ -57,9 +57,10 @@ Não mudam nenhuma regra. Cada uma precisa de teste e dos documentos do mapa de 
 | R12 | Notas do analista por transação ou conta, guardadas no SQLite da análise | Registrar o que já foi conferido | A nota é do analista, nunca entra no modelo (RN-M01, RN-M02); não vai ao Sentinel AI sem autorização (RN-A02) | |
 | R13 | Comparar duas análises do histórico (mesma versão de modelo) | Ver o que mudou entre períodos | Só com o mesmo limiar (RN-S04); avisar quando as versões diferem | |
 | R14 | Tema claro | Uso em sala e impressão | Precisa de variante da logo para fundo claro; sem biblioteca nova (RN-O05) | |
+| R33 | ~~Mostrar a versão do sistema com ele rodando: `/health`, início do servidor, manifesto de cada análise, histórico e detalhe da transação~~ Feito em 08/12/2026; está em "Não lançado" no CHANGELOG e abre a 1.1.0 | Saber com que versão cada análise foi feita; base para comparar análises (R13) e scores entre versões (R22) | Análises antigas não têm o campo e mostram "—" | branch `Modelagem-RN` |
 
-Estas ideias ainda **não foram pedidas** por ninguém: estão aqui como exemplos do que cabe no escopo. Só entram se a
-equipe quiser.
+R11 a R14 ainda **não foram pedidas** por ninguém: estão aqui como exemplos do que cabe no escopo. Só entram se a
+equipe quiser. R33 foi pedido em 08/12/2026.
 
 ## 3. Depois: exigem decisão registrada (classe C)
 
