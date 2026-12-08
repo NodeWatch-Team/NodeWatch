@@ -9,7 +9,7 @@ sem o HI-Small, sem chave de API e sem rede: usa dados sintéticos e pastas temp
 |---|---|
 | `ml/` | Formatos, atributos (lote, incremental e referência por força bruta), inferência, provisionamento, CLI de treino e a pesquisa do HI-Large |
 | `painel/` | Score, datasets, pipeline, armazenamento e grafo, sessão e acesso local, API, assistente e Sentinel AI, interface e inicialização |
-| `documentacao/` | Links, seções e caminhos citados nos `.md`; a documentação contra o código (rotas, limites, testes citados, modelo, contagem); imagens do site; termos proibidos de comunicação |
+| `documentacao/` | Links, seções e caminhos citados nos `.md`; a documentação contra o código (rotas, limites, testes citados, modelo, contagem); versão do sistema e `CHANGELOG.md`; imagens do site; termos proibidos de comunicação |
 
 **Que arquivo garante quais regras** (os IDs estão na
 [seção 9 do documento principal](../docs/DOCUMENTO_PRINCIPAL.md#9-regras-de-negócio)):
@@ -40,6 +40,7 @@ sem o HI-Small, sem chave de API e sem rede: usa dados sintéticos e pastas temp
 | `painel/test_ambiente_teste.py` | `scripts/ambiente_teste.py` | RN-O06 |
 | `documentacao/test_links.py` | links, seções citadas e caminhos em todos os `.md`, exceto os registros | CONTRIBUTING, seção 6 |
 | `documentacao/test_coerencia.py` | documento principal (API, limites, regras), `testes/README.md`, versão do modelo e contagem de testes do README | D7, RN-C02 |
+| `documentacao/test_versao.py` | `src/__init__.py` (`__version__`), `CHANGELOG.md` e seção 1 do documento principal | D7 |
 | `documentacao/test_imagens_do_site.py` | `scripts/site/preparar_imagens.py` e o site | RN-C05 |
 | `documentacao/test_comunicacao.py` | servidor, inicializadores, interface, site e guias | RN-C03 |
 

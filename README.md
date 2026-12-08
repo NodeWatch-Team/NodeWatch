@@ -2,7 +2,7 @@
 
 **Priorização de investigações de lavagem de dinheiro com Machine Learning e grafos.**
 
-![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB) ![scikit--learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E) ![Flask](https://img.shields.io/badge/Flask-3-000000) ![Testes](https://img.shields.io/badge/testes-392%20passando-2EA44F) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB) ![scikit--learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E) ![Flask](https://img.shields.io/badge/Flask-3-000000) ![Testes](https://img.shields.io/badge/testes-399%20passando-2EA44F) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
 
 O NodeWatch lê um arquivo de transações financeiras e pontua cada transação com um modelo de Machine Learning
 treinado no IBM AML HI-Small (dados sintéticos). O analista recebe uma fila de prioridades:
@@ -240,6 +240,7 @@ NodeWatch/
 ├── pesquisa/                estudos que não entram no modelo distribuído (HI-Large, atributos de grafo)
 ├── docs/                    documentação do sistema e, separado, o material acadêmico
 ├── index.html, site-assets/ site de apresentação (GitHub Pages)
+├── CHANGELOG.md             histórico de versões: o que mudou em cada uma
 ├── CONTRIBUTING.md          padrões do repositório
 └── CLAUDE.md                instruções para sessões do Claude Code
 ```
@@ -255,12 +256,14 @@ Cada pasta tem um `README.md` com o conteúdo, como usar e as regras.
 | entender o projeto em 5 minutos | [`docs/projeto/CONTEXTO.md`](docs/projeto/CONTEXTO.md) |
 | a referência do sistema: arquitetura, fluxos, telas, API, dados, regras de negócio, pastas | [`docs/DOCUMENTO_PRINCIPAL.md`](docs/DOCUMENTO_PRINCIPAL.md) |
 | saber o que funciona hoje | [`docs/projeto/ESTADO_DE_FUNCIONAMENTO.md`](docs/projeto/ESTADO_DE_FUNCIONAMENTO.md) |
+| saber o que mudou de uma versão para outra | [`CHANGELOG.md`](CHANGELOG.md) |
 | aprender o sistema passo a passo | [`docs/guias/COMO_FUNCIONA_O_NODEWATCH.md`](docs/guias/COMO_FUNCIONA_O_NODEWATCH.md) (também em PDF) |
 | usar e conhecer o painel | [`docs/guias/PAINEL_ANALISTA.md`](docs/guias/PAINEL_ANALISTA.md) |
 | treinar, avaliar ou entender o modelo | [`docs/ml/README.md`](docs/ml/README.md) e [`docs/ml/RELATORIO_ML.md`](docs/ml/RELATORIO_ML.md) |
 | saber como o modelo chega à máquina | [`modelos/README.md`](modelos/README.md) |
 | entender por que o modelo usa só grafo de 1 salto | [`docs/decisoes/0001-grafos-e-ml.md`](docs/decisoes/0001-grafos-e-ml.md) |
 | propor uma mudança ou contribuir | [`docs/projeto/ESCOPO_E_DIRETRIZES.md`](docs/projeto/ESCOPO_E_DIRETRIZES.md) e [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| saber para onde o projeto pode ir sem sair do foco | [`docs/projeto/MAPA_DE_EVOLUCAO.md`](docs/projeto/MAPA_DE_EVOLUCAO.md) |
 | apresentar o projeto | [`docs/apresentacao/APRESENTACAO_NODEWATCH.md`](docs/apresentacao/APRESENTACAO_NODEWATCH.md) |
 | ver tudo o que existe em `docs/` | [`docs/README.md`](docs/README.md) |
 
@@ -287,12 +290,16 @@ O [ROADMAP](docs/projeto/ROADMAP.md) classifica o trabalho futuro em quatro clas
   entre outros;
 - **fora do escopo:** bloquear transações, retreinar pela interface, score por conta e outros já avaliados.
 
+O [mapa de evolução](docs/projeto/MAPA_DE_EVOLUCAO.md) agrupa esses itens em frentes, com dependências, horizontes
+(agora, próximo semestre, TCC) e os sinais de que o trabalho está saindo do foco. O que mudou em cada versão, e
+qual é a atual, está no [CHANGELOG](CHANGELOG.md).
+
 ---
 
 ## Desenvolvimento
 
 ```bash
-python -m pytest -q                       # 392 testes, dados sintéticos, nenhum precisa do HI-Small nem de chave
+python -m pytest -q                       # 399 testes, dados sintéticos, nenhum precisa do HI-Small nem de chave
 python -m pytest -q testes/documentacao   # links, documentação contra o código, imagens do site, termos proibidos
 python scripts/ambiente_teste.py          # painel de teste em http://127.0.0.1:5001/, numa pasta isolada (artefatos_teste/)
 python -m src.treino.cli --help           # auditar, treinar, avaliar, prever, relatorio (precisa do HI-Small)

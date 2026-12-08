@@ -46,6 +46,7 @@ pastas e regras de negócio. Os fatos saem do código e foram conferidos no diag
 | **Para quem** | A pessoa analista de prevenção à lavagem de dinheiro, que decide o que investigar primeiro. |
 | **Situação** | Protótipo acadêmico, local (uma estação, `127.0.0.1`), treinado e avaliado em dados **sintéticos** (IBM AML HI-Small). |
 | **Modelo em uso** | `lavagem-20261102T083253Z`: Random Forest (scikit-learn 1.9.1, 100 árvores), 49 atributos, limiar de alerta 0,0910 (= score 701). |
+| **Versão do sistema** | `1.0.1`. O que mudou em cada versão, desde a de Teoria dos Grafos: [`CHANGELOG.md`](../CHANGELOG.md). A versão do modelo é outra coisa e só muda com um novo treino. |
 | **Tecnologia** | Python 3.12 ou mais novo (testado no 3.14 e no 3.15, que o CI também roda), Flask, SQLite, React 18 vendorizado sem build, scikit-learn. |
 | **Equipe** | Caio Winkler Marangoni, Guilherme Lombardi, Ryan dos Santos Veloso e Guilherme Libório Camargo. Orientação: Profa. Dra. Andrea Ono Sakai. |
 | **Trajetória** | Teoria dos Grafos (Grupo 4, 1º sem/2026) → Linguagens Formais e Autômatos (Grupo 1, 2º sem/2026; o autômato foi descartado e o ML foi a entrega) → próximo semestre → TCC. Detalhes em [`academico/`](academico/README.md). |
@@ -261,7 +262,7 @@ flowchart TD
     B -- "B: evolução sem mudar regra" --> C
     B -- "C: muda uma regra" --> D["Decisão em docs/decisoes/"] --> C
     B -- "D: fora do escopo" --> E["Não entra; fica registrado no ROADMAP"]
-    C --> F["pytest verde · DOCUMENTO_PRINCIPAL e ESTADO atualizados"]
+    C --> F["pytest verde · DOCUMENTO_PRINCIPAL e ESTADO atualizados<br/>linha em Não lançado do CHANGELOG"]
 ```
 
 ## 5. Telas
@@ -540,7 +541,8 @@ Valem para a tela, o README, os manuais, o site, os slides e o vídeo.
 NodeWatch/
 ├── README.md                  vitrine do projeto
 ├── CLAUDE.md                  regras e comandos para sessões do Claude Code
-├── CONTRIBUTING.md            padrões: pastas, nomes, documentos, commits, branches
+├── CONTRIBUTING.md            padrões: pastas, nomes, documentos, commits, branches, versões
+├── CHANGELOG.md               histórico de versões do sistema e modelo de registro
 ├── LICENSE                    MIT
 ├── iniciar.bat, iniciar.sh    início com um comando (Windows; Linux e macOS, em LF)
 ├── requirements.txt           servidor, painel e Sentinel AI (versão principal presa)
@@ -560,7 +562,7 @@ NodeWatch/
 └── docs/
     ├── README.md              índice da documentação e mapa de caminhos antigos
     ├── DOCUMENTO_PRINCIPAL.md este documento
-    ├── projeto/               contexto, estado de funcionamento, escopo, roadmap, panorama
+    ├── projeto/               contexto, estado de funcionamento, escopo, roadmap, mapa de evolução, panorama
     ├── decisoes/              registros de decisão numerados
     ├── guias/                 manual (e PDF), painel, Sentinel AI, inicializador
     ├── ml/                    documentação do modelo (parte gerada pelo treino)
@@ -651,7 +653,9 @@ Convenções de nomes e de documentos: [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 ## 13. Estado e próximos passos
 
 - **O que funciona hoje**, com a evidência de cada item: [`ESTADO_DE_FUNCIONAMENTO.md`](projeto/ESTADO_DE_FUNCIONAMENTO.md).
-- **O que vem depois**, por classe de mudança: [`ROADMAP.md`](projeto/ROADMAP.md).
+- **O que mudou em cada versão**: [`CHANGELOG.md`](../CHANGELOG.md).
+- **Para onde o projeto pode ir sem sair do foco**, por frente e horizonte: [`MAPA_DE_EVOLUCAO.md`](projeto/MAPA_DE_EVOLUCAO.md).
+- **O que vem depois**, item por item e por classe de mudança: [`ROADMAP.md`](projeto/ROADMAP.md).
 - **Por que as escolhas foram feitas**: [`decisoes/`](decisoes/README.md).
 - **Retrato de 07/12/2026**, com as divergências encontradas: [`PANORAMA.md`](projeto/PANORAMA.md).
 
