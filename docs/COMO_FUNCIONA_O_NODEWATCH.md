@@ -3,7 +3,7 @@ rotulo: Manual técnico e didático
 titulo: Como funciona o NodeWatch
 sub: O que o sistema faz, como uma análise é feita, como o Machine Learning é usado e o que os resultados permitem concluir.
 Projeto: NodeWatch — priorização de investigações de lavagem de dinheiro (Grupo 4)
-Integrantes: Caio Winkler Marangoni, Guilherme Lombardi, Ryan dos Santos Veloso, Julia Emily Leonardo Barbosa e Guilherme Liborio Camargo
+Integrantes: Caio Winkler Marangoni, Guilherme Lombardi, Ryan dos Santos Veloso e Guilherme Liborio Camargo
 Versão documentada: main de 17/11/2026, depois da reorganização do repositório
 Modelo: lavagem-20261102T083253Z (não foi retreinado para este manual)
 Data: 17/11/2026

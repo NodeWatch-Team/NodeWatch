@@ -3,7 +3,7 @@ rotulo: Material de estudo e apresentação
 titulo: NodeWatch: como explicar o projeto com segurança
 sub: Resumo de estudo, perguntas prováveis da professora, roteiro de cinco minutos e lembretes para o ensaio.
 Projeto: NodeWatch, Grupo 4
-Integrantes: Caio Winkler Marangoni, Guilherme Lombardi, Ryan dos Santos Veloso, Julia Emily Leonardo Barbosa e Guilherme Liborio Camargo
+Integrantes: Caio Winkler Marangoni, Guilherme Lombardi, Ryan dos Santos Veloso e Guilherme Liborio Camargo
 Versão descrita: main de 17/11/2026 (depois da reorganização do repositório)
 Modelo: lavagem-20261102T083253Z (não foi retreinado para este material)
 Data: 17/11/2026
@@ -403,7 +403,7 @@ Esta seção não faz parte das falas. **Repositório de pesquisa** é o clone `
 
 1. **O que a professora espera.** Os comentários chegaram por relato. Confirmem se ela espera um modelo escrito em NumPy, se a comparação com uma referência se referia a isso e se ela espera a comparação com GPU.
 2. **Como chamar a auditoria.** Ela foi conduzida pelo grupo com apoio de IA, em scripts isolados. Digam "auditoria do grupo, em scripts isolados" e confirmem se a disciplina pede declaração de uso de IA.
-3. **Integrantes.** A capa deste material lista cinco pessoas, e o README e o site listam quatro (sem Julia Emily Leonardo Barbosa). Confirmem a composição do grupo e corrijam o que estiver errado.
+3. **Integrantes.** Confirmado em 07/12/2026: o grupo tem quatro integrantes, os mesmos do README e do site. A capa foi corrigida.
 4. **Máquina da demonstração.** O modelo vem no repositório e é instalado sozinho no primeiro uso, mas o primeiro uso precisa de internet para as bibliotecas. Rodem o `iniciar.bat` antes, na máquina da apresentação, e testem no projetor.
 5. **Análises antigas na tela.** A lista **Recentes** mostra as análises gravadas nessa máquina. Decidam se limpam `artefatos_ml/painel/analises/`, com o servidor parado, ou expliquem caso apareçam.
 6. **Sentinel AI.** As respostas com chave real não foram testadas depois da revisão do prompt de 17/11. Não o usem ao vivo sem ensaiar.

@@ -9,7 +9,8 @@ treinado no IBM AML HI-Small (dados sintéticos) e entrega ao analista uma fila 
 alertas com motivos verificáveis, contas que concentram alertas e o grafo de quem enviou e recebeu o dinheiro.
 **Ele não bloqueia nem aprova nada**: o score indica o que investigar primeiro, e a decisão é sempre do analista.
 
-Projeto acadêmico de Ciência da Computação (Grupo 4), orientado pela Profa. Dra. Andrea Ono Sakai.
+Projeto acadêmico de Ciência da Computação, orientado pela Profa. Dra. Andrea Ono Sakai. A mesma equipe é o Grupo 4
+em Teoria dos Grafos e o Grupo 1 em Linguagens Formais e Autômatos.
 Site de apresentação: [nodewatch-team.github.io/NodeWatch](https://nodewatch-team.github.io/NodeWatch/).
 
 ![Painel do analista: visão geral de uma análise](docs/img/painel_visao.jpg)
