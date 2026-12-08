@@ -6,7 +6,7 @@ de documentar, apresentar ou mudar o sistema.
 **Atualizado em 07/12/2026.** Diagnóstico feito na branch `Modelagem-RN`, a partir do commit `a5f010b`, no Windows 11
 com Python 3.15.2. Repita a verificação (seção 5) a cada semestre, antes de cada entrega e quando o sistema mudar.
 
-**Atualização de 08/12/2026:** R26 e R27 corrigidos (seção 4), e a suíte rodou também em Ubuntu, num clone limpo
+**Atualização de 08/12/2026:** R26, R27 e R28 corrigidos (seção 4), e a suíte rodou também em Ubuntu, num clone limpo
 (linha CI da seção 2).
 
 | status | significado |
@@ -50,7 +50,7 @@ com Python 3.15.2. Repita a verificação (seção 5) a cada semestre, antes de 
 | Transações | Detalhe da transação | Funciona com ressalva | Navegador | Previsão, origem e destino, motivos; ainda mostra "sugestão de recusa ou bloqueio" na faixa (R01) |
 | Detalhes | Score e metodologia, Legenda | Funciona | Navegador | 5 blocos em cada aba |
 | Operação | Desempenho, logs do sistema e de ML, métricas oficiais | Funciona | Navegador | RAM e CPU a cada 3 s; latências por operação |
-| Assistente | Modo local | Funciona com ressalva | Navegador | Mostra o que vai junto; responde com os números da análise. Pergunta com duas intenções recebe resposta a uma só (R28) |
+| Assistente | Modo local | Funciona | Navegador | Mostra o que vai junto; responde com os números da análise. Pergunta com duas intenções recebe um parágrafo por parte; corrigido em `6f25aec` (R28) |
 | Assistente | Verificar conexão sem chave | Funciona | API ponta a ponta | Estado `nao_configurado`, categoria `sem_chave`, ação "Defina GEMINI_API_KEY…" |
 | Assistente | Sentinel AI com chave real (Gemini e Anthropic) | Não verificado | Sem chave nesta data | Erros e montagem do contexto cobertos por `test_sentinel_erros.py` e `test_assistente_sentinel.py` (R09) |
 | Modelo | Provisionamento e SHA-256 | Funciona | `python -m src.ml.provisionamento --sem-download` | OK; download pela `URL_PADRAO` conferido em 07/12/2026 (R02) |
@@ -100,6 +100,7 @@ e o estado incremental (7 s). A suíte inteira leva cerca de 2 minutos.
 | Banner do servidor ("Análise de Fraudes") e inicializador ("FRAUD DETECTION") contrariavam RN-C03 | `694db74`; teste `test_comunicacao.py` |
 | ID da conta quebrava em 4 ou 5 linhas na lista de contas prioritárias em 1280 px (R26) | `0016f5f`; teste `test_interface_revisao.py` |
 | Capturas do site e da apresentação mostravam a interface antiga (R27) | `9c08145`; teste de dimensões em `test_imagens_do_site.py` |
+| Assistente local respondia a uma só intenção por pergunta (R28) | `6f25aec`; teste `test_assistente_responde_a_cada_parte_de_uma_pergunta_com_duas_intencoes` |
 
 **Pendentes** (no [ROADMAP](ROADMAP.md)):
 
@@ -108,7 +109,6 @@ e o estado incremental (7 s). A suíte inteira leva cerca de 2 minutos.
 | R01 | Texto das faixas no detalhe da transação ("sugestão de recusa ou bloqueio") |
 | R09 | Sentinel AI com chave real |
 | R10 | Acessibilidade com leitor de tela |
-| R28 | Assistente local responde só uma intenção por pergunta |
 | R29 | Diários das Sprints de LFA com o nome do Scrum Master por preencher (só os autores decidem) |
 | R30 | `iniciar.bat` por duplo clique e `iniciar.sh` em Linux ou macOS |
 

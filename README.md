@@ -282,8 +282,7 @@ Ainda **não foram verificados**:
 Matriz completa e evidências: [`ESTADO_DE_FUNCIONAMENTO.md`](docs/projeto/ESTADO_DE_FUNCIONAMENTO.md).
 
 O [ROADMAP](docs/projeto/ROADMAP.md) classifica o trabalho futuro em quatro classes:
-- **agora:** o texto das faixas (R01), a correção pequena do assistente (R28) e as
-  verificações pendentes (R09, R10, R30);
+- **agora:** o texto das faixas (R01) e as verificações pendentes (R09, R10, R30);
 - **depois, com decisão registrada:** histórico anterior ao arquivo (R15) ou medição num período novo (R16),
   entre outros;
 - **fora do escopo:** bloquear transações, retreinar pela interface, score por conta e outros já avaliados.

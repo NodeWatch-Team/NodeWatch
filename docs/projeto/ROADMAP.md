@@ -22,7 +22,7 @@ Corrigem as divergências V1 a V12 do panorama. Baixo risco, sem mudar o comport
 
 **Situação em 08/12/2026:** R02 a R08 feitos na branch `Modelagem-RN`; R01, R09 e R10 continuam abertos. R26 a
 R30 vieram do diagnóstico de 07/12/2026 ([`ESTADO_DE_FUNCIONAMENTO.md`](ESTADO_DE_FUNCIONAMENTO.md), seção 4): R26 e
-R27 já foram feitos; R28 a R30 continuam abertos. R31, a padronização do repositório, foi feita em 07/12/2026.
+R27 e R28 já foram feitos; R29 e R30 continuam abertos. R31, a padronização do repositório, foi feita em 07/12/2026.
 
 | ID | Item | Origem | Regras | Classe | Responsável |
 |---|---|---|---|---|---|
@@ -38,7 +38,7 @@ R27 já foram feitos; R28 a R30 continuam abertos. R31, a padronização do repo
 | R10 | Ouvir o painel com um leitor de tela (NVDA ou Narrador) e testar `forced-colors` e `prefers-reduced-motion` no navegador | `PAINEL_ANALISTA.md`, Limitações | D10 | A | |
 | R26 | ~~Evitar que o ID da conta quebre em três linhas na lista de contas prioritárias em telas de 1280 px~~ Feito em 07/12/2026: `0016f5f`; o ID ocupa a linha inteira e o maior score desce para a linha de baixo | Diagnóstico de 07/12/2026 | D10 | A | branch `Modelagem-RN` |
 | R27 | ~~Recapturar `tela-dataset` e `tela-grafo` do site e as capturas de reserva da apresentação (`apresentacao_demo_*.jpg`), que mostram a interface antiga e citam o limite de 256 MB; depois rodar `python scripts/site/preparar_imagens.py`~~ Feito em 08/12/2026: `9c08145`; a `tela-dataset` saiu do site (a versão estática usa `tela-analise`, como a versão React) | Diagnóstico de 07/12/2026 | RN-C02, RN-C05 | A | branch `Modelagem-RN` |
-| R28 | Fazer o Assistente no modo local responder às duas partes de uma pergunta com duas intenções (hoje responde a uma só) | Diagnóstico de 07/12/2026 | RN-A01 | A | |
+| R28 | ~~Fazer o Assistente no modo local responder às duas partes de uma pergunta com duas intenções (hoje responde a uma só)~~ Feito em 08/12/2026: `6f25aec`; um parágrafo por parte com base, e a pergunta sobre o recorte não é mais desviada para a transação aberta | Diagnóstico de 07/12/2026 | RN-A01 | A | branch `Modelagem-RN` |
 | R29 | Preencher o nome do Scrum Master nos diários das Sprints de LFA. Só os autores podem fazer isso; a manutenção não altera os registros de `docs/academico/` | Diagnóstico de 07/12/2026 | — | A | autores |
 | R30 | Rodar `iniciar.bat` com duplo clique e `iniciar.sh` em Linux ou macOS; registrar a data | Diagnóstico de 07/12/2026 | D8 | A | |
 | R31 | ~~Padronizar o repositório: `docs/` por tipo de leitura, documento principal, estado de funcionamento, READMEs em todas as pastas, `CONTRIBUTING.md`, teste de links~~ Feito em 07/12/2026: [decisão 0002](../decisoes/0002-estrutura-do-repositorio.md), commits `917bc9a` a `9e53699` | Pedido da equipe para o próximo semestre e o TCC | RN-C02 | A | branch `Modelagem-RN` |
@@ -81,7 +81,7 @@ RN-M11.
 
 1. **R01** primeiro: é a única divergência que contradiz a regra central do projeto, e o texto aparece na tela.
 2. **R02 a R08** num bloco de manutenção (podem ir em commits separados, um por item).
-3. **R09, R10 e R30**: verificações que só pedem tempo de uma pessoa. **R28** é uma correção pequena.
+3. **R09, R10 e R30**: verificações que só pedem tempo de uma pessoa.
 4. Depois, a equipe escolhe entre **R15** (maior ganho para o analista sem trocar o modelo) e **R16** (base para
    qualquer troca de modelo).
 
