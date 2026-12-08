@@ -101,7 +101,7 @@ Visão geral, Investigação e Transações só ficam disponíveis com resultado
 
    Na troca de ordem entre a execução e a nova análise (início e fim da análise), o React recria a seção da nova análise em vez de mover a da execução: mover um nó no DOM zera a rolagem dele sem evento de rolagem, e o log ficava com o topo zerado e a janela virtual no fim da lista.
 4. **Recorte.** Um único conjunto de filtros vale para os indicadores, as contas, o grafo e a tabela. A barra do recorte mostra os filtros aplicados como chips; **Editar filtros** abre o formulário completo (que também abre sozinho quando o servidor recusa um valor, com a mensagem junto do campo).
-5. **Visão geral, contas e grafo.** Indicadores do recorte, até 10 contas de maior risco e o grafo da conta em foco.
+5. **Visão geral, contas e grafo.** Indicadores do recorte, as contas prioritárias (5 na Visão geral, 10 na Investigação) e o grafo da conta em foco.
 6. **Tabela e detalhes.** Página a página, com seletor de colunas. Por padrão, oito colunas; as demais aparecem ao expandir a linha (›). O ID de exibição abre os detalhes da transação: medidor do score, faixa e alerta em destaque, origem → destino, motivos verificáveis, tipologias e, recolhidos, os dados técnicos do score.
 7. **Análises recentes.** Abrem os resultados gravados, sem reprocessar.
 
@@ -145,7 +145,7 @@ São cinco etapas: não há etapa de tipologias. Manifestos gravados por versõe
 
 **Memória na análise.** A ordenação cronológica precisa de todas as linhas válidas juntas, então a análise mantém o dataset inteiro num DataFrame durante a ordenação e a pontuação. Sem o antigo limite de envio, um arquivo maior que a memória disponível termina com erro de memória, com causa e ação na tela ("divida o dataset por período"), sem derrubar o servidor nem perder o que já foi pontuado.
 
-Nada é treinado nem reajustado. A pontuação reusa `EstadoFinanceiro` e `pontuar_lavagem`, os mesmos do processamento de eventos. Uma análise por vez.
+Nada é treinado nem reajustado. A pontuação usa `EstadoFinanceiro` (atributos incrementais, `src/ml/incremental.py`) e `pontuar_lavagem` (modelo e motivos, `src/ml/previsao.py`). Uma análise por vez.
 
 **Estados da análise:** em andamento; concluída; cancelada (a pedido; vale o que foi pontuado até ali); parcial (interrompida sem pedido, por exemplo servidor reiniciado; vale o que foi processado); erro (com causa e ação sugerida).
 
@@ -236,7 +236,7 @@ Filtros: De, Até, Moeda, Alerta (Todos, Com alerta, Sem alerta), Valor mínimo 
 
 - **Posição:** lugar da linha na lista atual; muda com filtros e ordenação.
 - **ID de exibição:** ordem cronológica no dataset inteiro, com empate pela ordem da linha; não muda. O identificador original e a linha do arquivo ficam nos detalhes.
-- **Contas de maior risco:** 1º, quantidade de transações com alerta em que a conta participa no recorte; 2º, maior score entre elas; 3º, ordem alfabética. Não existe score por conta.
+- **Contas prioritárias:** 1º, quantidade de transações com alerta em que a conta participa no recorte; 2º, maior score entre elas; 3º, ordem alfabética. Não existe score por conta.
 
 ## Grafo
 
@@ -273,7 +273,7 @@ Para o usuário, o assistente se chama **Assistente de dúvidas** (botão fixo n
 | **Local** (padrão) | sem autorização na tela, sem `GEMINI_API_KEY`, ou se o provedor falhar | nada: responde com o glossário, a ajuda e os números gravados (`src/painel/assistente.py`) |
 | **Sentinel AI** | o usuário marca "Permitir que o Sentinel AI use o contexto desta análise" (vale só para a aba) e há chave | a pergunta, o histórico da conversa e o contexto verificado descrito abaixo |
 
-**Contexto verificado** (`src/painel/contexto_sentinel.py`), montado no servidor a partir do que a tela já mostra: manifesto da análise; indicadores do recorte com os filtros atuais; contas de maior risco; até 10 transações com alerta de maior score (contas, valores, datas, scores, motivos); a transação aberta nos detalhes, quando o usuário clica em **Perguntar ao Assistente de dúvidas sobre esta transação**; dados do modelo (versão, limiar, critérios e as **importâncias globais** da floresta); métricas do teste oficial; e uma lista de limites. Não envia o arquivo do dataset, as demais transações, a chave nem caminhos da máquina. Enviar dados a um serviço externo exige a sessão ativa da aba.
+**Contexto verificado** (`src/painel/contexto_sentinel.py`), montado no servidor a partir do que a tela já mostra: manifesto da análise; indicadores do recorte com os filtros atuais; contas prioritárias; até 10 transações com alerta de maior score (contas, valores, datas, scores, motivos); a transação aberta nos detalhes, quando o usuário clica em **Perguntar ao Assistente de dúvidas sobre esta transação**; dados do modelo (versão, limiar, critérios e as **importâncias globais** da floresta); métricas do teste oficial; e uma lista de limites. Não envia o arquivo do dataset, as demais transações, a chave nem caminhos da máquina. Enviar dados a um serviço externo exige a sessão ativa da aba.
 
 **Fatos × inferências × hipóteses.** O bloco `PROMPT_PAINEL` obriga a resposta a separar **Fatos** (só o que está no contexto), **Inferências**, **Hipóteses** e **Limitações**. O modelo é uma floresta aleatória e não grava explicação por transação: perguntas como "por que esta transação foi classificada como suspeita?" são respondidas com o score, o limiar e os motivos verificáveis (fatos sobre a transação, não a explicação do modelo); as importâncias globais aparecem como informação sobre o modelo, nunca como "o que pesou nesta transação"; e o que não dá para saber é dito explicitamente.
 
@@ -377,7 +377,7 @@ Não verificados nesta rodada: NVDA (fala), `forced-colors` e `prefers-reduced-m
 python -m pytest testes/painel -q
 ```
 
-177 testes em `testes/painel/`: score e faixas, envio e validação, pipeline (progresso, cancelamento, parcial, erro, manifesto, reabertura), resultados (filtros sincronizados, denominadores, IDs, tipologias, top 10, grafo), API (legendas, métricas, logs, assistente), sessão e acesso local, ordem temporal, valor mínimo, vazões as regressões de interface (`test_interface_revisao.py`) e as rotas, mensagens de início e origens (`test_rotas_e_inicio.py`). A suíte inteira (`python -m pytest testes -q`) tem 385 testes.
+247 testes em `testes/painel/`: score e faixas, envio e validação, pipeline (progresso, cancelamento, parcial, erro, manifesto, reabertura), resultados (filtros sincronizados, denominadores, IDs, tipologias, top 10, grafo), API (legendas, métricas, logs, assistente), sessão e acesso local, ordem temporal, valor mínimo, vazões as regressões de interface (`test_interface_revisao.py`) e as rotas, mensagens de início e origens (`test_rotas_e_inicio.py`). A suíte inteira (`python -m pytest -q`) tem 319 testes (contagem de 07/12/2026).
 
 ### O que a tela mostra: ponto único `EXIBIR`
 
@@ -399,7 +399,6 @@ Testes: `testes/painel/test_exibicao.py` (estático e, com Node instalado, execu
 - **Uma análise por vez**, sem pausa e retomada: uma análise interrompida (cancelada ou com a sessão expirada) recomeça do zero.
 - **Acessibilidade:** conferida por teclas reais, contraste calculado, árvore de acessibilidade do Chrome e UI Automation do Windows. A fala de um leitor de tela (NVDA, Narrador) não foi ouvida.
 - **Aba em segundo plano por muito tempo:** testada por 400 s. Se o navegador congelar a aba (economia de energia ou de memória), os pulsos param e a sessão expira; a análise fica parcial, como numa aba fechada.
-- **PDFs desatualizados:** `docs/COMO_FUNCIONA_O_NODEWATCH.pdf` e `docs/APRESENTACAO_NODEWATCH.pdf` não foram regerados e ainda mostram os endereços antigos (`/#ml…`), que continuam funcionando pelo redirecionamento.
 - **Sem tempo real e sem retomada:** o painel analisa arquivos; não processa transações ao vivo nem continua uma análise interrompida.
 - **Grafo em tela estreita:** em 320 e 390 px, o grafo rola dentro da própria moldura (largura mínima de 660 px).
 - **Tema:** só o escuro; a logo tem "Node" em branco e não serve a fundo claro.

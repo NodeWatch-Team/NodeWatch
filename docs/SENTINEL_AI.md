@@ -7,8 +7,8 @@ tela é "Assistente de dúvidas"; "Sentinel AI" é o nome interno do motor (`src
 
 O assistente ajuda o analista a:
 
-- entender os resultados de uma análise (indicadores, score de 0 a 1000, alertas, motivos verificáveis, contas de
-  maior risco e o grafo da conta em foco);
+- entender os resultados de uma análise (indicadores, score de 0 a 1000, alertas, motivos verificáveis, contas
+  prioritárias e o grafo da conta em foco);
 - entender as métricas oficiais do modelo e os limites delas;
 - navegar pelo painel.
 

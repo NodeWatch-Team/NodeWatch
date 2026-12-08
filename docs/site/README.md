@@ -11,7 +11,7 @@ site-assets/
 ├── js/vivo.js      sistema de movimento: scroll, contadores, luz dos cartões, fluxos SVG
 ├── js/vivo-rede.js rede neural do fundo; roda num Web Worker (OffscreenCanvas) e, sem suporte, na própria página
 ├── js/site.js      menu, ampliação das capturas, link ativo, entrada suave (sem a camada viva)
-├── js/artigo.js    seção de Machine Learning em React 18 (abas e simulador de score)
+├── js/artigo.js    demonstrações em React 18: conversão do score (bloco 3), pipeline em abas (bloco 4), painel em 4 abas (bloco 5)
 ├── vendor/         react-18.3.1 e react-dom-18.3.1 (UMD, cópia de interface/assets/vendor) + licença
 └── img/            logo, ícones, og-image e capturas tela-*.jpg
 ```
@@ -21,7 +21,7 @@ site-assets/
 - Todos os caminhos no `index.html` começam com `./site-assets/…`. Nunca use `/…` (aponta para a raiz do domínio `github.io`, não do repositório) nem `../…`.
 - Nomes de arquivos e pastas do site em **minúsculas**: o servidor do Pages diferencia maiúsculas de minúsculas.
 - Nada depende do Flask, de `/api` ou de CDN: React vem de `site-assets/vendor/`, sem Babel (os componentes usam `React.createElement`).
-- Se o React não carregar, a seção de ML mostra a versão estática que está dentro de `#ml-interativo`.
+- Se o React não carregar, cada demonstração (`#conversao-score`, `#pipeline-interativo`, `#painel-demo`) mostra a versão estática que está dentro dela.
 - A camada viva (`vivo.css` + `vivo.js`) só decora: não altera textos nem números. Contadores e rótulos "decodificados" sempre terminam no texto original do HTML. Com "reduzir movimento" no sistema, tudo aparece parado e completo; sem `vivo.js`, a abertura em CSS termina visível do mesmo jeito.
 - Para desligar a camada viva, remova as duas linhas de `vivo.*` e o trecho `nv-intro` do `<head>` do `index.html`.
 - Desempenho: React e `artigo.js` carregam depois do `load` (ou quando o leitor se aproxima das demonstrações); o player do YouTube só carrega no clique da capa. Em toque, telas pequenas ou aparelhos modestos, `html.nv-leve` liga versões simplificadas dos efeitos mais caros (ver a seção 15 de `vivo.css`).
@@ -42,11 +42,17 @@ e abra `http://127.0.0.1:8000/`.
 
 ## Estrutura do artigo
 
-1. **Resumo**: problema (regras estáticas × *smurfing*/*layering*/falsos positivos), solução e KPIs.
-2. **Pipeline**: ingestão e validação → grafo → atributos e inferência → triagem visual, com as capturas do painel.
-3. **Machine Learning** (React): modelo de lavagem, rigor causal e simulador do score 0–1000.
-4. **Referência rápida**: algoritmos de grafo, Random Forest, métricas, stack e bases.
-5. **Ficha acadêmica**.
+Sete blocos, na ordem do menu (`index.html`):
+
+| Bloco | Menu | Conteúdo |
+|---|---|---|
+| 0 | Início | Título, a ideia em três frases (a máquina prioriza, a rede mostra, o analista decide) e o vídeo pitch |
+| 1 | Problema & Arquitetura | Por que cada transação parece normal; tipologias em grafo; evolução da versão legada para a arquitetura atual (decisão 0001) |
+| 2 | Criação do ML | Aprendizado supervisionado, base sintética IBM AML, 49 atributos causais, divisão temporal e por que as tipologias ficam fora da entrada |
+| 3 | Métricas & Score | O que cada métrica significa para a fila e a conversão de `predict_proba` para 0–1000 (demonstração em React) |
+| 4 | Produção & Eficiência | As cinco etapas do pipeline (demonstração em React), eficiência medida e observabilidade |
+| 5 | Painel & Grafos | Demonstração do painel em 4 abas (React) e capturas |
+| 6 | Escopo & Equipe | Escopo ético, limitações, ficha acadêmica e equipe |
 
 ## Fonte dos números
 
@@ -54,7 +60,7 @@ e abra `http://127.0.0.1:8000/`.
 |---|---|
 | 5.078.345 transações, 5.177 positivas, 8 tipologias, recall por tipologia | `docs/ml/RELATORIO_ML.md`, seção 1 |
 | AP 0,464; precisão 0,627; recall 0,407 (teste) | `docs/ml/RELATORIO_ML.md`, seção 1.3 |
-| 49 e 21 atributos | `docs/COMO_FUNCIONA_O_NODEWATCH.md` |
+| 49 atributos (27 de comportamento, 7 de formato, 15 de moeda) | `modelos/metadados_modelo.json`; `docs/COMO_FUNCIONA_O_NODEWATCH.md`, seção 6.3 |
 | Faixas 0–300 / 301–700 / 701–1000 e conversão ancorada no limiar 0,0910 | `src/painel/score.py` |
 
 ## Imagens
