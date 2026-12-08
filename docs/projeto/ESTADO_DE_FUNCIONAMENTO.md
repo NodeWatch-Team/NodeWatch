@@ -6,6 +6,9 @@ de documentar, apresentar ou mudar o sistema.
 **Atualizado em 07/12/2026.** Diagnóstico feito na branch `Modelagem-RN`, a partir do commit `a5f010b`, no Windows 11
 com Python 3.15.2. Repita a verificação (seção 5) a cada semestre, antes de cada entrega e quando o sistema mudar.
 
+**Atualização de 08/12/2026:** R26 e R27 corrigidos (seção 4), e a suíte rodou também em Ubuntu, num clone limpo
+(linha CI da seção 2).
+
 | status | significado |
 |---|---|
 | **Funciona** | Executado de ponta a ponta nesta data, com o resultado esperado |
@@ -41,7 +44,7 @@ com Python 3.15.2. Repita a verificação (seção 5) a cada semestre, antes de 
 | Análise | Sem rótulo, métricas do arquivo indisponíveis | Funciona | API ponta a ponta | "Este dataset não tem rótulo de lavagem." |
 | Análise | Assumir por outra aba e cancelar | Funciona | API ponta a ponta (200 mil linhas) | Status `cancelada`, parcial de 20.005 de 200.000 |
 | Visão geral | Leitura do recorte, faixas, contas, formatos | Funciona | Navegador | 4.873 de 5.000 no recorte (valor mínimo 1 tira 127); faixas 4.432 / 298 / 143 |
-| Investigação | Contas prioritárias | Funciona com ressalva | Navegador em 1280 px | O ID da conta quebra em 3 linhas na lista (R26) |
+| Investigação | Contas prioritárias | Funciona | Navegador em 1280, 768 e 375 px | ID da conta em uma linha nas 10 contas; corrigido em `0016f5f` (R26) |
 | Investigação | Grafo da conta em foco | Funciona | Navegador | 2 saltos, "30 de 486 contas · 60 de 3.196 arestas", agrupar, valores, ordem no tempo |
 | Transações | Tabela, ordenação, colunas, paginação | Funciona | Navegador | 4.873 registros, 98 páginas, 8 de 16 colunas |
 | Transações | Detalhe da transação | Funciona com ressalva | Navegador | Previsão, origem e destino, motivos; ainda mostra "sugestão de recusa ou bloqueio" na faixa (R01) |
@@ -59,7 +62,8 @@ com Python 3.15.2. Repita a verificação (seção 5) a cada semestre, antes de 
 | Inicialização | `iniciar.sh` | Funciona com ressalva | `bash -n` (sintaxe) | Não executado em Linux nem macOS (R30) |
 | Inicialização | `iniciar.bat` | Não verificado | Abre o navegador e prende o terminal | As etapas (.venv, pip, provisionamento, servidor, `/api/painel/estado`) são cobertas por `test_rotas_e_inicio.py`; falta o duplo clique (R30) |
 | Site | 7 seções e 3 demonstrações | Funciona | Navegador | Sem erros no console |
-| CI | GitHub Actions | Não verificado | Só roda depois do push | YAML válido; matriz Windows com Python 3.14 e 3.15 |
+| CI | GitHub Actions | Não verificado | Só roda depois do push | YAML válido; matriz Windows e Ubuntu com Python 3.14 e 3.15 (`03b09b6`) |
+| CI | Suíte em Linux | Funciona | Clone limpo no Ubuntu (WSL), Python 3.14.4, em 08/12/2026 | 388 aprovados e 3 pulados (sem Node no WSL); um teste dependia do CRLF do Windows e foi corrigido em `561acd5` |
 | Acessibilidade | Leitor de tela, `forced-colors`, movimento reduzido | Não verificado | Precisa de NVDA ou Narrador | R10 |
 
 ## 3. Testes e cobertura
@@ -87,13 +91,15 @@ e o estado incremental (7 s). A suíte inteira leva cerca de 2 minutos.
 
 ## 4. Defeitos e pendências
 
-**Corrigidos em 07/12/2026** (branch `Modelagem-RN`):
+**Corrigidos em 07 e 08/12/2026** (branch `Modelagem-RN`):
 
 | defeito | correção |
 |---|---|
 | `preparar_imagens.py` trocava as capturas atuais do site pelas antigas e gerava uma imagem que o site não usa | `8e5741b`: capturas atuais copiadas sem mudança; teste `test_imagens_do_site.py` |
 | Docstrings citavam o script de eventos removido, o "processamento de eventos" e a pasta antiga dos scripts do HI-Large | `de7314b` |
 | Banner do servidor ("Análise de Fraudes") e inicializador ("FRAUD DETECTION") contrariavam RN-C03 | `694db74`; teste `test_comunicacao.py` |
+| ID da conta quebrava em 4 ou 5 linhas na lista de contas prioritárias em 1280 px (R26) | `0016f5f`; teste `test_interface_revisao.py` |
+| Capturas do site e da apresentação mostravam a interface antiga (R27) | `9c08145`; teste de dimensões em `test_imagens_do_site.py` |
 
 **Pendentes** (no [ROADMAP](ROADMAP.md)):
 
@@ -102,8 +108,6 @@ e o estado incremental (7 s). A suíte inteira leva cerca de 2 minutos.
 | R01 | Texto das faixas no detalhe da transação ("sugestão de recusa ou bloqueio") |
 | R09 | Sentinel AI com chave real |
 | R10 | Acessibilidade com leitor de tela |
-| R26 | ID da conta quebra em 3 linhas na lista de contas prioritárias em 1280 px |
-| R27 | Capturas antigas: `tela-dataset` e `tela-grafo` do site e as capturas de reserva da apresentação |
 | R28 | Assistente local responde só uma intenção por pergunta |
 | R29 | Diários das Sprints de LFA com o nome do Scrum Master por preencher (só os autores decidem) |
 | R30 | `iniciar.bat` por duplo clique e `iniciar.sh` em Linux ou macOS |
