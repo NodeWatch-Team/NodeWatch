@@ -19,7 +19,7 @@ GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 GEMINI_API_VERSION = os.environ.get("GEMINI_API_VERSION", "v1beta")
 TEMPO_LIMITE_S = 60
 MAX_TOKENS_SAIDA = 4096  # o gemini-2.5-flash gasta parte do limite "pensando"; 1024 cortava respostas
-ANTHROPIC_MODEL = os.environ.get("SENTINEL_MODEL", "claude-sonnet-4-20250514")
+ANTHROPIC_MODEL = os.environ.get("SENTINEL_MODEL", "claude-sonnet-5-5")
 
 _gemini_client = None
 _anthropic_client = None

@@ -100,7 +100,9 @@ Detalhes em [`docs/SENTINEL_AI.md`](docs/SENTINEL_AI.md).
 |---|---|---|
 | `GEMINI_API_KEY` | (vazia) | ativa o Sentinel AI com o Gemini |
 | `SENTINEL_PROVIDER` | `gemini` | `gemini` ou `anthropic` |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | modelo usado |
+| `GEMINI_MODEL` | `gemini-2.5-flash` | modelo usado com o Gemini |
+| `ANTHROPIC_API_KEY` | (vazia) | ativa o Sentinel AI com a Anthropic (com `SENTINEL_PROVIDER=anthropic`) |
+| `SENTINEL_MODEL` | `claude-sonnet-5-5` | modelo usado com a Anthropic |
 | `SENTINEL_HOST` / `SENTINEL_PORT` | `127.0.0.1` / `5000` | endereço do servidor |
 
 </details>
