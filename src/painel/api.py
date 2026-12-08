@@ -30,7 +30,7 @@ Rotas:
     POST /api/painel/analises/<id>/assumir          [sessão] esta aba passa a ser a responsável pela análise
     GET  /api/painel/analises/<id>/fluxo?de=&ate=   log da execução: transações já gravadas por ID de exibição
                                                     (até 200; responde também durante a análise)
-    GET  /api/painel/analises/<id>/visao            indicadores e contas de maior risco do recorte
+    GET  /api/painel/analises/<id>/visao            indicadores e contas prioritárias do recorte
     GET  /api/painel/analises/<id>/transacoes       página da tabela (filtros, ordenação)
     GET  /api/painel/analises/<id>/transacoes/<n>   detalhes de uma transação (ID de exibição)
     GET  /api/painel/analises/<id>/grafo            grafo da conta em foco
@@ -254,7 +254,7 @@ def _estado_assistente() -> Dict[str, Any]:
             "disponivel": sit["disponivel"], "provedor": sit["provedor"], "modelo": sit["modelo"],
             "variavel_da_chave": sit["variavel_da_chave"], "servico_externo": True,
             "envia": ["a pergunta e o histórico desta conversa", "os indicadores do recorte com os filtros atuais",
-                      "as contas de maior risco e até 10 transações com alerta de maior score (contas, valores, "
+                      "as contas prioritárias e até 10 transações com alerta de maior score (contas, valores, "
                       "datas, scores e motivos)", "a transação aberta nos detalhes, se você pedir ajuda sobre ela",
                       "dados do modelo (versão, limiar, importâncias globais) e as métricas do teste oficial"],
             "nao_envia": "o arquivo do dataset, as demais transações, a chave e caminhos desta máquina",
@@ -552,8 +552,8 @@ def analises_grafo(aid: str):
     m, con = _aberta(aid)
     try:
         if not pedido:
-            return _json({"sem_foco": True, "motivo": "Nenhuma conta em foco. Selecione uma conta em Contas de "
-                          "maior risco ou preencha o filtro Conta de origem ou Conta de destino."})
+            return _json({"sem_foco": True, "motivo": "Nenhuma conta em foco. Selecione uma conta em Contas "
+                          "prioritárias ou preencha o filtro Conta de origem ou Conta de destino."})
         candidatas = arm.resolver_conta(con, pedido)
         if not candidatas:
             return _json({"sem_foco": True, "pedido": pedido,

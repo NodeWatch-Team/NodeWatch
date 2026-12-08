@@ -4,7 +4,7 @@ Tudo aqui é **lido** de onde o painel já lê (nada é estimado, resumido por I
 
 * ``analise``            manifesto da análise aberta (status, contagens, modelo, avisos);
 * ``recorte``            a mesma visão geral que a tela mostra, com os filtros atuais
-                         (``armazenamento.visao_geral``), inclusive as contas de maior risco;
+                         (``armazenamento.visao_geral``), inclusive as contas prioritárias;
 * ``alertas_principais`` as transações do recorte com alerta, de maior score (até ``MAX_ALERTAS``);
 * ``transacao_em_foco``  a transação aberta nos detalhes, quando o usuário pede ajuda sobre ela;
 * ``modelo``             o que o modelo salvo informa sobre si: família, parâmetros, limiar, critérios e as
@@ -166,7 +166,7 @@ def resumo_do_envio(ctx: Dict[str, Any]) -> List[str]:
     if a.get("aberta"):
         partes.append(f"análise {a['id']} ({a['dataset']})")
     if "recorte" in ctx and "registros" in ctx["recorte"]:
-        partes.append("indicadores do recorte com os filtros atuais e as contas de maior risco")
+        partes.append("indicadores do recorte com os filtros atuais e as contas prioritárias")
     if ctx.get("alertas_principais", {}).get("maiores_scores"):
         partes.append(f"{len(ctx['alertas_principais']['maiores_scores'])} transações com alerta de maior score")
     if "transacao_em_foco" in ctx and "id_na_tela" in ctx["transacao_em_foco"]:

@@ -99,16 +99,17 @@ AJUDA: List[Tuple[Tuple[str, ...], str, str]] = [
      "apague o campo para incluir valores menores. Voltar aos filtros iniciais desfaz os demais filtros."),
     (("coluna",), "Colunas da tabela", "Use o botão Colunas, acima da tabela, para exibir ou ocultar colunas, "
      "inclusive as colunas originais do dataset."),
-    (("ver grafo", "abrir grafo", "conta em foco"), "Abrir o grafo de uma conta", "Selecione uma conta em 'Contas "
-     "de maior risco', ou preencha o filtro Conta de origem ou Conta de destino e aplique."),
+    (("ver grafo", "abrir grafo", "conta em foco"), "Abrir o grafo de uma conta", "Na vista Investigação, "
+     "selecione uma conta em 'Contas prioritárias', ou preencha o filtro Conta de origem ou Conta de destino e "
+     "aplique."),
     (("sessao", "expira", "pulso", "fechar a aba", "fechei a aba"), "Sessão da interface",
      "Enviar, validar e analisar exigem a sessão desta página, que é renovada sozinha enquanto a página está "
      "aberta (mesmo minimizada ou em outra aba). Sem sinal por cerca de dois minutos e meio, a sessão expira e a "
      "análise para num ponto seguro, ficando parcial. Nada é retomado sozinho."),
     (("historico de analise", "analises recentes", "reabrir"), "Análises recentes", "A lista 'Análises recentes' "
      "abre os resultados gravados de análises anteriores, sem reprocessar."),
-    (("legenda",), "Legenda", "O botão Legenda, no topo, reúne o significado de cores, ícones, setas, estados e "
-     "termos usados em todas as áreas."),
+    (("legenda",), "Legenda", "A Legenda é a segunda seção da vista Detalhes: reúne o significado de cores, "
+     "ícones, setas, estados e termos usados em todas as áreas."),
 ]
 
 _CONCLUSAO = ("fraude", "fraudador", "culpad", "crime", "criminos", "lavou", "e lavagem", "houve lavagem",
@@ -117,7 +118,7 @@ _CONCLUSAO = ("fraude", "fraudador", "culpad", "crime", "criminos", "lavou", "e 
 O_QUE_SEI = ("Posso responder sobre: termos da tela (score, faixas, alerta, limiar, recorte, ID de exibição, "
              "rótulo, tipologias, grafo), como usar o painel (enviar, filtrar, colunas, cancelar, análises "
              "recentes) e fatos da análise ativa com os filtros atuais (quantas transações e alertas, período, "
-             "scores, contas de maior risco, formatos, tipologias, modelo).")
+             "scores, contas prioritárias, formatos, tipologias, modelo).")
 
 
 _POR_QUE = ("por que", "porque", "por q", "motivo", "classific", "suspeit", "influenc", "caracteristic")

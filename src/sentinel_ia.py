@@ -241,8 +241,8 @@ As **Restricoes Obrigatorias** acima valem integralmente.
 Use apenas o JSON `contexto_painel` abaixo. Ele foi montado pelo servidor a partir dos resultados gravados da
 analise, do modelo salvo e das metricas oficiais. Nunca invente numeros, contas, transacoes, atributos, pesos do
 modelo ou explicacoes. Se a informacao nao esta no contexto, diga que nao esta disponivel e sugira onde o
-analista pode ver na tela (Visao geral, Contas de maior risco, grafo, Registros, Detalhes da transacao,
-Legenda, painel operacional ☰).
+analista pode ver na tela (vistas Visao geral; Investigacao, com as Contas prioritarias e o grafo; Transacoes,
+com os detalhes de cada transacao; Detalhes, com a metodologia e a Legenda; e Operacao).
 
 ### Como o modelo funciona (para explicar corretamente)
 - Cabeca `lavagem`: floresta aleatoria (Random Forest) do scikit-learn, supervisionada, treinada no IBM AML
