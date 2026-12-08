@@ -2,7 +2,9 @@
 
 Versão 1.0, de **07/12/2026**. Lista o que pode ser feito a partir do estado descrito em
 [`PANORAMA.md`](PANORAMA.md), já classificado pelo filtro de escopo de
-[`ESCOPO_E_DIRETRIZES.md`](ESCOPO_E_DIRETRIZES.md) (seção 4.1).
+[`ESCOPO_E_DIRETRIZES.md`](ESCOPO_E_DIRETRIZES.md) (seção 4.1). A direção, as dependências entre os itens e os
+horizontes estão no [`MAPA_DE_EVOLUCAO.md`](MAPA_DE_EVOLUCAO.md). O que já foi feito, versão a versão, está no
+[`CHANGELOG.md`](../../CHANGELOG.md).
 
 | Classe | Significado | O que precisa antes do código |
 |---|---|---|
@@ -22,7 +24,8 @@ Corrigem as divergências V1 a V12 do panorama. Baixo risco, sem mudar o comport
 
 **Situação em 08/12/2026:** R02 a R08 feitos na branch `Modelagem-RN`; R01, R09 e R10 continuam abertos. R26 a
 R30 vieram do diagnóstico de 07/12/2026 ([`ESTADO_DE_FUNCIONAMENTO.md`](ESTADO_DE_FUNCIONAMENTO.md), seção 4): R26 e
-R27 e R28 já foram feitos; R29 e R30 continuam abertos. R31, a padronização do repositório, foi feita em 07/12/2026.
+R27 e R28 já foram feitos; R29 e R30 continuam abertos. R31, a padronização do repositório, foi feita em 07/12/2026. R32, o histórico de versões e o mapa de evolução, em
+08/12/2026.
 
 | ID | Item | Origem | Regras | Classe | Responsável |
 |---|---|---|---|---|---|
@@ -42,6 +45,7 @@ R27 e R28 já foram feitos; R29 e R30 continuam abertos. R31, a padronização d
 | R29 | Preencher o nome do Scrum Master nos diários das Sprints de LFA. Só os autores podem fazer isso; a manutenção não altera os registros de `docs/academico/` | Diagnóstico de 07/12/2026 | — | A | autores |
 | R30 | Rodar `iniciar.bat` com duplo clique e `iniciar.sh` em Linux ou macOS; registrar a data | Diagnóstico de 07/12/2026 | D8 | A | |
 | R31 | ~~Padronizar o repositório: `docs/` por tipo de leitura, documento principal, estado de funcionamento, READMEs em todas as pastas, `CONTRIBUTING.md`, teste de links~~ Feito em 07/12/2026: [decisão 0002](../decisoes/0002-estrutura-do-repositorio.md), commits `917bc9a` a `9e53699` | Pedido da equipe para o próximo semestre e o TCC | RN-C02 | A | branch `Modelagem-RN` |
+| R32 | ~~Numerar as versões do sistema (`src/__init__.py`), criar o histórico de versões com modelo de registro (`CHANGELOG.md`) e o mapa de evolução (`docs/projeto/MAPA_DE_EVOLUCAO.md`)~~ Feito em 08/12/2026, na versão 1.0.1; `test_versao.py` confere a versão | Pedido da equipe | D7 | A | branch `Modelagem-RN` |
 
 ## 2. Próximo: evoluções dentro do escopo (classe B)
 

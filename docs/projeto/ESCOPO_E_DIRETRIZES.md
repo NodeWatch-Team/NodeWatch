@@ -3,8 +3,21 @@
 Versão 1.0, de **07/12/2026**. Define o que o NodeWatch é, o que ele não é, os princípios que orientam as escolhas
 e o caminho para propor uma adição sem tirar o projeto do rumo.
 
-Estado atual: [`PANORAMA.md`](PANORAMA.md). Regras que o sistema cumpre: [`DOCUMENTO_PRINCIPAL.md`, seção 9](../DOCUMENTO_PRINCIPAL.md#9-regras-de-negócio).
-Trabalho futuro já classificado: [`ROADMAP.md`](ROADMAP.md).
+> **Atualização de 08/12/2026.** O sistema passou a ter número de versão (`src/__init__.py`), e toda mudança é
+> registrada no [`CHANGELOG.md`](../../CHANGELOG.md). A classe mais alta de uma versão decide qual número sobe: C
+> sobe o MAIOR, B o MENOR e A a CORREÇÃO. A direção das evoluções está no
+> [`MAPA_DE_EVOLUCAO.md`](MAPA_DE_EVOLUCAO.md). Mudaram aqui:
+> - a seção 4.3;
+> - a seção 5, com uma linha nova e a última linha;
+> - a seção 6;
+> - a linha "Estado atual" logo abaixo.
+>
+> O `PANORAMA.md` é um retrato de 07/12/2026 e não se atualiza. O estado vivo passou a ser o
+> `ESTADO_DE_FUNCIONAMENTO.md`.
+
+Estado atual: [`ESTADO_DE_FUNCIONAMENTO.md`](ESTADO_DE_FUNCIONAMENTO.md) (retrato de 07/12/2026: [`PANORAMA.md`](PANORAMA.md)). Regras que o sistema cumpre: [`DOCUMENTO_PRINCIPAL.md`, seção 9](../DOCUMENTO_PRINCIPAL.md#9-regras-de-negócio).
+Trabalho futuro já classificado: [`ROADMAP.md`](ROADMAP.md); direção e ordem: [`MAPA_DE_EVOLUCAO.md`](MAPA_DE_EVOLUCAO.md).
+O que mudou em cada versão: [`CHANGELOG.md`](../../CHANGELOG.md).
 
 ---
 
@@ -147,8 +160,11 @@ Como voltar atrás.
 1. Implemente com teste para cada regra nova ou alterada.
 2. Atualize o catálogo de regras (seção 9 do `DOCUMENTO_PRINCIPAL.md`), como diz a seção 4.4.
 3. Atualize os documentos da seção 5.
-4. Atualize o `PANORAMA.md` quando o estado do sistema mudar (componente novo, removido ou número de referência).
-5. Rode a suíte inteira e use o checklist da seção 6.
+4. Atualize o `ESTADO_DE_FUNCIONAMENTO.md` quando o que funciona mudar (componente novo, removido ou número de
+   referência).
+5. Registre a mudança em "Não lançado" no [`CHANGELOG.md`](../../CHANGELOG.md). Uma mudança de classe C fecha uma
+   versão MAIOR própria (seção "Como atualizar" do CHANGELOG).
+6. Rode a suíte inteira e use o checklist da seção 6.
 
 ### 4.4 Mudar, acrescentar ou revogar uma regra
 
@@ -178,7 +194,8 @@ O catálogo de regras é a seção 9 do [`DOCUMENTO_PRINCIPAL.md`](../DOCUMENTO_
 | **Inicializadores** | `iniciar.bat`, `iniciar.sh` (LF), `scripts/iniciar_nodewatch.ps1`; `docs/guias/INICIALIZADOR_WINDOWS.md`; `test_rotas_e_inicio.py` |
 | **Equipe, grupo ou endereços oficiais** | README, ficha do site (`index.html`), capas do manual e da apresentação e seus PDFs, `src/ml/provisionamento.py` e `modelos/MANIFESTO_MODELO.json` (endereço de download). `docs/academico/` não muda |
 | **Manual ou apresentação (`.md`)** | Gerar o PDF de novo: `python scripts/docs/gerar_pdf.py` (com `--fonte` para a apresentação) |
-| **Uma regra de negócio** | Decisão em `docs/decisoes/`; nota datada na seção 9 do `DOCUMENTO_PRINCIPAL.md`; `PANORAMA.md` se o estado mudou |
+| **Uma regra de negócio** | Decisão em `docs/decisoes/`; nota datada na seção 9 do `DOCUMENTO_PRINCIPAL.md`; `ESTADO_DE_FUNCIONAMENTO.md` se o que funciona mudou; nova versão MAIOR no `CHANGELOG.md` |
+| **Qualquer coisa que muda o sistema, a documentação ou o processo** | Uma linha em "Não lançado" no `CHANGELOG.md`. Ao fechar uma versão: `src/__init__.py` (`__version__`), o topo do `CHANGELOG.md` e a seção 1 do `DOCUMENTO_PRINCIPAL.md` (conferidos por `test_versao.py`) |
 | **Arquitetura, fluxos, telas, dados, configuração ou pastas** | A seção correspondente do `docs/DOCUMENTO_PRINCIPAL.md` (3 a 12) e, se o que funciona mudou, `docs/projeto/ESTADO_DE_FUNCIONAMENTO.md` |
 
 ## 6. Checklist antes do commit
@@ -187,6 +204,7 @@ O catálogo de regras é a seção 9 do [`DOCUMENTO_PRINCIPAL.md`](../DOCUMENTO_
 - [ ] `python -m pytest -q` passa inteiro.
 - [ ] Comportamento novo tem teste; nenhum teste depende do HI-Small, de chave de API ou de rede.
 - [ ] Os documentos do mapa de impacto (seção 5) foram atualizados.
+- [ ] A mudança tem uma linha em "Não lançado" no `CHANGELOG.md`, com o item do ROADMAP e a regra, quando houver.
 - [ ] Nenhum arquivo de `modelos/` teve o fim de linha convertido; scripts `.sh` continuam com LF.
 - [ ] Captura trocada → `python scripts/site/preparar_imagens.py` rodou.
 - [ ] Nada de `artefatos_ml/`, `artefatos_teste/`, `.env`, `ml_config.local.toml`, dados do IBM AML ou `*.sqlite` no commit.

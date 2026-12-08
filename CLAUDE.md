@@ -12,7 +12,9 @@ sintéticos (IBM AML HI-Small). O sistema **não bloqueia, não aprova e não co
   negócio (seção 9).
 - [`docs/projeto/ESTADO_DE_FUNCIONAMENTO.md`](docs/projeto/ESTADO_DE_FUNCIONAMENTO.md): o que funciona e o que não
   foi verificado.
-- [`CONTRIBUTING.md`](CONTRIBUTING.md): nomes, modelos de README e de documento, commits.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): nomes, modelos de README e de documento, commits, versões.
+- [`CHANGELOG.md`](CHANGELOG.md): o que mudou em cada versão; [`docs/projeto/MAPA_DE_EVOLUCAO.md`](docs/projeto/MAPA_DE_EVOLUCAO.md):
+  para onde o projeto pode crescer sem sair do foco.
 
 ## Comandos
 
@@ -36,7 +38,7 @@ sintéticos (IBM AML HI-Small). O sistema **não bloqueia, não aprova e não co
 | `scripts/` | Inicializador do Windows, ambiente de teste, exemplos, PDF (`scripts/docs/`) e imagens do site (`scripts/site/`) |
 | `pesquisa/` | Estudos que não mudam o modelo distribuído |
 | `docs/` | Documentação do sistema; `docs/academico/` fica separado (Grafos, LFA, TCC) |
-| raiz | `index.html` e `site-assets/` são o site do GitHub Pages |
+| raiz | `index.html` e `site-assets/` são o site do GitHub Pages; `CHANGELOG.md` é o histórico de versões |
 
 ## Regras do repositório
 
@@ -64,7 +66,8 @@ sintéticos (IBM AML HI-Small). O sistema **não bloqueia, não aprova e não co
    - D está fora do escopo.
 2. Escreva teste para comportamento novo.
 3. Atualize os documentos do mapa de impacto (seção 5 do mesmo arquivo), o `DOCUMENTO_PRINCIPAL.md` e, se o que
-   funciona mudou, o `ESTADO_DE_FUNCIONAMENTO.md`.
+   funciona mudou, o `ESTADO_DE_FUNCIONAMENTO.md`. Registre a mudança em "Não lançado" no `CHANGELOG.md`; a
+   versão só é fechada quando a equipe pedir (seção "Como atualizar" do CHANGELOG).
 4. Nos textos:
    - nunca diga "detecta fraude", "probabilidade de lavagem" nem que o modelo usa DFS ou Kosaraju (RN-C03);
    - o score é ordem de prioridade.

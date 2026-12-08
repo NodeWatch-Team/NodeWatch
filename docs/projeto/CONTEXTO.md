@@ -3,7 +3,7 @@
 Resumo curto para entender o projeto ou para colar no início de uma conversa com um assistente de IA. Para os
 detalhes, veja o [documento principal](../DOCUMENTO_PRINCIPAL.md).
 
-**Atualizado em 07/12/2026.**
+**Atualizado em 08/12/2026.**
 
 ## O que é
 
@@ -86,4 +86,6 @@ O catálogo completo é a seção 9 do documento principal. As principais:
 - Nunca commitar `.env`, `artefatos_ml/`, `artefatos_teste/`, `ml_config.local.toml`, os dados do IBM AML nem
   `*.sqlite`.
 - Padrão de commit: Conventional Commits, com o tipo em inglês e a descrição em português.
-- O que fazer depois: [`ROADMAP.md`](ROADMAP.md).
+- O que fazer depois: [`ROADMAP.md`](ROADMAP.md), item por item, e [`MAPA_DE_EVOLUCAO.md`](MAPA_DE_EVOLUCAO.md), a
+  direção e a ordem.
+- O que mudou em cada versão: [`CHANGELOG.md`](../../CHANGELOG.md). Toda mudança ganha uma linha em "Não lançado".

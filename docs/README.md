@@ -4,7 +4,7 @@
 - **sistema**: o que o NodeWatch é e como usar, manter e evoluir;
 - **material acadêmico**: registros das disciplinas, guardados como foram entregues.
 
-**Atualizado em 07/12/2026.**
+**Atualizado em 08/12/2026.**
 
 ## Por onde começar
 
@@ -13,6 +13,8 @@
 | entender o projeto em 5 minutos | [`projeto/CONTEXTO.md`](projeto/CONTEXTO.md) |
 | a referência do sistema: arquitetura, fluxos, telas, API, dados, regras de negócio e pastas | [`DOCUMENTO_PRINCIPAL.md`](DOCUMENTO_PRINCIPAL.md) |
 | saber o que funciona hoje e o que não foi verificado | [`projeto/ESTADO_DE_FUNCIONAMENTO.md`](projeto/ESTADO_DE_FUNCIONAMENTO.md) |
+| saber o que mudou de uma versão para outra | [`../CHANGELOG.md`](../CHANGELOG.md) |
+| saber para onde o projeto pode ir sem sair do foco | [`projeto/MAPA_DE_EVOLUCAO.md`](projeto/MAPA_DE_EVOLUCAO.md) |
 | aprender a usar, passo a passo | [`guias/COMO_FUNCIONA_O_NODEWATCH.md`](guias/COMO_FUNCIONA_O_NODEWATCH.md) |
 | propor uma mudança | [`projeto/ESCOPO_E_DIRETRIZES.md`](projeto/ESCOPO_E_DIRETRIZES.md) e [`../CONTRIBUTING.md`](../CONTRIBUTING.md) |
 
@@ -21,7 +23,7 @@
 | pasta ou arquivo | conteúdo |
 |---|---|
 | [`DOCUMENTO_PRINCIPAL.md`](DOCUMENTO_PRINCIPAL.md) | Referência única: identificação, escopo, arquitetura, fluxogramas, telas, API, dados, modelo e score, **regras de negócio**, estrutura de pastas, configuração, segurança e glossário |
-| [`projeto/`](projeto/README.md) | Contexto, estado de funcionamento, escopo e diretrizes, roadmap e o panorama de 07/12/2026 |
+| [`projeto/`](projeto/README.md) | Contexto, estado de funcionamento, escopo e diretrizes, roadmap, mapa de evolução e o panorama de 07/12/2026 |
 | [`decisoes/`](decisoes/README.md) | Registros de decisão numerados: por que cada escolha foi feita |
 | [`guias/`](guias/README.md) | Manual completo (`.md` e `.pdf`), guia do painel, Sentinel AI e inicializador do Windows |
 | [`ml/`](ml/README.md) | Modelo: protocolo, relatório, dicionário de dados, esquemas e resultados. Parte desses arquivos é gerada pelo treino |

@@ -3,7 +3,7 @@
 Padrões do repositório: onde cada coisa entra, como nomear, como escrever um README ou um documento, como fazer
 commits e o que conferir antes de cada um. Vale para a equipe, para quem chegar depois e para assistentes de IA.
 
-**Atualizado em 07/12/2026.** Decisão que definiu esta estrutura:
+**Atualizado em 08/12/2026.** Decisão que definiu esta estrutura:
 [`0002-estrutura-do-repositorio.md`](docs/decisoes/0002-estrutura-do-repositorio.md).
 
 ## 1. Antes de começar
@@ -43,6 +43,8 @@ Em resumo:
 | Estudo que não muda o modelo distribuído | `pesquisa/<estudo>/` |
 | Documento do sistema | `docs/` ([índice](docs/README.md)): referência no `DOCUMENTO_PRINCIPAL.md`, guias em `docs/guias/` |
 | Decisão que muda uma regra | `docs/decisoes/NNNN-titulo.md` |
+| O que mudou no sistema, para o histórico de versões | uma linha em "Não lançado" no [`CHANGELOG.md`](CHANGELOG.md) |
+| Ideia de evolução | um item no [`ROADMAP.md`](docs/projeto/ROADMAP.md), encaixado numa frente do [mapa de evolução](docs/projeto/MAPA_DE_EVOLUCAO.md) |
 | Figura ou captura | `docs/img/` (capturas em `docs/img/capturas/`) |
 | Material de disciplina ou do TCC | `docs/academico/<disciplina>/` ou `docs/academico/tcc/` |
 | Dados de exemplo inventados | `dados/exemplos/` (gerados por `scripts/gerar_exemplos.py`) |
@@ -150,6 +152,14 @@ Esses registros citam caminhos da época em que foram escritos. O
   - Use `!` quando a mudança quebra algo que já existia.
   - No corpo, diga o porquê e cite o item do ROADMAP ou a regra.
 - **Um assunto por commit.** Um defeito achado no meio do trabalho vai num `fix` próprio, com teste.
+- **Versões:** o sistema tem número `MAIOR.MENOR.CORREÇÃO`, em `src/__init__.py`.
+  - Toda mudança ganha uma linha em "Não lançado" no [`CHANGELOG.md`](CHANGELOG.md), no mesmo commit ou logo
+    depois.
+  - A versão é fechada quando o trabalho vai para a `main`, ao fim de uma entrega ou ao terminar uma mudança de
+    classe C.
+  - A classe mais alta decide o número: C sobe o MAIOR, B o MENOR e A a CORREÇÃO. Uma remoção que quebra o uso,
+    num commit com `!`, conta como C.
+  - O passo a passo e o modelo de uma versão estão no próprio CHANGELOG.
 
 ## 8. Cuidados com arquivos
 
@@ -170,7 +180,9 @@ documentação, confira também:
 - [ ] O que mudou no sistema está no [`DOCUMENTO_PRINCIPAL.md`](docs/DOCUMENTO_PRINCIPAL.md) e, se mudou o que
       funciona, no `ESTADO_DE_FUNCIONAMENTO.md`.
 - [ ] Arquivo ou pasta nova aparece no README da pasta.
+- [ ] A mudança tem uma linha em "Não lançado" no [`CHANGELOG.md`](CHANGELOG.md).
 - [ ] `python -m pytest -q testes/documentacao` passa: links e seções citadas, a documentação contra o código
-      (rotas, limites, testes citados nas regras, versão do modelo), imagens do site e termos proibidos.
+      (rotas, limites, testes citados nas regras, versão do modelo), a versão do sistema no CHANGELOG, imagens do
+      site e termos proibidos.
 - [ ] Teste novo ou removido: o selo e o comando de testes do README mostram a contagem nova (a suíte inteira
       confere).
