@@ -100,9 +100,11 @@ def test_envio_de_dataset_ignora_o_limite_global_do_app(tmp_path):
     cli = abrir_cliente(tmp_path, None)
     conteudo = escrever(tmp_path / "c.csv", CENARIO, com_rotulo=True).read_bytes()
     original = app.config["MAX_CONTENT_LENGTH"]
-    app.config["MAX_CONTENT_LENGTH"] = 1000
+    # 500 e não 1000: o CSV tem 987 bytes com LF (Linux) e 1001 com CRLF (write_text no Windows)
+    limite = 500
+    app.config["MAX_CONTENT_LENGTH"] = limite
     try:
-        assert len(conteudo) > 1000
+        assert len(conteudo) > limite
         r = cli.post("/api/painel/datasets", data={"arquivo": (io.BytesIO(conteudo), "grande.csv")},
                      content_type="multipart/form-data")
         json_grande = cli.post("/api/painel/assistente", json={"pergunta": "x" * 5000})
