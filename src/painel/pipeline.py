@@ -38,8 +38,8 @@ atômica) e ``resultados.sqlite``. Retenção: as ``MAX_ANALISES`` análises mai
 recentes; as mais antigas são removidas quando uma nova começa.
 
 Uma análise por vez. Nada é treinado nem reajustado: a pontuação reusa
-``EstadoFinanceiro`` e ``pontuar_lavagem`` (os mesmos do processamento de
-eventos e da área "Analisar dataset" anterior).
+``EstadoFinanceiro`` e ``pontuar_lavagem``; o estado incremental dá os mesmos atributos do cálculo em
+lote usado no treino (testes/ml/test_incremental.py).
 """
 
 from __future__ import annotations

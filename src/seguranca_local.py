@@ -23,7 +23,7 @@ Regras aplicadas a todo pedido (``verificar``):
    mesmo quando ``Origin`` vem como ``null``.
 
 Pedidos sem ``Origin`` (curl, scripts locais como
-``scripts/produtor_eventos_exemplo.py``, testes) continuam aceitos: um site
+``scripts/ambiente_teste.py``, testes) continuam aceitos: um site
 não consegue forjar a ausência desse cabeçalho num pedido entre origens que
 altere dados.
 

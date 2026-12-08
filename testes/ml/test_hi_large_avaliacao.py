@@ -1,4 +1,4 @@
-"""Ferramentas da avaliação do HI-Large (``scripts/hi_large``), com dados SINTÉTICOS.
+"""Ferramentas da avaliação do HI-Large (``pesquisa/hi_large/scripts``), com dados SINTÉTICOS.
 
 Verificam o que os experimentos assumem:
 

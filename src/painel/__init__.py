@@ -10,5 +10,5 @@ Módulos:
     assistente     respostas locais e verificáveis (glossário e fatos da análise)
 
 Nada aqui treina ou reajusta modelo: a pontuação usa o artefato salvo, com o
-mesmo estado incremental do processamento de eventos (``src/ml/incremental``).
+estado incremental de ``src/ml/incremental.py``, que dá os mesmos atributos do cálculo em lote do treino.
 """
