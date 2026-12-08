@@ -21,7 +21,8 @@ o commit. Item novo entra no horizonte certo, com a classe e as regras afetadas.
 Corrigem as divergências V1 a V12 do panorama. Baixo risco, sem mudar o comportamento acordado.
 
 **Situação em 07/12/2026:** R02 a R08 feitos na branch `Modelagem-RN`; R01, R09 e R10 continuam abertos. R26 a
-R30 vieram do diagnóstico do mesmo dia ([`ESTADO_DE_FUNCIONAMENTO.md`](ESTADO_DE_FUNCIONAMENTO.md), seção 4).
+R30 vieram do diagnóstico do mesmo dia ([`ESTADO_DE_FUNCIONAMENTO.md`](ESTADO_DE_FUNCIONAMENTO.md), seção 4). R31, a
+padronização do repositório, foi feita no mesmo dia.
 
 | ID | Item | Origem | Regras | Classe | Responsável |
 |---|---|---|---|---|---|
@@ -32,7 +33,7 @@ R30 vieram do diagnóstico do mesmo dia ([`ESTADO_DE_FUNCIONAMENTO.md`](ESTADO_D
 | R05 | ~~Atualizar `docs/guias/PAINEL_ANALISTA.md` (contagem de testes, menção a eventos, limitação dos PDFs) e `docs/apresentacao/SITE.md` (fonte "49 e 21", estrutura em 7 blocos)~~ Feito em 07/12/2026: `a760219` | V5, V6 | RN-C02 | A | branch `Modelagem-RN` |
 | R06 | ~~Corrigir a ajuda local sobre a Legenda, que hoje fica em Detalhes~~ Feito em 07/12/2026: `e62970d` | V7 | RN-A04 | A | branch `Modelagem-RN` |
 | R07 | ~~Fixar as versões principais de `requirements.txt`; documentar `SENTINEL_MODEL` e `ANTHROPIC_API_KEY` no `.env.example`; conferir o modelo padrão da Anthropic~~ Feito em 07/12/2026: `51e8b18`, `911bb83`; o modelo `claude-sonnet-5-5` não foi testado com chave real (ver R09) | V8, V9 | RN-A02, RN-O06 | A | branch `Modelagem-RN` |
-| R08 | ~~Integração contínua: GitHub Actions rodando `python -m pytest -q` a cada push e PR~~ Feito em 07/12/2026: `22b7c2f`; o primeiro resultado aparece no GitHub depois do push | V12 | RN-O06 | A | branch `Modelagem-RN` |
+| R08 | ~~Integração contínua: GitHub Actions rodando `python -m pytest -q` a cada push e PR~~ Feito em 07/12/2026: `22b7c2f`; o primeiro resultado aparece no GitHub depois do push. Desde o commit `ci: roda os testes em qualquer branch`, todo push dispara a suíte | V12 | RN-O06 | A | branch `Modelagem-RN` |
 | R09 | Confirmar o Sentinel AI com chave real depois da revisão do prompt de 17/11/2026: Gemini e, se a equipe usar, Anthropic com o novo padrão `claude-sonnet-5-5`; registrar a data | Manual 14.4 | RN-A02 a RN-A05 | A | |
 | R10 | Ouvir o painel com um leitor de tela (NVDA ou Narrador) e testar `forced-colors` e `prefers-reduced-motion` no navegador | `PAINEL_ANALISTA.md`, Limitações | D10 | A | |
 | R26 | Evitar que o ID da conta quebre em três linhas na lista de contas prioritárias em telas de 1280 px | Diagnóstico de 07/12/2026 | D10 | A | |
@@ -40,6 +41,7 @@ R30 vieram do diagnóstico do mesmo dia ([`ESTADO_DE_FUNCIONAMENTO.md`](ESTADO_D
 | R28 | Fazer o Assistente no modo local responder às duas partes de uma pergunta com duas intenções (hoje responde a uma só) | Diagnóstico de 07/12/2026 | RN-A01 | A | |
 | R29 | Preencher o nome do Scrum Master nos diários das Sprints de LFA. Só os autores podem fazer isso; a manutenção não altera os registros de `docs/academico/` | Diagnóstico de 07/12/2026 | — | A | autores |
 | R30 | Rodar `iniciar.bat` com duplo clique e `iniciar.sh` em Linux ou macOS; registrar a data | Diagnóstico de 07/12/2026 | D8 | A | |
+| R31 | ~~Padronizar o repositório: `docs/` por tipo de leitura, documento principal, estado de funcionamento, READMEs em todas as pastas, `CONTRIBUTING.md`, teste de links~~ Feito em 07/12/2026: [decisão 0002](../decisoes/0002-estrutura-do-repositorio.md), commits `917bc9a` a `9e53699` | Pedido da equipe para o próximo semestre e o TCC | RN-C02 | A | branch `Modelagem-RN` |
 
 ## 2. Próximo: evoluções dentro do escopo (classe B)
 
