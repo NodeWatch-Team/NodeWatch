@@ -56,8 +56,8 @@ mude a regra correspondente (seção 4). Os itens já avaliados estão no [`ROAD
 
 ### 2.3 O que mudou desde a especificação-base (RFC v1.0, 15/11/2026)
 
-O RFC em `docs/academico/lfa/RFC_Grupo1_Automatos_Fraude.md` é a especificação-base congelada e um registro
-acadêmico: **não é editado**. As mudanças posteriores ficam registradas aqui.
+O RFC em `docs/academico/linguagens_formais_e_automatos/RFC_Grupo1_Automatos_Fraude.md` é a especificação-base
+congelada e um registro acadêmico: **não é editado**. As mudanças posteriores ficam registradas aqui.
 
 | Data | Mudança | Item do RFC afetado | Commit |
 |---|---|---|---|

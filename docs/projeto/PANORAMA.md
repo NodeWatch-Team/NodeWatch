@@ -142,7 +142,7 @@ Nada abaixo foi corrigido neste levantamento. As prioridades e os responsáveis 
 | V8 | `src/sentinel_ia.py:22` | Modelo padrão da Anthropic fixado em `claude-sonnet-4-20250514` | Conferir se ainda está disponível; documentar `SENTINEL_MODEL` e `ANTHROPIC_API_KEY` no `.env.example` | Manutenção |
 | V9 | `requirements.txt` | `flask`, `flask-cors`, `anthropic`, `google-genai` e `python-dotenv` só com limite inferior (o ML é fixado); `pytest` aparece nos dois arquivos com regras diferentes | Fixar ou limitar as versões principais | Manutenção |
 | V10 | `src/ml/preparacao.py` (motivos) | Dois motivos usam limites p99 dominados por poucas contas (19.667 envios em 24 h e 14.230 destinos) e quase nunca aparecem | Revisar os limites (pendência já registrada no manual, 6.6) | Melhoria, exige decisão |
-| V11 | RFC v1.0 (`docs/academico/lfa/`) | Escrito em 15/11/2026; cita limites de envio, arquivo de padrões, interface antiga e caminhos que mudaram em 16–17/11 | **Não editar** (registro acadêmico). A diferença está em [`ESCOPO_E_DIRETRIZES.md`](ESCOPO_E_DIRETRIZES.md), seção 2.3 | Registro |
+| V11 | RFC v1.0 (`docs/academico/linguagens_formais_e_automatos/`) | Escrito em 15/11/2026; cita limites de envio, arquivo de padrões, interface antiga e caminhos que mudaram em 16–17/11 | **Não editar** (registro acadêmico). A diferença está em [`ESCOPO_E_DIRETRIZES.md`](ESCOPO_E_DIRETRIZES.md), seção 2.3 | Registro |
 | V12 | Repositório | Não há integração contínua: os testes só rodam na máquina de quem lembra de rodar | Criar um fluxo do GitHub Actions com `pytest` | Manutenção |
 
 ## 8. Limitações conhecidas (não são defeitos)

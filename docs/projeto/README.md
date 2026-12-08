@@ -16,10 +16,10 @@ Documentos para manter o NodeWatch dentro do escopo e acrescentar coisas novas s
    registrada.
 2. **Código e testes** dizem o que o sistema faz hoje.
 3. **Decisões** ([`docs/decisoes/`](../decisoes/)) dizem por que uma escolha foi feita.
-4. **RFC v1.0** (`docs/academico/lfa/RFC_Grupo1_Automatos_Fraude.md`) é a especificação-base de 15/11/2026, guardada
-   como registro acadêmico; o que mudou depois dela está em `ESCOPO_E_DIRETRIZES.md`, seção 2.3.
-5. **Manuais** (README, `docs/guias/COMO_FUNCIONA_O_NODEWATCH.md`, `docs/guias/PAINEL_ANALISTA.md`, `docs/guias/SENTINEL_AI.md`,
-   `docs/ml/README.md`) explicam o sistema para quem usa e mantém.
+4. **RFC v1.0** (`docs/academico/linguagens_formais_e_automatos/RFC_Grupo1_Automatos_Fraude.md`) é a
+   especificação-base de 15/11/2026, guardada como registro acadêmico; o que mudou depois dela está em `ESCOPO_E_DIRETRIZES.md`, seção 2.3.
+5. **Manuais** (README, `docs/guias/COMO_FUNCIONA_O_NODEWATCH.md`, `docs/guias/PAINEL_ANALISTA.md`,
+   `docs/guias/SENTINEL_AI.md`, `docs/ml/README.md`) explicam o sistema para quem usa e mantém.
 
 ## Fluxo de uma mudança
 
