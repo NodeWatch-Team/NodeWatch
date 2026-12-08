@@ -1,4 +1,4 @@
-# Modelo de ML distribuído com o repositório
+# modelos: modelo de ML distribuído com o repositório
 
 Esta pasta guarda o **modelo treinado** que o painel do analista usa, para que qualquer pessoa que clone o repositório consiga executar uma análise nova sem treinar nada e sem o dataset.
 
@@ -58,3 +58,17 @@ Não é preciso para usar o painel. Para reproduzir o treino:
 O novo modelo vai para `artefatos_ml/` e passa a ser usado. Para distribuí-lo, um mantenedor roda `python -m src.ml.provisionamento --preparar-distribuicao` (copia para esta pasta, sem caminhos da máquina, e regrava o manifesto), roda os testes e faz commit dos três arquivos juntos. O teste `test_manifesto_do_repositorio_confere_com_o_modelo_distribuido` falha se o modelo e o manifesto não corresponderem.
 
 > **Segurança:** arquivos `joblib` executam código ao serem carregados. O NodeWatch só carrega o modelo depois de conferir o SHA-256 com o manifesto versionado. Não substitua este arquivo por um de origem desconhecida.
+
+## Regras
+
+- **Não converta o fim de linha** de nenhum arquivo desta pasta: o SHA-256 do manifesto deixaria de conferir.
+  Confira com `git ls-files --eol modelos/`.
+- Trocar o modelo distribuído exige candidato congelado pela validação, medição num período ainda não consultado e
+  decisão registrada. O modelo, o manifesto, os metadados e `resultados/` vão no mesmo commit, gerados por
+  `--preparar-distribuicao` (RN-M11).
+- Nenhum arquivo daqui é editado à mão, exceto este README.
+
+## Veja também
+
+- [Documento principal, seção 8](../docs/DOCUMENTO_PRINCIPAL.md#8-modelo-e-score): modelo, limiar, score e motivos.
+- [`docs/ml/README.md`](../docs/ml/README.md): protocolo de treino e avaliação.

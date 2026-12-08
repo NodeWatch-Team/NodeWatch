@@ -70,6 +70,7 @@ Thumbs.db
 # dados/ é para os arquivos de cada máquina (HI-Small, PaySim...); só os exemplos inventados são versionados.
 dados/*
 !dados/exemplos/
+!dados/README.md
 
 # Logs e artefatos locais
 *.log

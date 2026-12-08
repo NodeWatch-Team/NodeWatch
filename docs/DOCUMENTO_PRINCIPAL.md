@@ -238,8 +238,8 @@ flowchart LR
 ```mermaid
 flowchart LR
     A["IBM AML HI-Small<br/>(fora do repositório)"] --> B["auditar"]
-    B --> C["treinar<br/>treino 01–07/09/2022, negativos subamostrados"]
-    C --> D["escolha do modelo e do limiar na validação<br/>08–09/09/2022"]
+    B --> C["treinar<br/>treino 01–06/09/2022, negativos subamostrados"]
+    C --> D["escolha do modelo e do limiar na validação<br/>07–08/09/2022"]
     D --> E["avaliar uma vez no teste congelado<br/>09–10/09/2022"]
     E --> F["--preparar-distribuicao<br/>modelos/ + manifesto com SHA-256"]
     F --> G["relatorio / documentar<br/>docs/ml/"]
@@ -386,8 +386,8 @@ contraria uma regra é defeito, a menos que uma decisão registrada em [`decisoe
 a regra antes.
 
 Catálogo levantado do código da `main` em 07/12/2026 (commit `5453187`, com a suíte de 319 testes passando). Até a
-reorganização da documentação, no mesmo dia, ficava num arquivo próprio em `docs/projeto/`; os identificadores não
-mudaram.
+reorganização da documentação, no mesmo dia ([decisão 0002](decisoes/0002-estrutura-do-repositorio.md)), ficava num
+arquivo próprio em `docs/projeto/`; os identificadores não mudaram.
 
 **Como ler.** Cada regra tem um identificador estável (`RN-` + categoria + número), o porquê, onde ela está no
 código e o teste que a garante. "Sem teste" quer dizer que a regra depende de revisão humana.
@@ -579,7 +579,7 @@ logs), `artefatos_teste/` (ambiente de teste), `ml_config.local.toml` e os dados
 | Figura ou captura | `docs/img/` (capturas em `docs/img/capturas/`) |
 | Material de disciplina ou do TCC | `docs/academico/<disciplina>/` ou `docs/academico/tcc/` |
 
-Convenções de nomes e de documentos: `CONTRIBUTING.md`, na raiz.
+Convenções de nomes e de documentos: [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 
 ## 11. Configuração
 

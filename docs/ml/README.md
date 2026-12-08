@@ -1,6 +1,20 @@
-# Módulo de ML do NodeWatch (`src/ml`)
+# ml: documentação do modelo de Machine Learning
 
-Manual completo do sistema: [`docs/guias/COMO_FUNCIONA_O_NODEWATCH.md`](../guias/COMO_FUNCIONA_O_NODEWATCH.md).
+Protocolo, resultados e dados do modelo de lavagem (`src/ml` e `src/treino`). Parte desta pasta é gerada pelo
+treino: mude o gerador, não o arquivo. Manual completo do sistema:
+[`docs/guias/COMO_FUNCIONA_O_NODEWATCH.md`](../guias/COMO_FUNCIONA_O_NODEWATCH.md).
+
+## Conteúdo
+
+| arquivo ou pasta | o que é | origem |
+|---|---|---|
+| `README.md` | Este guia: instalação, configuração, comandos, protocolo e estrutura | escrito à mão |
+| [`RELATORIO_ML.md`](RELATORIO_ML.md) | Resultados do treino e da avaliação | gerado por `relatorio` |
+| [`notas_relatorio.md`](notas_relatorio.md) | Notas que `relatorio` acrescenta ao fim do relatório | escrito à mão |
+| [`DICIONARIO_DADOS.md`](DICIONARIO_DADOS.md) | Campos, tipos e regras dos dados | gerado por `documentar` |
+| `esquemas/` | Contratos dos dados em JSON | gerado por `documentar` |
+| `exemplos/` | Amostra de previsões e relatórios de inferência | copiado de `artefatos_ml/` |
+| `resultados/` | Auditoria dos dados do HI-Small em JSON | copiado de `artefatos_ml/` |
 
 Uma tarefa, em scikit-learn: a cabeça `lavagem`, com o preparador `financeiro`, salva em um único artefato (`modelos/modelo_unificado.joblib`, instalado em `artefatos_ml/`).
 
@@ -97,7 +111,7 @@ A interface antiga (exploração de previsões, Analisar dataset, eventos, repla
 
 | Em `docs/ml` | Origem |
 |---|---|
-| `resultados/*.json` | Auditoria financeira e estudos (estrutura, atributos de grafo). A avaliação e o treino do modelo distribuído ficam em `modelos/resultados/`. Cópias de `artefatos_ml/`, com os caminhos absolutos trocados pelo nome do arquivo |
+| `resultados/*.json` | Auditoria financeira. Os estudos de estrutura e de atributos de grafo estão em `pesquisa/atributos_grafo/resultados/`. A avaliação e o treino do modelo distribuído ficam em `modelos/resultados/`. Cópias de `artefatos_ml/`, com os caminhos absolutos trocados pelo nome do arquivo |
 | `exemplos/previsoes_lavagem_amostra.csv` | Cabeçalho e 200 primeiras linhas de `artefatos_ml/exemplos/previsoes_lavagem_exemplo.csv`, gerado a partir das transações de 10/09/2022 sem rótulo, com o histórico anterior a esse dia (`--historico`) |
 | `exemplos/*.relatorio.json` | Relatórios de inferência dessas previsões, com os caminhos absolutos trocados pelo nome |
 | `RELATORIO_ML.md` | Gerado por `relatorio`, que acrescenta `notas_relatorio.md` ao final |
@@ -147,3 +161,9 @@ src/treino/        só offline (não roda no servidor)
 ```
 
 O artefato `joblib` executa código ao ser carregado. Carregue apenas artefatos gerados por você.
+
+## Veja também
+
+- [Documento principal, seção 8](../DOCUMENTO_PRINCIPAL.md#8-modelo-e-score): modelo, score e motivos, em resumo.
+- [`modelos/README.md`](../../modelos/README.md): o modelo distribuído e como ele chega a `artefatos_ml/`.
+- [`pesquisa/`](../../pesquisa/README.md): estudos que não mudam o modelo distribuído.

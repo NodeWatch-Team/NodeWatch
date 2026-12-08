@@ -21,6 +21,8 @@ Um arquivo por entrega. Depois de entregue, o arquivo vira registro e segue a re
 
 ## Ponto de partida
 
+- **O sistema hoje**: [documento principal](../../DOCUMENTO_PRINCIPAL.md), com arquitetura, fluxos e regras, e
+  [estado de funcionamento](../../projeto/ESTADO_DE_FUNCIONAMENTO.md).
 - **Escopo e regras**: [`ESCOPO_E_DIRETRIZES.md`](../../projeto/ESCOPO_E_DIRETRIZES.md). O que o TCC acrescentar
   precisa passar pelo filtro de escopo (seção 4.1); mudança de regra pede uma decisão em
   [`docs/decisoes/`](../../decisoes/README.md).

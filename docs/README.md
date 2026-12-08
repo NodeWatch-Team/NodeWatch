@@ -14,7 +14,7 @@
 | a referência do sistema: arquitetura, fluxos, telas, API, dados, regras de negócio e pastas | [`DOCUMENTO_PRINCIPAL.md`](DOCUMENTO_PRINCIPAL.md) |
 | saber o que funciona hoje e o que não foi verificado | [`projeto/ESTADO_DE_FUNCIONAMENTO.md`](projeto/ESTADO_DE_FUNCIONAMENTO.md) |
 | aprender a usar, passo a passo | [`guias/COMO_FUNCIONA_O_NODEWATCH.md`](guias/COMO_FUNCIONA_O_NODEWATCH.md) |
-| propor uma mudança | [`projeto/ESCOPO_E_DIRETRIZES.md`](projeto/ESCOPO_E_DIRETRIZES.md) |
+| propor uma mudança | [`projeto/ESCOPO_E_DIRETRIZES.md`](projeto/ESCOPO_E_DIRETRIZES.md) e [`../CONTRIBUTING.md`](../CONTRIBUTING.md) |
 
 ## Documentação do sistema
 
@@ -23,10 +23,10 @@
 | [`DOCUMENTO_PRINCIPAL.md`](DOCUMENTO_PRINCIPAL.md) | Referência única: identificação, escopo, arquitetura, fluxogramas, telas, API, dados, modelo e score, **regras de negócio**, estrutura de pastas, configuração, segurança e glossário |
 | [`projeto/`](projeto/README.md) | Contexto, estado de funcionamento, escopo e diretrizes, roadmap e o panorama de 07/12/2026 |
 | [`decisoes/`](decisoes/README.md) | Registros de decisão numerados: por que cada escolha foi feita |
-| [`guias/`](guias/) | Manual completo (`.md` e `.pdf`), guia do painel, Sentinel AI e inicializador do Windows |
+| [`guias/`](guias/README.md) | Manual completo (`.md` e `.pdf`), guia do painel, Sentinel AI e inicializador do Windows |
 | [`ml/`](ml/README.md) | Modelo: protocolo, relatório, dicionário de dados, esquemas e resultados. Parte desses arquivos é gerada pelo treino |
-| [`apresentacao/`](apresentacao/) | Roteiro da apresentação (`.md` e `.pdf`) e documentação do site |
-| [`img/`](img/) | Figuras dos documentos, capturas do painel (`capturas/`) e marca (`marca/`) |
+| [`apresentacao/`](apresentacao/README.md) | Roteiro da apresentação (`.md` e `.pdf`) e documentação do site |
+| [`img/`](img/README.md) | Figuras dos documentos, capturas do painel (`capturas/`) e marca (`marca/`) |
 
 ## Material acadêmico
 
@@ -43,7 +43,7 @@ projeto na época em que foram escritos.
 
 ## Caminhos antigos
 
-Em 07/12/2026, `docs/` foi reorganizada por tipo de leitura. Links antigos, como os dos registros acadêmicos, de
+Em 07/12/2026, `docs/` foi reorganizada por tipo de leitura ([decisão 0002](decisoes/0002-estrutura-do-repositorio.md)). Links antigos, como os dos registros acadêmicos, de
 commits anteriores ou de fora do repositório, levam aos lugares abaixo:
 
 | caminho antigo | caminho novo |

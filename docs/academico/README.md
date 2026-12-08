@@ -2,7 +2,7 @@
 
 Registros das disciplinas em que o NodeWatch foi construído, guardados como foram escritos. Esta pasta fica
 **separada da documentação do sistema**: para saber o que o NodeWatch é e como funciona hoje, comece pelo
-[README](../../README.md) da raiz.
+[README](../../README.md) da raiz e pelo [documento principal](../DOCUMENTO_PRINCIPAL.md).
 
 Atualizado em 07/12/2026.
 
