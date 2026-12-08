@@ -170,4 +170,7 @@ documentação, confira também:
 - [ ] O que mudou no sistema está no [`DOCUMENTO_PRINCIPAL.md`](docs/DOCUMENTO_PRINCIPAL.md) e, se mudou o que
       funciona, no `ESTADO_DE_FUNCIONAMENTO.md`.
 - [ ] Arquivo ou pasta nova aparece no README da pasta.
-- [ ] `python -m pytest -q testes/documentacao` passa: links, caminhos citados, imagens do site e termos proibidos.
+- [ ] `python -m pytest -q testes/documentacao` passa: links e seções citadas, a documentação contra o código
+      (rotas, limites, testes citados nas regras, versão do modelo), imagens do site e termos proibidos.
+- [ ] Teste novo ou removido: o selo e o comando de testes do README mostram a contagem nova (a suíte inteira
+      confere).

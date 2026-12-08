@@ -172,7 +172,7 @@ O catálogo de regras é a seção 9 do [`DOCUMENTO_PRINCIPAL.md`](../DOCUMENTO_
 | **Escala, faixas ou textos do score** | `src/painel/score.py`; `testes/painel/test_score.py` e `test_ordem_valor_score.py`; vista Detalhes (`painel-secoes.js`); simulador do site (`artigo.js`); `PROMPT_PAINEL`; README; manual 8.4; `PAINEL_ANALISTA.md` |
 | **Motivos verificáveis** | `preparacao.py` (`motivos`), `previsao.py`; manual 6.6; RFC não muda (é registro); `DOCUMENTO_PRINCIPAL.md` seção 8 e RN-S05 |
 | **Formato de entrada ou validação** | `src/ml/formatos.py`, `src/painel/datasets.py`, `src/ml/esquemas.py`; `python -m src.treino.cli documentar` (dicionário e esquemas); `python scripts/gerar_exemplos.py`; README ("Formato de entrada"); manual 9; `PAINEL_ANALISTA.md` (Datasets) |
-| **Rotas da API** | `src/painel/api.py`; seção 6 do `DOCUMENTO_PRINCIPAL.md`; tabela "API" de `PAINEL_ANALISTA.md`; `testes/painel/test_api_painel.py` e `test_rotas_e_inicio.py` |
+| **Rotas da API** | `src/painel/api.py`; seção 6 do `DOCUMENTO_PRINCIPAL.md` (conferida por `test_coerencia.py`); `testes/painel/test_api_painel.py` e `test_rotas_e_inicio.py` |
 | **Telas ou capturas** | `docs/img/capturas/`; depois `python scripts/site/preparar_imagens.py` (regenera `site-assets/img/`); `docs/img/` do README; `test_interface_revisao.py` e `test_exibicao.py` |
 | **Assistente ou prompt** | `src/sentinel_ia.py`, `src/painel/assistente.py`, `contexto_sentinel.py`; `docs/guias/SENTINEL_AI.md`; seção do assistente em `PAINEL_ANALISTA.md`; `test_assistente_sentinel.py`, `test_sentinel_erros.py` |
 | **Inicializadores** | `iniciar.bat`, `iniciar.sh` (LF), `scripts/iniciar_nodewatch.ps1`; `docs/guias/INICIALIZADOR_WINDOWS.md`; `test_rotas_e_inicio.py` |

@@ -289,20 +289,13 @@ Respostas do Sentinel AI aparecem com um traço ciano, o motor usado, a base env
 
 ## API
 
-Todas as rotas em `/api/painel` (`src/painel/api.py`):
+As rotas ficam em `src/painel/api.py`. A lista completa, com método e uso, é a
+[seção 6 do documento principal](../DOCUMENTO_PRINCIPAL.md#6-api), conferida contra o servidor por teste.
+Para o painel, as que mais importam:
 
-| rota | uso |
-|---|---|
-| `GET /estado` | modelo, limites, legendas, análise em andamento |
-| `GET /datasets`, `POST /datasets`, `GET /datasets/<id>`, `POST /datasets/<id>/validar` | catálogo, envio e validação |
-| `GET /analises`, `POST /analises`, `GET /analises/<id>`, `POST /analises/<id>/cancelar` | histórico, início, manifesto e cancelamento |
-| `GET /analises/<id>/fluxo?de=&ate=` | log da execução: transações gravadas de `de` a `ate` (até 200), também durante a análise |
-| `GET /analises/<id>/visao` | indicadores e contas do recorte |
-| `GET /analises/<id>/transacoes`, `GET /analises/<id>/transacoes/<n>` | página da tabela e detalhes |
-| `GET /analises/<id>/grafo` | grafo da conta em foco |
-| `GET /operacao/desempenho`, `/operacao/logs`, `/operacao/metricas` | painel operacional |
-| `POST /assistente` | Assistente de dúvidas: modo local ou Sentinel AI com o contexto da análise (com autorização) |
-| `POST /assistente/verificar` | testa a conexão com o provedor agora; devolve o estado (`conectado`, `falhou` com a categoria, `nao_configurado`) |
+- `GET /api/painel/estado`: modelo, limites, legendas e análise em andamento, lidos ao abrir a página;
+- `GET /api/painel/analises/<id>/fluxo?de=&ate=`: o log da execução, também durante a análise;
+- `POST /api/painel/assistente`: o Assistente de dúvidas, no modo local ou com o Sentinel AI.
 
 ## Revisão de aceitação (11/11/2026)
 
@@ -377,7 +370,7 @@ Não verificados nesta rodada: NVDA (fala), `forced-colors` e `prefers-reduced-m
 python -m pytest testes/painel -q
 ```
 
-247 testes em `testes/painel/`: score e faixas, envio e validação, pipeline (progresso, cancelamento, parcial, erro, manifesto, reabertura), resultados (filtros sincronizados, denominadores, IDs, tipologias, top 10, grafo), API (legendas, métricas, logs, assistente), sessão e acesso local, ordem temporal, valor mínimo, vazões as regressões de interface (`test_interface_revisao.py`) e as rotas, mensagens de início e origens (`test_rotas_e_inicio.py`). A suíte inteira (`python -m pytest -q`) tem 319 testes (contagem de 07/12/2026).
+Os testes de `testes/painel/` cobrem score e faixas, envio e validação, pipeline (progresso, cancelamento, parcial, erro, manifesto, reabertura), resultados (filtros sincronizados, denominadores, IDs, tipologias, top 10, grafo), API (legendas, métricas, logs, assistente), sessão e acesso local, ordem temporal, valor mínimo, vazões, as regressões de interface (`test_interface_revisao.py`) e as rotas, mensagens de início e origens (`test_rotas_e_inicio.py`). A contagem atual da suíte inteira está no selo do README.
 
 ### O que a tela mostra: ponto único `EXIBIR`
 

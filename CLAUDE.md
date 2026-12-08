@@ -18,7 +18,7 @@ sintéticos (IBM AML HI-Small). O sistema **não bloqueia, não aprova e não co
 
 ```powershell
 .venv\Scripts\python.exe -m pytest -q                        # suíte inteira (~2 min), sem HI-Small, chave ou rede
-.venv\Scripts\python.exe -m pytest -q testes/documentacao    # links, caminhos, imagens do site, termos proibidos
+.venv\Scripts\python.exe -m pytest -q testes/documentacao    # links, docs contra o código, imagens do site, termos
 .venv\Scripts\python.exe src/servidor.py                     # painel em http://127.0.0.1:5000/
 .venv\Scripts\python.exe scripts/ambiente_teste.py           # painel isolado em :5001 (artefatos_teste/)
 .venv\Scripts\python.exe -m src.ml.provisionamento --sem-download

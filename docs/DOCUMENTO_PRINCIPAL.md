@@ -279,7 +279,8 @@ vistas. O valor mínimo padrão é 1. Guia completo das telas: [`guias/PAINEL_AN
 
 ## 6. API
 
-Todas as rotas respondem JSON, menos `/` e `/assets`. As de `/api/painel` exigem host local e mesma origem
+Esta é a lista completa, conferida contra o servidor por `testes/documentacao/test_coerencia.py`. Todas as rotas
+respondem JSON, menos `/` e `/assets`. As de `/api/painel` exigem host local e mesma origem
 (RN-O01). Enviar, validar, analisar, cancelar, assumir e usar o Sentinel AI exigem a sessão ativa, no cabeçalho
 `X-NodeWatch-Sessao` (RN-E02, RN-A02).
 
@@ -302,7 +303,7 @@ Todas as rotas respondem JSON, menos `/` e `/assets`. As de `/api/painel` exigem
 | GET | `/api/painel/analises/<id>` | Manifesto: status, etapas, contagens |
 | POST | `/api/painel/analises/<id>/cancelar` | Cancela; o que foi pontuado continua valendo |
 | POST | `/api/painel/analises/<id>/assumir` | Passa a análise para a sessão desta aba |
-| GET | `/api/painel/analises/<id>/fluxo` | Log da execução: transações já gravadas, por ID de exibição |
+| GET | `/api/painel/analises/<id>/fluxo` | Log da execução: transações já gravadas de `de` a `ate` (até 200), também durante a análise |
 | GET | `/api/painel/analises/<id>/visao` | Indicadores do recorte |
 | GET | `/api/painel/analises/<id>/transacoes` | Página da tabela (filtros, ordenação, tamanho) |
 | GET | `/api/painel/analises/<id>/transacoes/<id_exibicao>` | Detalhe de uma transação |
@@ -310,7 +311,7 @@ Todas as rotas respondem JSON, menos `/` e `/assets`. As de `/api/painel` exigem
 | GET | `/api/painel/operacao/desempenho` | CPU, RAM, latências e vazão |
 | GET | `/api/painel/operacao/logs` | Logs do sistema ou de ML (`tipo=sistema\|ml`) |
 | GET | `/api/painel/operacao/metricas` | Métricas oficiais do modelo |
-| POST | `/api/painel/assistente/verificar` | Testa a conexão com o provedor, sem dados da análise |
+| POST | `/api/painel/assistente/verificar` | Testa a conexão com o provedor, sem dados da análise; devolve `conectado`, `falhou` (com a categoria) ou `nao_configurado` |
 | POST | `/api/painel/assistente` | Pergunta ao assistente (local ou Sentinel AI) |
 
 ## 7. Dados e persistência
@@ -599,8 +600,34 @@ Convenções de nomes e de documentos: [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 | `ml_config.exemplo.toml` → `ml_config.local.toml` | caminhos do HI-Small, datas de treino, validação e teste, semente, pastas |
 | `modelos/MANIFESTO_MODELO.json` | versão, SHA-256 e endereço de download do modelo distribuído (fim de linha LF) |
 
-Limites fixos no código: `MAX_ANALISES = 20`, `MAX_ENVIADOS = 10`, `MAX_EXTRAS = 20`, `BLOCO = 20_000`,
-`TAMANHO_PAGINA_MAX = 200`, `GRAFO_*` (seção 8), `TTL_S = 150`, `PULSO_S = 15`, `LIMITE_PERGUNTA = 300`.
+**Limites fixos no código.** Cada um fica num lugar só (diretriz D7), e
+`testes/documentacao/test_coerencia.py` confere esta tabela contra o código.
+
+| constante | valor | onde | o que limita |
+|---|---|---|---|
+| `SCORE_ALERTA` | 701 | `src/painel/score.py` | score a partir do qual a transação é alerta |
+| `CORTE_BAIXA` | 300 | `src/painel/score.py` | fim da faixa baixa |
+| `CORTE_INTERMEDIARIA` | 700 | `src/painel/score.py` | fim da faixa intermediária |
+| `MAX_ANALISES` | 20 | `src/painel/pipeline.py` | análises guardadas |
+| `BLOCO` | 20.000 | `src/painel/pipeline.py` | transações por bloco da pontuação; o cancelamento para no fim do bloco |
+| `MAX_ENVIADOS` | 10 | `src/painel/datasets.py` | datasets enviados guardados |
+| `MAX_EXTRAS` | 20 | `src/painel/datasets.py` | colunas extras guardadas |
+| `LINHAS_POR_BLOCO` | 200.000 | `src/painel/datasets.py` | linhas por bloco da validação |
+| `TAMANHO_PAGINA_PADRAO` | 50 | `src/painel/armazenamento.py` | linhas por página da tabela |
+| `TAMANHO_PAGINA_MAX` | 200 | `src/painel/armazenamento.py` | maior página |
+| `MAX_CONTAS_RISCO` | 10 | `src/painel/armazenamento.py` | contas prioritárias |
+| `GRAFO_PROFUNDIDADE_PADRAO` | 2 | `src/painel/armazenamento.py` | saltos do grafo ao abrir |
+| `GRAFO_PROFUNDIDADE_MAX` | 3 | `src/painel/armazenamento.py` | saltos do grafo no máximo |
+| `GRAFO_FRONTEIRA` | 300 | `src/painel/armazenamento.py` | contas exploradas por salto |
+| `GRAFO_MAX_NOS` | 30 | `src/painel/armazenamento.py` | contas desenhadas |
+| `GRAFO_MAX_ARESTAS` | 60 | `src/painel/armazenamento.py` | arestas desenhadas |
+| `TTL_S` | 150 | `src/painel/sessoes.py` | segundos sem pulso até a sessão expirar |
+| `PULSO_S` | 15 | `src/painel/sessoes.py` | segundos entre pulsos da aba |
+| `VALOR_MINIMO_PADRAO` | 1 | `src/painel/api.py` | valor mínimo inicial do recorte |
+| `LIMITE_PERGUNTA` | 300 | `src/painel/assistente.py` | caracteres da pergunta ao assistente |
+| `MAX_ALERTAS` | 10 | `src/painel/contexto_sentinel.py` | alertas no contexto do Sentinel AI |
+| `MAX_CONTAS` | 10 | `src/painel/contexto_sentinel.py` | contas no contexto do Sentinel AI |
+| `MAX_ITENS` | 12 | `src/painel/contexto_sentinel.py` | itens por lista no contexto do Sentinel AI |
 
 ## 12. Segurança e privacidade
 
