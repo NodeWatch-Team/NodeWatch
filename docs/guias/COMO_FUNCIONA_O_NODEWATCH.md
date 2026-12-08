@@ -140,7 +140,7 @@ tx-001,2025-03-10T09:00:00Z,301,MERCADO1,302,FORNEC01,120.5,US Dollar,120.5,US D
 
 **Passo 4 — Analisar.** Clique em **Analisar**. O acompanhamento mostra as cinco etapas (leitura, ordenação, pontuação, índices, manifesto) e termina em **Análise concluída**, em menos de um segundo.
 
-**Passo 5 — Ler o resultado.** Em **Ver resultados → Transações** (ordenado por data e hora; TX-n é o ID de exibição):
+**Passo 5 — Ler o resultado.** Em **Ver resultados → Transações** (ordenado por data e hora; TX-n é o ID de exibição, que a tela mostra com seis dígitos, como TX-000011):
 
 | ID | Transação | Quando | Origem → destino | Valor | Score | Valor bruto | Hist. incompleto |
 |---|---|---|---|---|---|---|---|

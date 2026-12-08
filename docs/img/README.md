@@ -13,10 +13,10 @@ Imagens usadas pelos documentos, pelo README e pelo site.
 | `modelo_unificado.svg` | O artefato distribuído: um codificador e uma cabeça | Manual |
 | `alerta_investigacao.svg` | Papel de um alerta numa investigação | Manual |
 | `painel_visao.jpg` | Captura da Visão geral | README da raiz |
-| `apresentacao_demo_analise.jpg`, `apresentacao_demo_resultados.jpg` | Capturas de reserva para a apresentação. Mostram a interface antiga (R27) | Apresentação |
-| `capturas/atual_desktop_*.jpg` | Interface atual (17/11/2026), copiada sem mudança para o site | `scripts/site/preparar_imagens.py` |
-| `capturas/depois_desktop_topo.jpg`, `depois_desktop_sequencia.jpg` | Recortadas para o site (`tela-dataset`, `tela-grafo`). Mostram a interface antiga (R27) | `scripts/site/preparar_imagens.py` |
-| demais `capturas/antes_*` e `depois_*` | Antes e depois da revisão do painel de 11/11/2026 | Registro |
+| `apresentacao_demo_analise.jpg`, `apresentacao_demo_resultados.jpg` | Capturas de reserva para a apresentação: a execução e as transações de `transacoes_inventadas.csv` (08/12/2026) | Apresentação |
+| `capturas/atual_desktop_visao.jpg`, `_analise.jpg`, `_transacoes.jpg` | Interface atual (17/11/2026), copiada sem mudança para o site | `scripts/site/preparar_imagens.py` |
+| `capturas/atual_desktop_grafo.jpg` | Investigação com o grafo da conta em foco (08/12/2026); vira `tela-grafo` e o fundo da `og-image` | `scripts/site/preparar_imagens.py` |
+| `capturas/antes_*` e `depois_*` | Antes e depois da revisão do painel de 11/11/2026 | Registro |
 | `capturas/carbon/`, `capturas/redesign/`, `capturas/vivo/` | Evolução da interface em 15 e 16/11/2026 | Registro (`PAINEL_ANALISTA.md`) |
 | `marca/nodewatch-logo-transparente.png` | Logo oficial; as versões da interface e do site são recortes dela | Interface, site, PDFs |
 

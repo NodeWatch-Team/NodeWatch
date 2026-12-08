@@ -65,4 +65,4 @@ Sete blocos, na ordem do menu (`index.html`):
 
 ## Imagens
 
-`python scripts/site/preparar_imagens.py` (na raiz, precisa de Pillow) regenera `site-assets/img/` a partir de `docs/img/capturas/` e `docs/img/marca/nodewatch-logo-transparente.png`, sem alterar os originais. As capturas são de uma análise do HI-Small de 01/09/2022 a 03/09/2022, dias que estão no treino do modelo; o artigo avisa que elas ilustram a interface e não medem desempenho.
+`python scripts/site/preparar_imagens.py` (na raiz, precisa de Pillow) regenera `site-assets/img/` a partir de `docs/img/capturas/` e `docs/img/marca/nodewatch-logo-transparente.png`, sem alterar os originais. As capturas vêm do ambiente de teste (`scripts/ambiente_teste.py`), com transações sintéticas geradas por ele entre 01/09/2022 e 06/09/2022, dias que estão no treino do modelo; o artigo avisa que elas ilustram a interface e não medem desempenho.

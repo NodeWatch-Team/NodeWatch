@@ -5,8 +5,9 @@ Uso, na raiz do repositório (precisa de Pillow: `pip install pillow`):
 
 Entradas (os originais nunca são alterados):
     docs/img/marca/nodewatch-logo-transparente.png   logo oficial (IMG-08)
-    docs/img/capturas/depois_desktop_*.jpg           capturas do painel, recortadas aqui (CAPTURAS)
-    docs/img/capturas/atual_desktop_*.jpg            capturas já no tamanho do site, copiadas sem
+    docs/img/capturas/atual_desktop_grafo.jpg        captura da Investigação, comprimida aqui; é também o
+                                                     fundo da og-image (CAPTURAS)
+    docs/img/capturas/atual_desktop_*.jpg            demais capturas, já no tamanho do site, copiadas sem
                                                      recompressão (CAPTURAS_PRONTAS)
 
 Saídas em `site-assets/img/`:
@@ -36,9 +37,9 @@ CAPTURAS_ORIGINAIS = RAIZ / "docs" / "img" / "capturas"
 SAIDA = RAIZ / "site-assets" / "img"
 
 # (original, recorte (esq, topo, dir, base) ou None, arquivo no site). Recortes em 16:10.
+# A Investigação foi capturada em 08/12/2026 (R27), em 1440x900 reduzida para 1100x687 como as demais.
 CAPTURAS = [
-    ("depois_desktop_topo.jpg", None, "tela-dataset.jpg"),
-    ("depois_desktop_sequencia.jpg", (0, 56, 982, 670), "tela-grafo.jpg"),
+    ("atual_desktop_grafo.jpg", None, "tela-grafo.jpg"),
 ]
 # (original, arquivo no site): capturas de 17/11/2026, guardadas já no tamanho do site; são copiadas byte a
 # byte, para que rodar o script de novo não as recomprima nem as troque por uma tela mais antiga.

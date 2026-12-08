@@ -878,7 +878,7 @@
   var CAPTURAS = {
     execucao: ["./site-assets/img/tela-analise.jpg", "Captura real: vista Análise com as cinco etapas concluídas"],
     visao: ["./site-assets/img/tela-visao.jpg", "Captura real: visão geral com indicadores e faixas de score"],
-    grafo: ["./site-assets/img/tela-grafo.jpg", "Captura real: grafo da conta em foco com contas em alerta"]
+    grafo: ["./site-assets/img/tela-grafo.jpg", "Captura real: Investigação, com as contas prioritárias e o grafo da conta em foco"]
   };
 
   function BotaoCaptura(props) {

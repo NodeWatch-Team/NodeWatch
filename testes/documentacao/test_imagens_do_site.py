@@ -68,3 +68,24 @@ def test_originais_e_saidas_existem():
 def test_nenhuma_tela_orfa_em_site_assets():
     presentes = {p.name for p in (RAIZ / "site-assets" / "img").glob("tela-*.jpg")}
     assert presentes <= _telas_usadas_pelo_site(), f"capturas sem uso no site: {sorted(presentes - _telas_usadas_pelo_site())}"
+
+
+def _dimensoes_jpg(caminho: Path) -> tuple[int, int]:
+    """Largura e altura lidas do marcador SOF do JPG (sem Pillow)."""
+    dados = caminho.read_bytes()
+    i = 2
+    while i + 9 < len(dados):
+        marcador, tamanho = dados[i + 1], int.from_bytes(dados[i + 2:i + 4], "big")
+        if marcador in (0xC0, 0xC1, 0xC2):
+            return int.from_bytes(dados[i + 7:i + 9], "big"), int.from_bytes(dados[i + 5:i + 7], "big")
+        i += 2 + tamanho
+    raise ValueError(f"sem marcador SOF: {caminho}")
+
+
+def test_dimensoes_declaradas_no_html_sao_as_das_imagens():
+    # a figura do grafo declarava 982x614, de uma captura antiga; medidas erradas reservam o espaço errado na página
+    html = (RAIZ / "index.html").read_text(encoding="utf-8")
+    figuras = re.findall(r'<img src="\./site-assets/img/(tela-[\w-]+\.jpg)" width="(\d+)" height="(\d+)"', html)
+    assert len(figuras) == 4
+    for nome, largura, altura in figuras:
+        assert _dimensoes_jpg(RAIZ / "site-assets" / "img" / nome) == (int(largura), int(altura)), nome

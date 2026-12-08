@@ -46,7 +46,7 @@ Em `tx-011`, a conta `MERCADO1` recebe 48.000 e, seis minutos depois, paga 23.40
 |---|---|---|
 | **Envio** | A página envia o CSV ou ZIP ao servidor local; a sessão da aba autoriza o pedido | Arquivo com 15 linhas |
 | **Validação** | Reconhece o formato pelas colunas e recusa linhas ruins, com o motivo. Nada é preenchido | 12 válidas e 3 recusadas: data "ontem", valor negativo e identificador repetido |
-| **Ordenação** | Ordena por data e hora; o ID de exibição segue essa ordem | `tx-011` vira **TX-11** |
+| **Ordenação** | Ordena por data e hora; o ID de exibição segue essa ordem | `tx-011` vira **TX-000011** |
 | **Atributos** | Calcula os 49 atributos com o estado das contas **antes** daquele minuto | Par novo; moedas diferentes; 6 min desde o recebimento; 3 envios em 24 h |
 | **Pontuação** | A Random Forest salva dá o valor bruto; nada é treinado | 0,0231 |
 | **Score e alerta** | Converte para 0–1000, ancorado no limiar 0,0910 (= 701) | **177**, faixa baixa: **sem alerta** |
@@ -350,15 +350,15 @@ A ação usa só 15 linhas inventadas: validar e analisar levam menos de um segu
 
 1. Na vista **Análise**, em *Escolher dataset*, selecione `transacoes_inventadas.csv`. O resumo mostra "12 válidas · 3 recusadas".
 2. Clique em **Analisar**. O acompanhamento mostra as cinco etapas e termina em **Análise concluída**.
-3. Clique em **Ver resultados** e, na vista **Transações**, mostre **TX-11**: score 177, faixa baixa, sem alerta.
+3. Clique em **Ver resultados** e, na vista **Transações**, mostre **TX-000011**: score 177, faixa baixa, sem alerta.
 
 **Não façam ao vivo:** treinar, analisar o HI-Small (leva minutos) ou usar o Sentinel AI com chave real sem ter testado antes.
 
 **Se falhar:** se o servidor não responder em cerca de 10 segundos, vá para o slide 2 com as capturas abaixo e troque "selecionamos" por "nesta captura, selecionamos". O resto da fala continua igual.
 
-![Captura de reserva 1: análise concluída, com as cinco etapas medidas (17/11/2026).](../img/apresentacao_demo_analise.jpg)
+![Captura de reserva 1: análise concluída, com as cinco etapas medidas (08/12/2026).](../img/apresentacao_demo_analise.jpg)
 
-![Captura de reserva 2: transações da análise, com TX-11 sem alerta (17/11/2026).](../img/apresentacao_demo_resultados.jpg)
+![Captura de reserva 2: transações da análise, das mais recentes para as mais antigas, com TX-000011 aberta: score 177, sem alerta (08/12/2026).](../img/apresentacao_demo_resultados.jpg)
 
 # 4 Lembretes para o ensaio
 
@@ -377,7 +377,7 @@ Esta seção não faz parte das falas. **Repositório de pesquisa** é o clone `
 | Conferência | Resultado |
 |---|---|
 | `python -m pytest -q` | 319 aprovados, 0 falhas |
-| Exemplo inventado pelo painel, com o modelo real | 15 lidas, 12 válidas, 3 recusadas, 0 alertas; `tx-011` = TX-11, score 177, bruto 0,0231 |
+| Exemplo inventado pelo painel, com o modelo real | 15 lidas, 12 válidas, 3 recusadas, 0 alertas; `tx-011` = TX-000011, score 177, bruto 0,0231 |
 | Modelo distribuído | `lavagem-20261102T083253Z`, 3,0 MB; scores idênticos aos do arquivo anterior (38,8 MB) em 100 mil linhas aleatórias e em análises de 5 mil e 200 mil transações |
 | Análise de 200 mil transações sintéticas pelo painel | concluída, 5.982 alertas, cerca de 45 s |
 
