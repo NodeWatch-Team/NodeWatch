@@ -1,6 +1,7 @@
-"""Regressões da revisão de aceitação (interface): telas estreitas, carregamento inicial e página aberta como arquivo.
+"""Regressões da revisão de aceitação (interface): telas estreitas, carregamento inicial, página aberta como arquivo e o
+ID da conta na lista de contas prioritárias (R26).
 
-Os três defeitos foram reproduzidos no Chrome; aqui fica a garantia de que as regras que os corrigem continuam no lugar.
+Os defeitos foram reproduzidos no navegador; aqui fica a garantia de que as regras que os corrigem continuam no lugar.
 A verificação visual em si (320, 390, 768, 1280 e 1440 px) é feita no navegador e está em docs/guias/PAINEL_ANALISTA.md.
 """
 
@@ -39,6 +40,13 @@ def test_grades_de_uma_coluna_usam_a_largura_disponivel_e_nao_a_do_conteudo():
 def test_rotulos_da_escala_do_score_quebram_linha_em_tela_estreita():
     estreita = CSS[CSS.index("@media (max-width: 720px)"):]
     assert ".escala .faixas > div {" in estreita and "white-space: normal" in estreita.split(".escala .faixas > div {")[1].split("}")[0]
+
+
+def test_id_da_conta_ocupa_a_linha_inteira_na_lista_de_contas_prioritarias():
+    # R26: em 1280 px a lista tem 228 px, e o "714 maior score" à direita deixava 34 px para o ID, que quebrava em 4 ou 5
+    # linhas; o ID passa a ocupar a linha toda e o score desce para a linha de baixo
+    assert any("grid-column: 2 / 4" in c for c in _regras(".trilho .conta .id"))
+    assert any("grid-column: 2 / 4" in c for c in _regras(".trilho .conta .score-max"))
 
 
 def test_assistente_fica_fixo_no_canto_inferior_direito():

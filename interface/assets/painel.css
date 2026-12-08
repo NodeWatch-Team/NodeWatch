@@ -802,8 +802,9 @@ tr.selecionada { outline: 1px solid var(--acao-borda); outline-offset: -1px; bac
 .trilho .contas { overflow-y: auto; padding: 8px; align-content: start; overscroll-behavior: contain; scrollbar-width: thin; }
 .trilho .contas li { animation: entrar .42s var(--curva) backwards; animation-delay: calc(var(--i, 0) * 35ms); }
 .trilho .conta { padding: 8px 10px; grid-template-columns: auto minmax(0, 1fr) auto; }
-.trilho .conta .id { font-size: var(--t-xs); }
-.trilho .conta .score-max { font-size: var(--t-s); }
+.trilho .conta .id { font-size: var(--t-xs); grid-column: 2 / 4; }
+/* R26: no trilho estreito o score desce para a linha de baixo, e o ID da conta ocupa a linha toda. */
+.trilho .conta .score-max { font-size: var(--t-s); grid-column: 2 / 4; text-align: left; }
 .trilho .conta[aria-pressed="true"] { border-color: var(--acao-borda); background: linear-gradient(90deg, rgba(240, 68, 68, 0.16), rgba(240, 68, 68, 0.03) 70%), var(--sup-3);
   box-shadow: inset 2px 0 0 var(--marca), 0 0 18px rgba(240, 68, 68, 0.12); }
 
