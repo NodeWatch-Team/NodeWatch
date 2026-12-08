@@ -122,6 +122,8 @@ O núcleo abaixo está estável, testado e é o que define o projeto. Mudar qual
 
 ## 7. O que revisar (divergências encontradas em 07/12/2026)
 
+> **Atualização (07/12/2026).** Na branch `Modelagem-RN`, V2 a V9 e V12 foram corrigidos (ROADMAP, R02 a R08). Continuam abertos V1 (decisão da equipe sobre o texto das faixas) e V10 (limites dos motivos); V11 é só registro. A tabela abaixo é a do levantamento, sem alteração.
+
 Nada abaixo foi corrigido neste levantamento. As prioridades e os responsáveis estão no [`ROADMAP.md`](ROADMAP.md).
 
 | # | Onde | O que está | O que fazer | Tipo |

@@ -20,17 +20,19 @@ o commit. Item novo entra no horizonte certo, com a classe e as regras afetadas.
 
 Corrigem as divergências V1 a V12 do panorama. Baixo risco, sem mudar o comportamento acordado.
 
+**Situação em 07/12/2026:** R02 a R08 feitos na branch `Modelagem-RN`; R01, R09 e R10 continuam abertos.
+
 | ID | Item | Origem | Regras | Classe | Responsável |
 |---|---|---|---|---|---|
 | R01 | Decidir o texto das faixas: tirar "aprovação automática" e "recusa ou bloqueio" ou justificar mantê-los | V1; RFC, "pontos para validação humana" | RN-P01, RN-S03 | **C** (texto visível de uma regra central) | |
-| R02 | Trocar o endereço de download do modelo para o repositório oficial | V2 | RN-M06 | A | |
-| R03 | Deixar claro "Grupo 4 (Teoria dos Grafos) e Grupo 1 (LFA)" no README e no site | V3 | RN-C | A | |
-| R04 | Corrigir as capas do manual e da apresentação (quatro integrantes) e gerar os PDFs de novo | V4 | RN-C | A | |
-| R05 | Atualizar `docs/ui/PAINEL_ANALISTA.md` (contagem de testes, menção a eventos, limitação dos PDFs) e `docs/site/README.md` (fonte "49 e 21", estrutura em 7 blocos) | V5, V6 | RN-C02 | A | |
-| R06 | Corrigir a ajuda local sobre a Legenda, que hoje fica em Detalhes | V7 | RN-A04 | A | |
-| R07 | Fixar as versões principais de `requirements.txt`; documentar `SENTINEL_MODEL` e `ANTHROPIC_API_KEY` no `.env.example`; conferir o modelo padrão da Anthropic | V8, V9 | RN-A02, RN-O06 | A | |
-| R08 | Integração contínua: GitHub Actions rodando `python -m pytest -q` a cada push e PR | V12 | RN-O06 | A | |
-| R09 | Confirmar o Sentinel AI com chave real (Gemini) depois da revisão do prompt de 17/11/2026 e registrar a data | Manual 14.4 | RN-A02 a RN-A05 | A | |
+| R02 | ~~Trocar o endereço de download do modelo para o repositório oficial~~ Feito em 07/12/2026: `b3a1eb7` | V2 | RN-M06 | A | branch `Modelagem-RN` |
+| R03 | ~~Deixar claro "Grupo 4 (Teoria dos Grafos) e Grupo 1 (LFA)" no README e no site~~ Feito em 07/12/2026: `067ab83` | V3 | RN-C | A | branch `Modelagem-RN` |
+| R04 | ~~Corrigir as capas do manual e da apresentação (quatro integrantes) e gerar os PDFs de novo~~ Feito em 07/12/2026: `067ab83` | V4 | RN-C | A | branch `Modelagem-RN` |
+| R05 | ~~Atualizar `docs/ui/PAINEL_ANALISTA.md` (contagem de testes, menção a eventos, limitação dos PDFs) e `docs/site/README.md` (fonte "49 e 21", estrutura em 7 blocos)~~ Feito em 07/12/2026: `a760219` | V5, V6 | RN-C02 | A | branch `Modelagem-RN` |
+| R06 | ~~Corrigir a ajuda local sobre a Legenda, que hoje fica em Detalhes~~ Feito em 07/12/2026: `e62970d` | V7 | RN-A04 | A | branch `Modelagem-RN` |
+| R07 | ~~Fixar as versões principais de `requirements.txt`; documentar `SENTINEL_MODEL` e `ANTHROPIC_API_KEY` no `.env.example`; conferir o modelo padrão da Anthropic~~ Feito em 07/12/2026: `51e8b18`, `911bb83`; o modelo `claude-sonnet-5-5` não foi testado com chave real (ver R09) | V8, V9 | RN-A02, RN-O06 | A | branch `Modelagem-RN` |
+| R08 | ~~Integração contínua: GitHub Actions rodando `python -m pytest -q` a cada push e PR~~ Feito em 07/12/2026: `22b7c2f`; o primeiro resultado aparece no GitHub depois do push | V12 | RN-O06 | A | branch `Modelagem-RN` |
+| R09 | Confirmar o Sentinel AI com chave real depois da revisão do prompt de 17/11/2026: Gemini e, se a equipe usar, Anthropic com o novo padrão `claude-sonnet-5-5`; registrar a data | Manual 14.4 | RN-A02 a RN-A05 | A | |
 | R10 | Ouvir o painel com um leitor de tela (NVDA ou Narrador) e testar `forced-colors` e `prefers-reduced-motion` no navegador | `PAINEL_ANALISTA.md`, Limitações | D10 | A | |
 
 ## 2. Próximo: evoluções dentro do escopo (classe B)
