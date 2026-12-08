@@ -444,7 +444,7 @@ if ($codigoModelo -ne 0) {
 Progresso 5
 
 # =========================================================================================================
-# 06 SENTINEL AI - token do Gemini (opcional; ativa o Sentinel AI no Assistente de duvidas e no chat antigo)
+# 06 SENTINEL AI - token do Gemini (opcional; ativa o Sentinel AI no Assistente de duvidas)
 #    Variavel lida por src/servidor.py: GEMINI_API_KEY, carregada do .env na raiz do projeto.
 #    O valor nunca e exibido, registrado ou passado como argumento; nenhuma chamada e feita ao Gemini.
 # =========================================================================================================
@@ -485,9 +485,9 @@ function Gravar-Token([string]$valor) {
     }
 }
 if ([Environment]::GetEnvironmentVariable($VAR_TOKEN) -and ($EXEMPLOS -notcontains [Environment]::GetEnvironmentVariable($VAR_TOKEN))) {
-    Ok "$VAR_TOKEN ja definido no ambiente do Windows (Sentinel AI habilitado no Assistente de duvidas e no chat antigo)."
+    Ok "$VAR_TOKEN ja definido no ambiente do Windows (Sentinel AI habilitado no Assistente de duvidas)."
 } elseif (Token-Configurado) {
-    Ok "$VAR_TOKEN ja configurado no .env (Sentinel AI habilitado no Assistente de duvidas e no chat antigo)."
+    Ok "$VAR_TOKEN ja configurado no .env (Sentinel AI habilitado no Assistente de duvidas)."
 } elseif ([Console]::IsInputRedirected) {
     Aviso "$VAR_TOKEN nao configurado; o chat Sentinel AI ficara indisponivel e o Assistente de duvidas respondera no modo local."
 } else {
