@@ -11,6 +11,13 @@ quais itens andam juntos.
 
 Mudança de direção entra como nota datada no topo, sem apagar o texto original.
 
+> **Nota de 08/12/2026: trilha do modelo.** O trabalho no modelo (frentes F4, F6 e F7) passa a seguir a
+> [trilha de melhoria do modelo](TRILHA_DO_MODELO.md), que reúne os problemas conhecidos no treino e na avaliação,
+> ordena as etapas M0 a M7 e acrescentou os itens R34 a R38 ao ROADMAP. A interface ganhou o item R39 (perfil da
+> conta e do par), na F2. Para o próximo semestre, a trilha sugere começar pelo R34 (retreino de referência), que
+> não muda regra e é a base de qualquer comparação da F4. Onde o texto abaixo e a trilha divergirem sobre o modelo,
+> vale a trilha.
+
 **Onde este mapa se encaixa:**
 
 | documento | responde | tempo |
@@ -73,11 +80,11 @@ item, está no [estado de funcionamento](ESTADO_DE_FUNCIONAMENTO.md).
 | frente | pergunta da pessoa analista que ela responde | itens | classe | horizonte |
 |---|---|---|---|---|
 | **F1 · Base confiável** | Posso confiar no que a tela mostra? | R01, R09, R10, R29, R30 | A (R01 é C) | agora |
-| **F2 · Fluxo de investigação** | Consigo levar adiante e registrar o que investiguei? | R11, R12, R13, R14 | B | próximo semestre |
+| **F2 · Fluxo de investigação** | Consigo levar adiante e registrar o que investiguei? | R11, R12, R13, R14, R39 | B | próximo semestre |
 | **F3 · Passado da conta** | A conta tem um passado que o arquivo não mostra? | R15 | C | próximo semestre ou TCC |
-| **F4 · Qualidade do score** | A ordem da fila é a melhor possível, e dá para comparar versões? | R16, R17, R18, R22 | C | TCC |
+| **F4 · Qualidade do score** | A ordem da fila é a melhor possível, e dá para comparar versões? | R34, R35, R16, R17, R18, R22 | B (R34) e C | próximo semestre (R34, R35) e TCC |
 | **F5 · Motivos e explicação** | Por que esta transação está no topo? | R19, R23 | C | TCC |
-| **F6 · Pesquisa de sinais** | Existe um sinal que o modelo ainda não vê? | R20, R21 | C, só depois de medido | contínuo, em `pesquisa/` |
+| **F6 · Pesquisa de sinais** | Existe um sinal que o modelo ainda não vê? | R20, R21, R36, R37, R38 | C, só depois de medido | contínuo, em `pesquisa/` |
 | **F7 · Fora do laboratório** | Funciona com dados reais e com uma fonte ao vivo? | R24, R25 | C | depois do TCC |
 
 ### F1 · Base confiável
@@ -101,7 +108,8 @@ item, está no [estado de funcionamento](ESTADO_DE_FUNCIONAMENTO.md).
   - R11: exportar o recorte em CSV;
   - R12: notas do analista;
   - R13: comparar duas análises;
-  - R14: tema claro.
+  - R14: tema claro;
+  - R39: perfil da conta e do par conta→conta.
 - **Pré-requisito:** R01 decidido, porque o texto das faixas vai junto no CSV e nas comparações.
 - **Pronto quando:** cada item tem teste e aparece nas seções 5 e 6 do
   [documento principal](../DOCUMENTO_PRINCIPAL.md).
@@ -127,6 +135,8 @@ item, está no [estado de funcionamento](ESTADO_DE_FUNCIONAMENTO.md).
 
 - **Objetivo:** só trocar ou ajustar o modelo com evidência, sem perder a comparação entre versões.
 - **Itens:**
+  - R34: retreino de referência, com 5 sementes e medido só na validação ([trilha](TRILHA_DO_MODELO.md), M0);
+  - R35: protocolo de treino e avaliação registrado (trilha, M1);
   - R22: scores comparáveis entre versões;
   - R16: candidatos medidos num período novo, incluindo o XGBoost;
   - R17: limiar por custo de erro ou capacidade de investigação;
@@ -142,7 +152,7 @@ item, está no [estado de funcionamento](ESTADO_DE_FUNCIONAMENTO.md).
   - os arquivos de `modelos/` foram distribuídos de novo;
   - a nova versão MAIOR está no CHANGELOG.
 - **Riscos de desvio:**
-  - consultar o teste congelado para escolher candidato;
+  - consultar um período de teste, já consultado ou novo, para escolher candidato;
   - trocar o modelo por um ganho dentro do ruído;
   - trazer uma biblioteca que não venceu a comparação (D2, D5).
 
@@ -165,7 +175,10 @@ item, está no [estado de funcionamento](ESTADO_DE_FUNCIONAMENTO.md).
 - **Itens:**
   - R20: atributos de grafo ainda não medidos, como ciclo de 3 saltos com janela e grau distinto em janela, com
     várias sementes;
-  - R21: viés de ACH e positivos sem padrão.
+  - R21: viés de ACH e positivos sem padrão;
+  - R36: visão de uma instituição (trilha, M3);
+  - R37: mais anomalias, conta a conta (trilha, M4);
+  - R38: segundo simulador ou gerador (trilha, M4 e M7).
 - **Onde:** em `pesquisa/`. Um sinal só vai para `src/` com ganho medido, e passa pela F4.
 - **Riscos de desvio:**
   - reabrir a busca global de ciclos, Kosaraju ou centralidade no score, que já foram medidos e descartados
@@ -182,7 +195,9 @@ item, está no [estado de funcionamento](ESTADO_DE_FUNCIONAMENTO.md).
 - **Pré-requisitos:**
   - acesso legal aos dados e anonimização (RN-C01, RN-D11);
   - redesenho da sessão e da execução (RN-P04, RN-E01, RN-E02).
-- **Horizonte:** fora do alcance do semestre. Pode aparecer no TCC como trabalho futuro.
+- **Horizonte:** fora do alcance do semestre. Pode aparecer no TCC como trabalho futuro. A preparação (contrato de
+  dados, gerador com contexto brasileiro, exigências legais) está na [trilha do modelo](TRILHA_DO_MODELO.md), etapa
+  M7, e pode começar antes.
 - **Risco de desvio:** expor o servidor em rede ou atender vários usuários, que é classe D (RN-O01).
 
 ## 4. Dependências

@@ -110,8 +110,8 @@
             <p class="resumo">
               Um <strong>Random Forest</strong> lê cada transação com 49 atributos calculados só com o passado da conta e devolve um
               <strong>índice de prioridade de 0 a 1000</strong>. O analista começa pelo topo da fila e investiga a rede da conta num
-              <strong>grafo interativo</strong>, desenhado depois da inferência. No teste congelado, a fila tem 620 alertas com
-              62,7% de precisão.
+              <strong>grafo interativo</strong>, desenhado depois da inferência. No teste do HI-Small, a fila tem 620 alertas com
+              62,7% de precisão; no LI-Small, outro mundo simulado, a precisão cai para 27,5%.
             </p>
           </div>
 
@@ -259,7 +259,7 @@
           <li><span>49 atributos causais</span><small>só com o passado</small></li>
           <li><span>Treino de candidatos</span><small>RF · boosting · logística</small></li>
           <li><span>Escolha e limiar</span><small>F1 máximo na validação</small></li>
-          <li class="fluxo-fim"><span>Teste congelado</span><small>862.792 transações</small></li>
+          <li class="fluxo-fim"><span>Teste com o modelo congelado</span><small>862.792 transações</small></li>
         </ol>
 
         <div class="pilares">
@@ -343,7 +343,8 @@
         <h2 id="titulo-metricas">O que cada métrica significa para a fila do analista</h2>
         <p class="ideia">Com <strong>0,11%</strong> de positivos no teste, acurácia engana. Medimos a <strong>qualidade da fila</strong>: quem fica no topo, quantos alertas são reais e quanto escapa.</p>
 
-        <p class="contexto-teste mono">Teste congelado · 09–10/09/2022 · 862.792 transações · 956 de lavagem · limiar 0,0910</p>
+        <p class="contexto-teste mono">Teste do HI-Small · 09–10/09/2022 · 862.792 transações · 956 de lavagem · limiar 0,0910</p>
+        <p class="texto-bloco"><strong>Como ler estes números.</strong> O período de teste foi consultado três vezes até 02/11/2026: os números descrevem esse período e não são uma avaliação inédita. No LI-Small, outro mundo simulado do IBM AML analisado inteiro no painel, o mesmo modelo teve precisão de 27,5%, recall de 20,0% e AP de 0,175. Os dois são dados sintéticos.</p>
 
         <div class="cartoes cartoes-metricas">
           <article class="cartao metrica metrica-destaque">

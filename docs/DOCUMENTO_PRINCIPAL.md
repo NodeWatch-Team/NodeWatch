@@ -245,7 +245,7 @@ flowchart LR
     A["IBM AML HI-Small<br/>(fora do repositório)"] --> B["auditar"]
     B --> C["treinar<br/>treino 01–06/09/2022, negativos subamostrados"]
     C --> D["escolha do modelo e do limiar na validação<br/>07–08/09/2022"]
-    D --> E["avaliar uma vez no teste congelado<br/>09–10/09/2022"]
+    D --> E["avaliar no teste, com o modelo congelado<br/>09–10/09/2022"]
     E --> F["--preparar-distribuicao<br/>modelos/ + manifesto com SHA-256"]
     F --> G["relatorio / documentar<br/>docs/ml/"]
 ```
@@ -352,9 +352,11 @@ versionados) e `artefatos_ml/exemplos/`, além do caminho configurado em `ml_con
 | Atributos | 49, calculados só com transações de minutos anteriores: contagens e somas em janelas de 6, 24 e 72 h, tempo desde o último recebimento, desvio do valor, par novo, contrapartes distintas, formato e moeda. Lista e cálculo: [manual, seção 6](guias/COMO_FUNCIONA_O_NODEWATCH.md) |
 | Grafo no modelo | Só medidas de 1 salto (grau distinto e par novo). DFS, Kosaraju e centralidade foram medidos e descartados ([decisão 0001](decisoes/0001-grafos-e-ml.md)) |
 | Limiar de alerta | 0,0910 no valor bruto, escolhido na validação; corresponde ao score **701** |
-| Teste congelado | HI-Small, 09 e 10/09/2022, 862.792 transações, 0,11% de lavagem |
+| Teste | HI-Small, 09 e 10/09/2022, 862.792 transações, 0,11% de lavagem, com o modelo congelado pela validação. O período foi consultado três vezes até 02/11/2026: os números descrevem esse período e não são uma avaliação inédita |
 | Métricas no teste | Average precision 0,464; precisão 0,627 (389 de 620 alertas); recall 0,407; 2,7 falsos alertas por 10 mil transações |
+| Métricas no LI-Small | Outro mundo simulado do IBM AML, analisado inteiro no painel em 15/11/2026: average precision 0,175; precisão 0,275 (713 de 2.592 alertas); recall 0,200 |
 | Ressalva | Dados sintéticos: os números não se transferem automaticamente para dados reais |
+| Validade e plano | Dez problemas conhecidos no treino e na avaliação (P1 a P10) e as etapas para corrigi-los: [trilha de melhoria do modelo](projeto/TRILHA_DO_MODELO.md) |
 
 **Score 0–1000** (`src/painel/score.py`). O valor bruto do modelo não é probabilidade calibrada; a escala é linear
 por partes, ancorada no limiar:
@@ -562,7 +564,7 @@ NodeWatch/
 └── docs/
     ├── README.md              índice da documentação e mapa de caminhos antigos
     ├── DOCUMENTO_PRINCIPAL.md este documento
-    ├── projeto/               contexto, estado de funcionamento, escopo, roadmap, mapa de evolução, panorama
+    ├── projeto/               contexto, estado de funcionamento, escopo, roadmap, mapa de evolução, trilha do modelo, panorama
     ├── decisoes/              registros de decisão numerados
     ├── guias/                 manual (e PDF), painel, Sentinel AI, inicializador
     ├── ml/                    documentação do modelo (parte gerada pelo treino)
@@ -656,6 +658,8 @@ Convenções de nomes e de documentos: [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 - **O que mudou em cada versão**: [`CHANGELOG.md`](../CHANGELOG.md).
 - **Para onde o projeto pode ir sem sair do foco**, por frente e horizonte: [`MAPA_DE_EVOLUCAO.md`](projeto/MAPA_DE_EVOLUCAO.md).
 - **O que vem depois**, item por item e por classe de mudança: [`ROADMAP.md`](projeto/ROADMAP.md).
+- **O que está errado no treino e na avaliação do modelo, e em que ordem corrigir**:
+  [`TRILHA_DO_MODELO.md`](projeto/TRILHA_DO_MODELO.md).
 - **Por que as escolhas foram feitas**: [`decisoes/`](decisoes/README.md).
 - **Retrato de 07/12/2026**, com as divergências encontradas: [`PANORAMA.md`](projeto/PANORAMA.md).
 
@@ -671,6 +675,7 @@ Convenções de nomes e de documentos: [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 | Faixa | Baixa (0–300), intermediária (301–700) ou alta (701–1000) |
 | Histórico incompleto | Transação de conta com menos de 72 h de passado no arquivo; tende a ter score menor |
 | HI-Small | Dataset sintético do IBM AML usado no treino e no teste |
+| LI-Small | Outro dataset sintético do IBM AML, com menos lavagem e contas diferentes; usado para medir o modelo fora do mundo de treino |
 | ID de exibição | Número sequencial (TX-000001…) dado pela ordem cronológica; não é o ID original |
 | Limiar | Valor bruto 0,0910, escolhido na validação, que vira o score 701 |
 | Manifesto | `manifesto.json` da análise: status, etapas, contagens, versão do sistema, versão e limiar do modelo |

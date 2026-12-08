@@ -124,8 +124,21 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
   - em Dados técnicos, no detalhe da transação.
 - Análises gravadas antes desta mudança abrem normalmente e mostram "—" no lugar da versão.
 
+### Documentação e processo
+- Trilha de melhoria do modelo ([`docs/projeto/TRILHA_DO_MODELO.md`](docs/projeto/TRILHA_DO_MODELO.md)), ainda como
+  proposta: os dez problemas conhecidos no treino e na avaliação (P1 a P10), os princípios para medir daqui em
+  diante, o papel de cada um dos seis conjuntos do IBM AML e as etapas M0 a M7.
+- Os números do modelo deixam de dizer "avaliado uma vez" e "teste congelado" sem ressalva. O README, o documento
+  principal, o CONTEXTO, o README de ML, o estado de funcionamento e o site dizem que o período de teste foi
+  consultado três vezes e mostram também o resultado no LI-Small (precisão 0,275, recall 0,200, AP 0,175).
+- `CONTRIBUTING.md` ganhou a regra "Escrever sem ambiguidade" (seção 5) e o item correspondente no checklist.
+- ROADMAP: itens propostos R34 (retreino de referência, B), R35 a R38 (protocolo, visão de uma instituição, mais
+  anomalias e segundo simulador, C) e R39 (perfil da conta e do par, B). O mapa de evolução ganhou nota datada que
+  liga as frentes F4, F6 e F7 à trilha.
+
 ### Regras e decisões
-- Nenhuma regra mudou. É uma mudança de classe B: ao fechar, esta versão será a 1.1.0.
+- Nenhuma regra mudou. É uma mudança de classe B: ao fechar, esta versão será a 1.1.0. A trilha só propõe; as
+  etapas de classe C (R35 a R38) ainda precisam de decisão.
 
 ### Ao atualizar
 - Nada.

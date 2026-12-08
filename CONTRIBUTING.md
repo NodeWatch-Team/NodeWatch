@@ -121,6 +121,22 @@ Toda pasta com conteúdo próprio tem um `README.md` neste formato:
   encerra a instrução.
 - Todo número público tem fonte versionada e a ressalva de dados sintéticos (regras RN-C01 e RN-C02).
 
+### Escrever sem ambiguidade
+
+Vale para o README, os documentos, o site e os textos do painel. Quem lê não pode ter de adivinhar de onde veio um
+número nem em que estado algo está.
+
+| regra | em vez de | escreva |
+|---|---|---|
+| Todo número diz o conjunto, o período, a contagem e a fonte | "precisão de 63%" | "precisão 0,627 no teste do HI-Small (09 e 10/09/2022): 389 de 620 alertas; `docs/ml/RELATORIO_ML.md`, seção 1.3" |
+| Diga se os dados de avaliação já tinham sido consultados | "avaliado uma vez", quando não foi | "período consultado três vezes até 02/11/2026" |
+| Nenhum adjetivo sem número | "alto desempenho", "muito melhor" | "AP 0,464, contra 0,001 ao acaso" |
+| Diga o que não foi medido | não mencionar | "o efeito nunca foi medido" |
+| Datas absolutas | "ontem", "recentemente", "na última versão" | "em 08/12/2026", "na versão 1.0.1" |
+| Um termo para cada conceito | "teste congelado" querendo dizer "modelo congelado" | "teste com o modelo congelado pela validação" |
+| Estado com as palavras do `ESTADO_DE_FUNCIONAMENTO.md` | "quase pronto", "deve funcionar" | "funciona", "funciona com ressalva", "não verificado" |
+| Proposta escrita como proposta | "vamos usar o HI-Medium" | "proposta: usar o HI-Medium na confirmação (trilha do modelo, etapa M6)" |
+
 ## 6. Registros que não se reescrevem
 
 | registro | o que pode mudar |
@@ -180,6 +196,7 @@ documentação, confira também:
 - [ ] O que mudou no sistema está no [`DOCUMENTO_PRINCIPAL.md`](docs/DOCUMENTO_PRINCIPAL.md) e, se mudou o que
       funciona, no `ESTADO_DE_FUNCIONAMENTO.md`.
 - [ ] Arquivo ou pasta nova aparece no README da pasta.
+- [ ] Números e estados seguem "Escrever sem ambiguidade" (seção 5).
 - [ ] A mudança tem uma linha em "Não lançado" no [`CHANGELOG.md`](CHANGELOG.md).
 - [ ] `python -m pytest -q testes/documentacao` passa: links e seções citadas, a documentação contra o código
       (rotas, limites, testes citados nas regras, versão do modelo), a versão do sistema no CHANGELOG, imagens do

@@ -60,6 +60,8 @@ Sete blocos, na ordem do menu (`index.html`):
 |---|---|
 | 5.078.345 transações, 5.177 positivas, 8 tipologias, recall por tipologia | `docs/ml/RELATORIO_ML.md`, seção 1 |
 | AP 0,464; precisão 0,627; recall 0,407 (teste) | `docs/ml/RELATORIO_ML.md`, seção 1.3 |
+| Período de teste consultado três vezes até 02/11/2026 | `docs/ml/RELATORIO_ML.md`, seção 4 |
+| LI-Small: precisão 0,275, recall 0,200, AP 0,175 (análise de 15/11/2026) | `docs/academico/linguagens_formais_e_automatos/Grupo1_Sprint3.md`, tabela de resultados |
 | 49 atributos (27 de comportamento, 7 de formato, 15 de moeda) | `modelos/metadados_modelo.json`; `docs/guias/COMO_FUNCIONA_O_NODEWATCH.md`, seção 6.3 |
 | Faixas 0–300 / 301–700 / 701–1000 e conversão ancorada no limiar 0,0910 | `src/painel/score.py` |
 

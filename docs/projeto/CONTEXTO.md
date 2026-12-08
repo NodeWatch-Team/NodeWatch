@@ -22,8 +22,10 @@ treinado e avaliado em dados **sintéticos** (IBM AML HI-Small).
 - Protótipo acadêmico que funciona de ponta a ponta numa estação (`127.0.0.1:5000`). Os testes automatizados
   passam.
 - O que foi verificado e o que falta: [`ESTADO_DE_FUNCIONAMENTO.md`](ESTADO_DE_FUNCIONAMENTO.md).
-- Modelo `lavagem-20261102T083253Z`, com limiar 0,0910 (= score 701). No teste congelado: precisão 0,627, recall
-  0,407 e average precision 0,464.
+- Modelo `lavagem-20261102T083253Z`, com limiar 0,0910 (= score 701). No teste do HI-Small: precisão 0,627, recall
+  0,407 e average precision 0,464. Esse período foi consultado três vezes, então os números não são uma avaliação
+  inédita. No LI-Small, outro mundo simulado: precisão 0,275, recall 0,200 e average precision 0,175. O que está
+  errado no treino e o plano para corrigir: [`TRILHA_DO_MODELO.md`](TRILHA_DO_MODELO.md).
 - Trajetória:
   - Teoria dos Grafos (Grupo 4, 1º sem/2026);
   - Linguagens Formais e Autômatos (Grupo 1, 2º sem/2026): o autômato foi descartado e o ML foi a entrega;
@@ -87,5 +89,5 @@ O catálogo completo é a seção 9 do documento principal. As principais:
   `*.sqlite`.
 - Padrão de commit: Conventional Commits, com o tipo em inglês e a descrição em português.
 - O que fazer depois: [`ROADMAP.md`](ROADMAP.md), item por item, e [`MAPA_DE_EVOLUCAO.md`](MAPA_DE_EVOLUCAO.md), a
-  direção e a ordem.
+  direção e a ordem. Para o modelo: [`TRILHA_DO_MODELO.md`](TRILHA_DO_MODELO.md).
 - O que mudou em cada versão: [`CHANGELOG.md`](../../CHANGELOG.md). Toda mudança ganha uma linha em "Não lançado".

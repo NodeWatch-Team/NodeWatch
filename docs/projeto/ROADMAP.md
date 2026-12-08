@@ -58,9 +58,12 @@ Não mudam nenhuma regra. Cada uma precisa de teste e dos documentos do mapa de 
 | R13 | Comparar duas análises do histórico (mesma versão de modelo) | Ver o que mudou entre períodos | Só com o mesmo limiar (RN-S04); avisar quando as versões diferem | |
 | R14 | Tema claro | Uso em sala e impressão | Precisa de variante da logo para fundo claro; sem biblioteca nova (RN-O05) | |
 | R33 | ~~Mostrar a versão do sistema com ele rodando: `/health`, início do servidor, manifesto de cada análise, histórico e detalhe da transação~~ Feito em 08/12/2026; está em "Não lançado" no CHANGELOG e abre a 1.1.0 | Saber com que versão cada análise foi feita; base para comparar análises (R13) e scores entre versões (R22) | Análises antigas não têm o campo e mostram "—" | branch `Modelagem-RN` |
+| R34 | **Retreino de referência no HI-Small** ([trilha do modelo](TRILHA_DO_MODELO.md), etapa M0): lote corrigido, separação por tentativa na validação, 5 sementes, medido só na validação, junto com o modelo distribuído | Saber quanto o modelo atual vale e quanto varia; sem isso, nenhuma comparação de modelo pode ser lida | Não consulta nenhum período de teste e não troca o modelo distribuído (RN-M11); a opção de separação por tentativa entra desligada por padrão | |
+| R39 | **Perfil da conta e do par conta→conta** na Investigação: primeira e última transação no arquivo, entradas e saídas por moeda, contrapartes distintas, linha do tempo e histórico do par selecionado | É o que a pessoa analista faz ao abrir um caso: olhar a conta e a relação com cada contraparte | Totais por moeda, nunca somados (RN-I02); só o que está no arquivo (RN-M05); sem score por conta (RN-S06) | |
 
 R11 a R14 ainda **não foram pedidas** por ninguém: estão aqui como exemplos do que cabe no escopo. Só entram se a
-equipe quiser. R33 foi pedido em 08/12/2026.
+equipe quiser. R33 foi pedido em 08/12/2026. R34 e R39 foram propostos em 08/12/2026, na análise do modelo e da
+interface pedida pela equipe; também só entram se a equipe escolher.
 
 ## 3. Depois: exigem decisão registrada (classe C)
 
@@ -80,7 +83,11 @@ RN-M11.
 | R22 | Manter scores **comparáveis entre versões** do modelo | RN-S04 | Definir a regra de comparação | Médio |
 | R23 | **Explicação por transação** (contribuição de atributos) | RN-S05, RN-A04, RN-O05 se trouxer biblioteca | Medir custo por bloco; deixar claro que é aproximação | Médio |
 | R24 | **Fonte ao vivo** de transações (fila ou streaming) em vez de arquivo | RN-P04, RN-E01, RN-E02 | Redesenho da sessão e da execução | Baixo para o objetivo acadêmico |
-| R25 | **Avaliação em dados reais** | RN-C01, RN-D11 | Acesso legal a dados, anonimização | Alto, fora do alcance atual |
+| R25 | **Avaliação em dados reais** | RN-C01, RN-D11 | Acesso legal a dados, anonimização; preparação na [trilha do modelo](TRILHA_DO_MODELO.md), etapa M7 | Alto, fora do alcance atual |
+| R35 | **Protocolo de treino e avaliação registrado** (trilha, M1): separação por tentativa, sementes, registro de uso de cada conjunto, métricas por capacidade de investigação | RN-M08, RN-M09 | R34 feito, para justificar com números | Alto: toda medição seguinte passa a ser comparável |
+| R36 | **Visão de uma instituição** (trilha, M3): atributos calculados só com as transações em que o banco é origem ou destino, como um banco real vê | RN-M03, RN-M04, RN-M11 se for para o modelo | Medição em `pesquisa/` com pelo menos 3 bancos do HI-Small | Alto: diz quanto o modelo depende de ver todos os bancos, o que nenhum banco vê |
+| R37 | **Mais anomalias, conta a conta** (trilha, M4): desvio da conta contra o próprio histórico, perfil do par, detector sem rótulo para os positivos sem padrão, cenários da Carta Circular BCB nº 4.001/2020 como motivos | RN-M03, RN-M04, RN-S05, RN-M11 | Medição em `pesquisa/`; cada sinal entra só com ganho maior que a variação entre sementes (R34) | Alto, mas incerto: hoje o recall nos positivos sem padrão é 0,019 |
+| R38 | **Segundo simulador ou gerador** (trilha, M4 e M7): treinar num gerador e testar em outro (SAML-D, AMLGentex) e, depois, um gerador com contexto brasileiro (PIX, TED, boleto, espécie) | RN-M08 se entrar na avaliação oficial; RN-C01 | Pesquisa em `pesquisa/`; licença de cada conjunto conferida | Médio: mostra se o modelo aprendeu lavagem ou o gerador |
 
 ## 4. Ordem sugerida
 
@@ -89,6 +96,8 @@ RN-M11.
 3. **R09, R10 e R30**: verificações que só pedem tempo de uma pessoa.
 4. Depois, a equipe escolhe entre **R15** (maior ganho para o analista sem trocar o modelo) e **R16** (base para
    qualquer troca de modelo).
+5. Para o modelo, a ordem está na [trilha de melhoria do modelo](TRILHA_DO_MODELO.md): **R34** primeiro, porque
+   mede a variação que todas as comparações seguintes precisam; depois **R35**, e só então R15, R16, R36 e R37.
 
 ## 5. Fora do escopo (classe D): já avaliado, não reabrir sem decisão
 

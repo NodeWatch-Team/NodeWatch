@@ -14,6 +14,7 @@ regras de negócio ficam na seção 9 do [documento principal](../DOCUMENTO_PRIN
 | [`ESCOPO_E_DIRETRIZES.md`](ESCOPO_E_DIRETRIZES.md) | Missão, dentro e fora do escopo, diretrizes, como propor uma adição ou mudar uma regra, mapa de impacto e checklist | Antes de propor algo novo e antes de cada commit |
 | [`ROADMAP.md`](ROADMAP.md) | O que pode ser feito, item por item, classificado (A a D) e em ordem sugerida | Ao planejar |
 | [`MAPA_DE_EVOLUCAO.md`](MAPA_DE_EVOLUCAO.md) | Para onde o projeto pode crescer sem sair do foco: frentes, dependências, horizontes, como escolher e sinais de desvio | Ao escolher o que fazer no semestre ou no TCC; quando surgir uma ideia nova |
+| [`TRILHA_DO_MODELO.md`](TRILHA_DO_MODELO.md) | O que está errado no treino e na avaliação do modelo (P1 a P10), os princípios para medir daqui em diante, o papel de cada conjunto do IBM AML e as etapas M0 a M7 | Antes de treinar, avaliar ou trocar o modelo; antes de citar um número do modelo |
 | [`PANORAMA.md`](PANORAMA.md) | Retrato de 07/12/2026: componentes, números, cuidados por pasta, divergências encontradas | Para saber como o projeto estava no início da padronização |
 
 ## Qual fonte vale

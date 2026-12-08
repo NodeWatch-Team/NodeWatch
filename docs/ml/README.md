@@ -135,6 +135,20 @@ As amostras mostram o formato da saída, não uma seleção representativa.
 - **Configuração:** maior average precision na validação.
 - **Limiar:** máximo F1 na validação. Não houve custos nem capacidade fornecidos.
 
+### Situação do protocolo no modelo distribuído (08/12/2026)
+
+O modelo `lavagem-20261102T083253Z` não cumpriu todo o protocolo acima:
+- o período de teste foi consultado três vezes até 02/11/2026, e o protocolo foi desenhado depois de olhar os
+  rótulos de todos os dias ([`RELATORIO_ML.md`](RELATORIO_ML.md), seção 4);
+- a validação e o teste não excluem as tentativas de lavagem iniciadas em período anterior: 206 das 370 tentativas
+  atravessam a divisão;
+- o treino usou uma semente só (42), sem medir a variação;
+- o treino usou o cálculo em lote anterior à correção de 09/11/2026. Recalculado com o lote corrigido, o teste dá
+  os mesmos 620 alertas e a mesma AP.
+
+Os dez problemas conhecidos e as etapas para corrigi-los estão na
+[trilha de melhoria do modelo](../projeto/TRILHA_DO_MODELO.md).
+
 ## Estrutura
 
 ```

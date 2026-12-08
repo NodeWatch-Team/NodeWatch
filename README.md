@@ -2,7 +2,7 @@
 
 **Priorização de investigações de lavagem de dinheiro com Machine Learning e grafos.**
 
-![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB) ![scikit--learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E) ![Flask](https://img.shields.io/badge/Flask-3-000000) ![Testes](https://img.shields.io/badge/testes-401%20passando-2EA44F) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB) ![scikit--learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E) ![Flask](https://img.shields.io/badge/Flask-3-000000) ![Testes](https://img.shields.io/badge/testes-402%20passando-2EA44F) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
 
 O NodeWatch lê um arquivo de transações financeiras e pontua cada transação com um modelo de Machine Learning
 treinado no IBM AML HI-Small (dados sintéticos). O analista recebe uma fila de prioridades:
@@ -208,17 +208,31 @@ colunas extras são guardadas sem entrar no modelo. Regras completas no
 
 ## Resultados do modelo
 
-Teste congelado do IBM AML HI-Small (09 e 10/09/2022, 862.792 transações, 0,11% de lavagem), avaliado uma vez com
-o modelo escolhido na validação ([`docs/ml/RELATORIO_ML.md`](docs/ml/RELATORIO_ML.md)):
+O modelo distribuído (`lavagem-20261102T083253Z`) foi medido em dois conjuntos sintéticos do IBM AML. Os dois são
+mundos simulados diferentes, com contas diferentes:
 
-| métrica | valor | leitura |
+| métrica | teste do HI-Small | LI-Small inteiro |
 |---|---|---|
-| Average precision (PR-AUC) | **0,464** | um palpite ao acaso daria 0,001 |
-| Precisão no limiar | 0,627 | 389 de 620 alertas eram lavagem |
-| Recall no limiar | 0,407 | de 0,55 a 0,72 nas 8 tipologias do simulador; 0,02 nos positivos sem tipologia |
-| Falsos alertas | 2,7 por 10 mil transações | 231 no período |
+| Período e tamanho | 09 e 10/09/2022; 862.792 transações; 956 de lavagem (0,11%) | 6.924.049 transações; 3.565 de lavagem (0,05%) |
+| Como foi medido | Linha de comando, com o histórico das contas desde 01/09/2022 | No painel, em 15/11/2026, começando com o estado das contas vazio |
+| Average precision (PR-AUC) | **0,464** (ao acaso: 0,001) | **0,175** (ao acaso: 0,0005) |
+| Precisão no limiar (score 701) | 0,627: 389 de 620 alertas eram lavagem | 0,275: 713 de 2.592 alertas eram lavagem |
+| Recall no limiar | 0,407; de 0,55 a 0,72 nas 8 tipologias do simulador; 0,02 nos positivos sem tipologia | 0,200; 0,084 nos 41% de transações com menos de 72 h de histórico |
+| Falsos alertas | 2,7 por 10 mil transações (231) | 2,7 por 10 mil transações (1.879) |
+| Fonte | [`docs/ml/RELATORIO_ML.md`](docs/ml/RELATORIO_ML.md), seção 1.3 | [Sprint 3](docs/academico/linguagens_formais_e_automatos/Grupo1_Sprint3.md), tabela de resultados |
 
-Os números valem para dados sintéticos e não se transferem automaticamente para dados reais.
+**Como ler estes números:**
+- **Não são uma avaliação inédita.** O período de teste do HI-Small foi consultado três vezes até 02/11/2026
+  (avaliação de 26/10, comparação de 9 candidatos e reavaliação), e o protocolo foi desenhado depois de olhar os
+  rótulos de todos os dias. Eles descrevem esse período, e não o desempenho esperado em dados novos.
+- **São otimistas em parte.** 64% das linhas de padrão do teste vêm de tentativas de lavagem que começaram no treino
+  ou na validação, e o treino usou uma semente só, sem medir a variação.
+- **O LI-Small fica mais perto do uso no painel,** que começa cada análise sem o passado das contas. Também é um
+  mundo simulado só.
+- **Dados sintéticos** não se transferem automaticamente para dados reais.
+
+Os dez problemas conhecidos no treino e na avaliação, e o plano para corrigi-los, estão na
+[trilha de melhoria do modelo](docs/projeto/TRILHA_DO_MODELO.md).
 
 ---
 
@@ -264,6 +278,7 @@ Cada pasta tem um `README.md` com o conteúdo, como usar e as regras.
 | entender por que o modelo usa só grafo de 1 salto | [`docs/decisoes/0001-grafos-e-ml.md`](docs/decisoes/0001-grafos-e-ml.md) |
 | propor uma mudança ou contribuir | [`docs/projeto/ESCOPO_E_DIRETRIZES.md`](docs/projeto/ESCOPO_E_DIRETRIZES.md) e [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | saber para onde o projeto pode ir sem sair do foco | [`docs/projeto/MAPA_DE_EVOLUCAO.md`](docs/projeto/MAPA_DE_EVOLUCAO.md) |
+| saber o que está errado no treino do modelo e como corrigir | [`docs/projeto/TRILHA_DO_MODELO.md`](docs/projeto/TRILHA_DO_MODELO.md) |
 | apresentar o projeto | [`docs/apresentacao/APRESENTACAO_NODEWATCH.md`](docs/apresentacao/APRESENTACAO_NODEWATCH.md) |
 | ver tudo o que existe em `docs/` | [`docs/README.md`](docs/README.md) |
 
@@ -285,10 +300,15 @@ Ainda **não foram verificados**:
 Matriz completa e evidências: [`ESTADO_DE_FUNCIONAMENTO.md`](docs/projeto/ESTADO_DE_FUNCIONAMENTO.md).
 
 O [ROADMAP](docs/projeto/ROADMAP.md) classifica o trabalho futuro em quatro classes:
-- **agora:** o texto das faixas (R01) e as verificações pendentes (R09, R10, R30);
-- **depois, com decisão registrada:** histórico anterior ao arquivo (R15) ou medição num período novo (R16),
-  entre outros;
-- **fora do escopo:** bloquear transações, retreinar pela interface, score por conta e outros já avaliados.
+- **agora, classe A (manutenção; o R01 é C):** o texto das faixas (R01) e as verificações pendentes (R09, R10, R30);
+- **próximo, classe B (evolução sem mudar regra):** exportar o recorte (R11), notas do analista (R12), comparar análises
+  (R13), o perfil da conta e do par (R39) e o retreino de referência do modelo (R34), entre outros;
+- **depois, classe C (com decisão registrada):** histórico anterior ao arquivo (R15), medição num conjunto novo (R16), visão
+  de uma instituição (R36) e mais anomalias (R37), entre outros;
+- **fora do escopo, classe D:** bloquear transações, retreinar pela interface, score por conta e outros já avaliados.
+
+A [trilha de melhoria do modelo](docs/projeto/TRILHA_DO_MODELO.md) ordena os itens que mexem no treino e na
+avaliação do modelo, do retreino de referência (M0) à preparação para dados reais (M7).
 
 O [mapa de evolução](docs/projeto/MAPA_DE_EVOLUCAO.md) agrupa esses itens em frentes, com dependências, horizontes
 (agora, próximo semestre, TCC) e os sinais de que o trabalho está saindo do foco. O que mudou em cada versão, e
@@ -299,7 +319,7 @@ qual é a atual, está no [CHANGELOG](CHANGELOG.md).
 ## Desenvolvimento
 
 ```bash
-python -m pytest -q                       # 401 testes, dados sintéticos, nenhum precisa do HI-Small nem de chave
+python -m pytest -q                       # 402 testes, dados sintéticos, nenhum precisa do HI-Small nem de chave
 python -m pytest -q testes/documentacao   # links, documentação contra o código, imagens do site, termos proibidos
 python scripts/ambiente_teste.py          # painel de teste em http://127.0.0.1:5001/, numa pasta isolada (artefatos_teste/)
 python -m src.treino.cli --help           # auditar, treinar, avaliar, prever, relatorio (precisa do HI-Small)
@@ -353,6 +373,10 @@ de cada disciplina fica separado, em [`docs/academico/`](docs/academico/README.m
 ## Limitações
 
 - Protótipo acadêmico, treinado e avaliado em dados **sintéticos**; não é um sistema de produção.
+- Os números do modelo vêm de um período de teste já consultado três vezes e de um único mundo simulado de treino.
+  Ainda não houve medição num conjunto nunca consultado ([trilha do modelo](docs/projeto/TRILHA_DO_MODELO.md)).
+- Os atributos usam as transações de todos os bancos do arquivo. Um banco real só vê as transações dos próprios
+  clientes; o efeito disso não foi medido.
 - O score é uma ordem de prioridade, não probabilidade calibrada nem prova de lavagem.
 - O painel só conhece o histórico que está no próprio arquivo; no começo do período os alertas ficam subestimados
   (a tela avisa).
