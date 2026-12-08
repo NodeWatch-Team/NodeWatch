@@ -499,7 +499,7 @@ A sessão controla o uso; **não é autenticação**. A segurança vem de outro 
 
 # 12 Testes automatizados
 
-`python -m pytest -q`: **319 testes, verificado agora**, todos com dados sintéticos e pastas temporárias. Nenhum precisa do HI-Small nem de chave de API.
+`python -m pytest -q`: **319 testes nas verificações deste manual** (17/11/2026, seção 14.4), todos com dados sintéticos e pastas temporárias. A contagem atual está no selo do README. Nenhum precisa do HI-Small nem de chave de API.
 
 | Grupo | Arquivos | O que garante |
 |---|---|---|
@@ -623,7 +623,7 @@ As versões fixadas em `requirements-ml.txt` são as do treino documentado: Pyth
 
 ## 14.3 Arquivos
 
-A estrutura do repositório está no [README](../../README.md#estrutura-do-repositório). Pastas geradas e ignoradas pelo Git: `artefatos_ml/` (trabalho de cada máquina) e `artefatos_teste/` (ambiente de teste).
+A estrutura do repositório está no [documento principal, seção 10](../DOCUMENTO_PRINCIPAL.md#10-estrutura-de-pastas). Pastas geradas e ignoradas pelo Git: `artefatos_ml/` (trabalho de cada máquina) e `artefatos_teste/` (ambiente de teste).
 
 ## 14.4 Verificações deste manual
 
