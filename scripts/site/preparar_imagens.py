@@ -5,14 +5,18 @@ Uso, na raiz do repositório (precisa de Pillow: `pip install pillow`):
 
 Entradas (os originais nunca são alterados):
     docs/marca/nodewatch-logo-transparente.png   logo oficial (IMG-08)
-    docs/ui/capturas/depois_desktop_*.jpg      capturas reais do painel do analista
+    docs/ui/capturas/depois_desktop_*.jpg      capturas do painel, recortadas aqui (CAPTURAS)
+    docs/ui/capturas/atual_desktop_*.jpg       capturas já no tamanho do site, copiadas sem
+                                               recompressão (CAPTURAS_PRONTAS)
 
 Saídas em `site-assets/img/`:
     logo.png, favicon.ico, apple-touch-icon.png    derivados do logo
-    tela-*.jpg              recortes 16:10 das capturas, largura <= 1280, <= 150 KB
+    tela-*.jpg              capturas em 16:10, largura <= 1280, <= 150 KB
     og-image.jpg            1200x630: a captura do grafo com o logo por cima.
 
-Rode de novo sempre que trocar uma captura.
+Cada `tela-*.jpg` usada pelo site (index.html e site-assets/js) sai de uma entrada de CAPTURAS ou de
+CAPTURAS_PRONTAS; testes/documentacao/test_imagens_do_site.py confere isso. Rode de novo sempre que trocar
+uma captura.
 """
 
 from __future__ import annotations
@@ -20,6 +24,7 @@ from __future__ import annotations
 import io
 import math
 import random
+import shutil
 import sys
 from pathlib import Path
 
@@ -33,9 +38,14 @@ SAIDA = RAIZ / "site-assets" / "img"
 # (original, recorte (esq, topo, dir, base) ou None, arquivo no site). Recortes em 16:10.
 CAPTURAS = [
     ("depois_desktop_topo.jpg", None, "tela-dataset.jpg"),
-    ("depois_desktop_visao.jpg", (0, 0, 1100, 688), "tela-visao.jpg"),
-    ("depois_desktop_grafo.jpg", (0, 0, 1100, 688), "tela-contas.jpg"),
     ("depois_desktop_sequencia.jpg", (0, 56, 982, 670), "tela-grafo.jpg"),
+]
+# (original, arquivo no site): capturas de 17/11/2026, guardadas já no tamanho do site; são copiadas byte a
+# byte, para que rodar o script de novo não as recomprima nem as troque por uma tela mais antiga.
+CAPTURAS_PRONTAS = [
+    ("atual_desktop_visao.jpg", "tela-visao.jpg"),
+    ("atual_desktop_analise.jpg", "tela-analise.jpg"),
+    ("atual_desktop_transacoes.jpg", "tela-transacoes.jpg"),
 ]
 CAPTURA_DA_CAPA = "tela-grafo.jpg"
 LIMITE_BYTES = 150 * 1024
@@ -108,6 +118,14 @@ def preparar_capturas() -> Image.Image | None:
         salvar_jpg(img, SAIDA / nome)
         if nome == CAPTURA_DA_CAPA:
             capa = img
+    for original, nome in CAPTURAS_PRONTAS:
+        origem = CAPTURAS_ORIGINAIS / original
+        if not origem.exists():
+            print(f"  {original}: não encontrado")
+            continue
+        shutil.copyfile(origem, SAIDA / nome)
+        largura, altura = Image.open(origem).size
+        print(f"  {nome}: {largura}x{altura}, {origem.stat().st_size // 1024} KB (cópia de {original})")
     return capa
 
 
