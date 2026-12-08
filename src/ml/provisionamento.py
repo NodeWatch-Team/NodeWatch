@@ -69,7 +69,7 @@ NOME_MODELO = "modelo_unificado.joblib"
 NOME_METADADOS = "metadados_modelo.json"
 NOME_MANIFESTO = "MANIFESTO_MODELO.json"
 VAR_URL = "NODEWATCH_MODELO_URL"
-URL_PADRAO = "https://raw.githubusercontent.com/1s4ntos/NodeWatch/main/modelos/modelo_unificado.joblib"
+URL_PADRAO = "https://raw.githubusercontent.com/NodeWatch-Team/NodeWatch/main/modelos/modelo_unificado.joblib"
 TEMPO_LIMITE_S = 60
 # compatibilidade: scikit-learn tem de ser igual; as demais, mesma versão principal
 EXATAS = ("scikit-learn",)

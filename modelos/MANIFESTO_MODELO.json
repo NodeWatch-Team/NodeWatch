@@ -40,6 +40,6 @@
   },
   "licenca_do_modelo": "O modelo é um resultado (Results) do uso computacional dos dados; a CDLA-Sharing-1.0, seção 3.5, não impõe obrigações ou restrições aos Results.",
   "download": {
-    "url": "https://raw.githubusercontent.com/1s4ntos/NodeWatch/main/modelos/modelo_unificado.joblib"
+    "url": "https://raw.githubusercontent.com/NodeWatch-Team/NodeWatch/main/modelos/modelo_unificado.joblib"
   }
 }
