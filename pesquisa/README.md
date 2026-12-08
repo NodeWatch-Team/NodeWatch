@@ -8,6 +8,7 @@ de `src/` com ganho medido e decisão registrada (diretriz D2, regra RN-M11).
 | pasta | pergunta | conclusão |
 |---|---|---|
 | [`hi_large/`](hi_large/README.md) | O IBM AML HI-Large melhora o modelo de lavagem? | Compatível em formato e rótulo, mas sem melhora confirmada; o modelo não foi trocado |
+| [`trilha_modelo/`](trilha_modelo/README.md) | Quanto vale e quanto varia o modelo quando medido com o protocolo da trilha do modelo? | Em andamento: etapa M0 registrada em 08/12/2026 |
 | `atributos_grafo/` | Atributos de grafo calculados só com o passado melhoram os 49 atuais? | Sem ganho; base da [decisão 0001](../docs/decisoes/0001-grafos-e-ml.md) |
 
 `atributos_grafo/` tem o script `experimento_atributos_grafo.py` e os resultados em `resultados/*.json`. Ele exige
