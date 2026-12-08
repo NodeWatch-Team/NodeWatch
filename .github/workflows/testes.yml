@@ -1,4 +1,5 @@
-# Roda a suíte inteira (python -m pytest -q) a cada push na main e a cada pull request.
+# Roda a suíte inteira (python -m pytest -q) a cada push, em qualquer branch, e a cada pull request. Qualquer branch
+# porque o trabalho corrente fica fora da main (hoje, na Modelagem-RN) até a equipe decidir levá-lo.
 # Os testes usam só dados sintéticos e o modelo de modelos/: não precisam do HI-Small, de chave de API nem de rede.
 # Windows é o ambiente em que a suíte foi escrita; Python 3.14 é o do treino (MANIFESTO_MODELO.json) e 3.15, o do
 # .venv de desenvolvimento.
@@ -6,7 +7,7 @@ name: Testes
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
   pull_request:
   workflow_dispatch:
 
