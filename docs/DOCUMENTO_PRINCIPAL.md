@@ -220,6 +220,10 @@ flowchart LR
     P -. "pergunta conclusiva (houve fraude?)" .-> N["Resposta de limite: não conclui se houve fraude ou lavagem"]
 ```
 
+No modo local, uma pergunta com mais de uma parte (separadas por "e", "?" ou ";") recebe uma resposta para cada
+parte que tem base, na ordem da pergunta: "quantos alertas há e quais contas concentram mais?" traz a contagem e as
+contas. Partes sem base são omitidas; se nenhuma tiver base, vale a resposta "não tenho base verificável".
+
 ### 4.5 Instalação e conferência do modelo
 
 ```mermaid

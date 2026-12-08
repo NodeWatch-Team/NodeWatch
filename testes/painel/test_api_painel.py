@@ -324,3 +324,29 @@ def test_assistente_responde_so_com_base_verificavel(cliente, analise):
     assert all(perguntar(p)["modo"] == "local" and "sem serviço externo" in perguntar(p)["motor"] for p in ("score", ""))
     sem = cliente.post("/api/painel/assistente", json={"pergunta": "quantos alertas?"}).get_json()
     assert "Nenhuma análise está aberta" in sem["resposta"]
+
+
+def test_assistente_responde_a_cada_parte_de_uma_pergunta_com_duas_intencoes(cliente, analise):
+    # R28: o modo local devolvia só a primeira categoria que casava (fato, ajuda ou glossário) e ignorava o resto
+    def perguntar(texto, **extra):
+        return cliente.post("/api/painel/assistente", json={"pergunta": texto, "analise_id": analise["id"], **extra}).get_json()
+
+    r = perguntar("Quantos alertas há no recorte e quais contas concentram mais alertas?")
+    assert "5 transações com alerta" in r["resposta"] and "Contas com mais transações em alerta" in r["resposta"]
+    r = perguntar("O que é o limiar e como cancelar a análise?")
+    assert "**Limiar.**" in r["resposta"] and "**Cancelar a análise.**" in r["resposta"]
+    assert r["base"] == ["glossário e legendas do painel", "ajuda do painel"]
+    r = perguntar("Qual é o período? E o score mediano?")
+    assert "2024-01-05 09:00" in r["resposta"] and "mediano" in r["resposta"] and r["resposta"].count("\n") == 1
+    # o "quantos" vale para a parte que não tem pergunta própria
+    r = perguntar("Quantas transações e alertas há?")
+    assert "O recorte tem 13 transações" in r["resposta"] and "5 transações com alerta" in r["resposta"]
+    # uma parte sem base não apaga a que tem; uma intenção só continua como antes
+    r = perguntar("quantos alertas há e qual a previsão do tempo?")
+    assert r["tipo"] == "fato" and "5 transações com alerta" in r["resposta"]
+    assert perguntar("qual o score mínimo e máximo?")["tipo"] == "fato"
+    # com uma transação aberta, a pergunta sobre o recorte não vira pergunta sobre a transação
+    alvo = cliente.get(f"/api/painel/analises/{analise['id']}/transacoes?alerta=sim").get_json()["linhas"][0]
+    r = perguntar("Por que esta transação tem alerta e quantos alertas há no recorte?", transacao_id=alvo["id_exibicao"])
+    assert re.search(r"Transação TX-\d{6,}:", r["resposta"]) and "5 transações com alerta" in r["resposta"]
+    assert "5 transações com alerta" in perguntar("quantos alertas há no recorte?", transacao_id=alvo["id_exibicao"])["resposta"]

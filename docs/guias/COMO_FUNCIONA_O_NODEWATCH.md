@@ -217,7 +217,7 @@ Nada do painel precisa de internet: React está em `interface/assets/vendor`. A 
 
 ## 5.4 Sentinel AI
 
-O **Assistente de dúvidas** responde no **modo local**, sem serviço externo: glossário, ajuda de uso e números lidos dos resultados gravados. Com uma chave de API e a autorização na tela, ele passa a usar o **Sentinel AI**: um modelo de linguagem externo que recebe a pergunta e o contexto verificado (manifesto, recorte, transação em foco, métricas oficiais) e responde separando fatos, inferências, hipóteses e limitações. Detalhes em [`SENTINEL_AI.md`](SENTINEL_AI.md).
+O **Assistente de dúvidas** responde no **modo local**, sem serviço externo: glossário, ajuda de uso e números lidos dos resultados gravados. Uma pergunta com duas partes ("quantos alertas há e quais contas concentram mais?") recebe uma resposta para cada parte. Com uma chave de API e a autorização na tela, ele passa a usar o **Sentinel AI**: um modelo de linguagem externo que recebe a pergunta e o contexto verificado (manifesto, recorte, transação em foco, métricas oficiais) e responde separando fatos, inferências, hipóteses e limitações. Detalhes em [`SENTINEL_AI.md`](SENTINEL_AI.md).
 
 | | Sentinel AI | Modelo do NodeWatch |
 |---|---|---|

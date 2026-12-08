@@ -15,10 +15,13 @@ só com:
 
 Ele **não conclui se houve fraude ou lavagem**: perguntas assim recebem essa
 explicação. Pergunta fora da base → ele diz que não sabe e lista o que sabe.
+Pergunta com mais de uma parte (separadas por "e", "?" ou ";") recebe uma
+resposta para cada parte que tem base.
 """
 
 from __future__ import annotations
 
+import re
 import unicodedata
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
@@ -122,6 +125,19 @@ O_QUE_SEI = ("Posso responder sobre: termos da tela (score, faixas, alerta, limi
 
 
 _POR_QUE = ("por que", "porque", "por q", "motivo", "classific", "suspeit", "influenc", "caracteristic")
+# Pergunta sobre o recorte, mesmo com uma transação aberta nos detalhes ("quantos alertas há no recorte?").
+_DO_RECORTE = ("quant", "recorte", "total de", "numero de")
+# Separa as partes de uma pergunta. O "é" acentuado não separa; quem escreve sem acento ("o que e score") gera
+# uma parte sem base ("o que"), que é descartada.
+_SEPARADORES = re.compile(r"[?;\n]+|\s+e\s+", re.IGNORECASE)
+# Parte que já tem a sua própria pergunta não herda o "quantos" do resto da frase.
+_PERGUNTA_PROPRIA = ("o que", "como", "explic", "signific", "defin", "por que", "porque", "qual", "quais", "quant")
+
+
+def _sobre_a_transacao(p: str) -> bool:
+    if any(t in p for t in _POR_QUE + ("esta transac", "essa transac")):
+        return True
+    return any(t in p for t in ("score", "alerta")) and not any(t in p for t in _DO_RECORTE)
 
 
 def _sobre_transacao(t: Dict[str, Any], manifesto: Optional[Dict[str, Any]]) -> Dict[str, Any]:
@@ -150,7 +166,10 @@ def _sobre_transacao(t: Dict[str, Any], manifesto: Optional[Dict[str, Any]]) -> 
 def responder(pergunta: str, manifesto: Optional[Dict[str, Any]],
               visao: Optional[Callable[[], Dict[str, Any]]], transacao: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Resposta com a base usada. ``visao`` calcula os indicadores do recorte só se for preciso; ``transacao`` é
-    a transação aberta nos detalhes, quando o usuário pergunta sobre ela."""
+    a transação aberta nos detalhes, quando o usuário pergunta sobre ela.
+
+    Pergunta com duas ou mais partes ("quantos alertas há e quais contas concentram mais?") recebe uma resposta
+    por parte que tem base, na ordem da pergunta, sem repetir respostas iguais (R28)."""
     p = _normalizar(pergunta)[:LIMITE_PERGUNTA].strip()
     if not p:
         return {"tipo": "ajuda", "resposta": O_QUE_SEI, "base": ["ajuda do painel"]}
@@ -159,9 +178,49 @@ def responder(pergunta: str, manifesto: Optional[Dict[str, Any]],
                 "resposta": "Não concluo se houve fraude ou lavagem. O score e os alertas são sinais para "
                             "investigação; a decisão é do analista. Posso mostrar os números da análise e explicar "
                             "os termos da tela."}
-    if transacao and any(t in p for t in _POR_QUE + ("score", "alerta", "esta transac", "essa transac")):
+    visao = _uma_vez(visao)
+    partes = [q for q in (_normalizar(x).strip() for x in _SEPARADORES.split(str(pergunta).lower()[:LIMITE_PERGUNTA]))
+              if q]
+    if len(partes) < 2:
+        return _uma_intencao(p, manifesto, visao, transacao)
+    quantitativa = _quantitativa(p)
+    respostas: List[Dict[str, Any]] = []
+    for parte in partes:
+        herda = quantitativa and not any(t in parte for t in _PERGUNTA_PROPRIA)
+        r = _uma_intencao(parte, manifesto, visao, transacao, quantitativa=herda)
+        if r["tipo"] != "desconhecido" and all(r["resposta"] != x["resposta"] for x in respostas):
+            respostas.append(r)
+    if not respostas:
+        return _uma_intencao(p, manifesto, visao, transacao)
+    return respostas[0] if len(respostas) == 1 else _juntar(respostas)
+
+
+def _uma_vez(visao: Optional[Callable[[], Dict[str, Any]]]) -> Optional[Callable[[], Dict[str, Any]]]:
+    """A mesma visão do recorte para todas as partes da pergunta, calculada no máximo uma vez."""
+    if visao is None:
+        return None
+    guardada: List[Dict[str, Any]] = []
+
+    def uma() -> Dict[str, Any]:
+        if not guardada:
+            guardada.append(visao())
+        return guardada[0]
+    return uma
+
+
+def _juntar(respostas: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Um parágrafo por parte; ajuda e glossário levam o título em negrito, como a tela mostra."""
+    linhas = [f"**{r['titulo']}.** {r['resposta']}" if r.get("titulo") else r["resposta"] for r in respostas]
+    return {"tipo": "varias", "resposta": "\n".join(linhas),
+            "base": list(dict.fromkeys(b for r in respostas for b in r["base"]))}
+
+
+def _uma_intencao(p: str, manifesto: Optional[Dict[str, Any]], visao: Optional[Callable[[], Dict[str, Any]]],
+                  transacao: Optional[Dict[str, Any]], quantitativa: bool = False) -> Dict[str, Any]:
+    """A primeira categoria que casa: transação aberta, fatos da análise, ajuda de uso, glossário."""
+    if transacao and not quantitativa and _sobre_a_transacao(p):
         return _sobre_transacao(transacao, manifesto)
-    fato = _fato(p, manifesto, visao)
+    fato = _fato(p, manifesto, visao, quantitativa)
     if fato:
         return fato
     for chaves, titulo, texto in AJUDA:
@@ -194,11 +253,15 @@ def _resumo(manifesto: Dict[str, Any], v: Dict[str, Any], base: List[str]) -> Di
     return {"tipo": "fato", "base": base, "resposta": " ".join(partes)}
 
 
-def _fato(p: str, manifesto: Optional[Dict[str, Any]], visao: Optional[Callable[[], Dict[str, Any]]]) -> Optional[Dict[str, Any]]:
-    quantitativa = any(t in p for t in ("quant", "qual ", "quais", "numero de", "total de", "maior", "menor",
-                                        "mediano", "mediana", "periodo", "quando", "status", "situacao", "versao")
-                       + _RESUMO)
-    if not quantitativa:
+def _quantitativa(p: str) -> bool:
+    return any(t in p for t in ("quant", "qual ", "quais", "numero de", "total de", "maior", "menor", "mediano",
+                                "mediana", "periodo", "quando", "status", "situacao", "versao") + _RESUMO)
+
+
+def _fato(p: str, manifesto: Optional[Dict[str, Any]], visao: Optional[Callable[[], Dict[str, Any]]],
+          quantitativa: bool = False) -> Optional[Dict[str, Any]]:
+    """``quantitativa``: a parte herdou o "quantos" do resto da pergunta ("quantas transações e alertas há?")."""
+    if not (quantitativa or _quantitativa(p)):
         return None
     if manifesto is None:
         return {"tipo": "fato", "base": [], "resposta": "Nenhuma análise está aberta. Abra ou conclua uma análise "
