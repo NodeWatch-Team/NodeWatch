@@ -57,12 +57,15 @@ def _documentos() -> list:
 
 
 def _linhas_fora_de_blocos(texto: str):
-    dentro = False
+    """Linhas fora de blocos de código. Um bloco aberto com ``` só fecha com ```, e um aberto com ~~~ só com ~~~,
+    então um modelo de documento com ``` dentro de ~~~ (como no CONTRIBUTING.md) fica todo de fora."""
+    cerca = None
     for n, linha in enumerate(texto.splitlines(), 1):
-        if linha.lstrip().startswith("```"):
-            dentro = not dentro
+        inicio = linha.lstrip()[:3]
+        if inicio in ("```", "~~~") and cerca in (None, inicio):
+            cerca = inicio if cerca is None else None
             continue
-        if not dentro and MARCADOR_HISTORICO not in linha:
+        if cerca is None and MARCADOR_HISTORICO not in linha:
             yield n, linha
 
 
