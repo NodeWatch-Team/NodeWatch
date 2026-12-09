@@ -130,6 +130,19 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
 - Protocolo de treino e avaliação no código (R35, decisão 0003): `src/treino/protocolo.py` e a opção
   `separar_por_tentativa` do treino. Ligada, ela escolhe a configuração pela AP de validação sem a continuação de
   tentativas e mede o teste também assim. Fica desligada por padrão, e o treino do modelo distribuído não muda.
+- Um modelo por cenário no código (R40, etapa 2 da [decisão 0004](docs/decisoes/0004-um-modelo-por-cenario.md)):
+  - representação G2 dos atributos (34 colunas, formato por categoria, sem a identidade da moeda) nas duas
+    implementações, a do lote e a incremental, conferidas contra a mesma referência (RN-M04);
+  - `src/ml/cenarios.py`: os cenários estrangeiro e brasileiro, a pasta de cada modelo e a escolha do modelo pelos
+    formatos de pagamento do arquivo (RN-M13);
+  - provisionamento com um manifesto por modelo: o brasileiro, quando houver, fica na subpasta `brasil` de
+    `modelos/` e de `artefatos_ml/`, baixa por `NODEWATCH_MODELO_URL_BRASIL` e é distribuído com `--cenario brasil`. A falha de
+    um modelo não mexe no outro;
+  - no painel, cada análise usa o modelo do cenário do arquivo, e o cenário aparece no log, na Visão geral, em Dados
+    técnicos e no manifesto (`modelo.cenario`, `modelo.escolha`). Com mais de um modelo, a validação já mostra o
+    modelo previsto, e o rodapé do menu mostra quantos modelos há;
+  - com só o modelo do IBM, que é o caso hoje, o painel dá os mesmos scores e a mesma mensagem de início de antes.
+    Nenhum modelo brasileiro foi distribuído.
 
 ### Alterado
 - Gerador brasileiro 0.2.0 (R38). Cada tentativa de lavagem tem duração própria, de horas a três semanas: na 0.1.0,
@@ -177,8 +190,8 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
   M1 da trilha), para o cenário estrangeiro e para o brasileiro. O modelo distribuído e o painel não mudaram.
 - [Decisão 0004](docs/decisoes/0004-um-modelo-por-cenario.md), de 09/12/2026 (R40): um modelo por cenário,
   estrangeiro e brasileiro. A RN-M11 foi substituída pela RN-M11-v2, e foi criada a RN-M13, a escolha do modelo pelos
-  formatos de pagamento do arquivo. A RN-M13 ainda não está implementada: o painel e o modelo distribuído não
-  mudaram.
+  formatos de pagamento do arquivo. A RN-M13 foi implementada no mesmo dia (veja "Adicionado"); o modelo
+  distribuído não mudou.
 - Até a decisão 0003, tudo aqui era de classe B (versão 1.1.0). As decisões 0003 e 0004 são de classe C, que sobe o número MAIOR
   e, pela seção "Como atualizar", fecha uma versão própria. A equipe escolhe ao fechar: a 1.1.0 com as mudanças de
   classe B e depois a 2.0.0 com a decisão, ou tudo junto na 2.0.0.
@@ -186,6 +199,8 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
 ### Ao atualizar
 - Quem treina: o `ml_config.local.toml` aceita `separar_por_tentativa` (padrão `false`). Treino de candidato novo
   usa `true` e precisa de `padroes` configurado.
+- Quem usa: nada muda enquanto houver só o modelo do IBM. Um modelo brasileiro em `artefatos_ml/brasil/` passa a ser
+  usado nos arquivos com formatos brasileiros. As análises gravadas antes abrem normalmente, sem o cenário.
 
 ---
 

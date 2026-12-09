@@ -45,7 +45,7 @@ pastas e regras de negócio. Os fatos saem do código e foram conferidos no diag
 | **O que não é** | Não bloqueia, não aprova, não paga e não confirma crime. Não detecta fraude em geral. O score é ordem de prioridade, não probabilidade. |
 | **Para quem** | A pessoa analista de prevenção à lavagem de dinheiro, que decide o que investigar primeiro. |
 | **Situação** | Protótipo acadêmico, local (uma estação, `127.0.0.1`), treinado e avaliado em dados **sintéticos** (IBM AML HI-Small). |
-| **Modelo em uso** | `lavagem-20261102T083253Z`: Random Forest (scikit-learn 1.9.1, 100 árvores), 49 atributos, limiar de alerta 0,0910 (= score 701). |
+| **Modelo em uso** | `lavagem-20261102T083253Z`: Random Forest (scikit-learn 1.9.1, 100 árvores), 49 atributos, limiar de alerta 0,0910 (= score 701). É o modelo do cenário estrangeiro, hoje o único distribuído ([decisão 0004](decisoes/0004-um-modelo-por-cenario.md)). |
 | **Versão do sistema** | `1.0.1`. O que mudou em cada versão, desde a de Teoria dos Grafos: [`CHANGELOG.md`](../CHANGELOG.md). A versão do modelo é outra coisa e só muda com um novo treino. |
 | **Tecnologia** | Python 3.12 ou mais novo (testado no 3.14 e no 3.15, que o CI também roda), Flask, SQLite, React 18 vendorizado sem build, scikit-learn. |
 | **Equipe** | Caio Winkler Marangoni, Guilherme Lombardi, Ryan dos Santos Veloso e Guilherme Libório Camargo. Orientação: Profa. Dra. Andrea Ono Sakai. |
@@ -145,7 +145,7 @@ flowchart TD
     D --> E["Analisar<br/>(ação explícita; uma análise por vez)"]
     E --> F["1. Leitura e validação do arquivo"]
     F --> G["2. Ordenação cronológica e IDs de exibição"]
-    G --> H["3. Atributos, inferência e gravação<br/>em blocos de 20 mil, só com o passado de cada conta"]
+    G --> H["3. Escolha do modelo pelos formatos do arquivo (RN-M13);<br/>atributos, inferência e gravação<br/>em blocos de 20 mil, só com o passado de cada conta"]
     H --> I["4. Índices e contagens gerais"]
     I --> J["5. Gravação do manifesto"]
     J --> K[("resultados.sqlite + manifesto.json")]
@@ -238,6 +238,12 @@ flowchart LR
     F -- falha --> G["Painel abre, mas novas análises ficam bloqueadas<br/>(motivo e ação na tela)"]
 ```
 
+O fluxo vale para cada cenário presente ([decisão 0004](decisoes/0004-um-modelo-por-cenario.md)). O modelo do
+cenário estrangeiro fica na raiz de `modelos/` e de `artefatos_ml/`. O do brasileiro, quando houver, fica em
+`brasil/` nas duas pastas, com manifesto próprio e download por `NODEWATCH_MODELO_URL_BRASIL`. A falha de um não
+mexe no outro: só ficam bloqueadas as análises que escolherem o modelo com erro. Hoje `modelos/` tem só o modelo do
+IBM, e a mensagem de início é a mesma de antes.
+
 ### 4.6 Treino offline (fora do painel)
 
 ```mermaid
@@ -294,14 +300,14 @@ respondem JSON, menos `/` e `/assets`. As de `/api/painel` exigem host local e m
 | GET | `/` | Painel do analista (`interface/painel.html`) |
 | GET | `/assets/<arquivo>` | Arquivos estáticos do painel |
 | GET | `/health` | Versão do NodeWatch (`version`) e situação do servidor e do Sentinel AI (provedor, modelo, se há chave) |
-| GET | `/api/painel/estado` | Modelo carregado, limiar, faixas, limites e situação do assistente |
+| GET | `/api/painel/estado` | Modelo do cenário estrangeiro (`modelo`), o modelo de cada cenário (`modelos`) e a regra de escolha (`escolha_do_modelo`), limiar, faixas, limites e situação do assistente |
 | POST | `/api/painel/sessao` | Abre a sessão da aba |
 | POST | `/api/painel/sessao/pulso` | Mantém a sessão viva (410 se expirou) |
 | POST | `/api/painel/sessao/encerrar` | Encerra a sessão |
 | GET | `/api/painel/sessao` | Situação da sessão e política (pulso, TTL) |
 | GET | `/api/painel/datasets` | Catálogo de datasets |
 | POST | `/api/painel/datasets` | Envia um arquivo (campo `arquivo`, sem limite de tamanho) |
-| GET | `/api/painel/datasets/<id>` | Um dataset, com validação ou problemas |
+| GET | `/api/painel/datasets/<id>` | Um dataset, com validação ou problemas; com mais de um modelo no servidor, também o modelo que a análise vai usar (`modelo_previsto`) |
 | POST | `/api/painel/datasets/<id>/validar` | Valida em segundo plano (202) |
 | GET | `/api/painel/analises` | Histórico e política de retenção |
 | POST | `/api/painel/analises` | Inicia uma análise (`dataset_id`) |
@@ -338,7 +344,7 @@ no modelo (regras RN-D01 a RN-D11).
 | `artefatos_ml/modelo_unificado.joblib`, `metadados_modelo.json` | Modelo instalado a partir de `modelos/` | Trocado quando a versão do manifesto muda |
 | `artefatos_ml/painel/datasets/<id>/` | Arquivo enviado (`dados.csv` ou `dados.zip`) e registro | 10 enviados mais recentes |
 | `artefatos_ml/painel/analises/<id>/resultados.sqlite` | Uma linha por transação: IDs, contas, valores, score bruto e 0–1000, alerta, motivos, colunas extras | 20 análises mais recentes |
-| `artefatos_ml/painel/analises/<id>/manifesto.json` | Status, etapas, contagens, versão do sistema (`versao_sistema`; ausente nas análises anteriores a 08/12/2026), versão e limiar do modelo, avisos (escrita atômica) | Junto com a análise |
+| `artefatos_ml/painel/analises/<id>/manifesto.json` | Status, etapas, contagens, versão do sistema (`versao_sistema`; ausente nas análises anteriores a 08/12/2026), versão, limiar e cenário do modelo e a escolha dele (`modelo.cenario`, `modelo.escolha`; ausentes nas análises anteriores a 09/12/2026), avisos (escrita atômica) | Junto com a análise |
 | `artefatos_ml/painel/logs/sistema.jsonl`, `ml.jsonl` | Eventos sem contas, linhas, chaves nem caminhos | Até 500 entradas na tela; arquivo gira em 2 MB |
 
 **Datasets do servidor** (aparecem na lista sem envio): `dados/`, `dados/exemplos/` (exemplos inventados
@@ -350,6 +356,7 @@ versionados) e `artefatos_ml/exemplos/`, além do caminho configurado em `ml_con
 |---|---|
 | Algoritmo | Random Forest, 100 árvores, negativos subamostrados no treino (scikit-learn 1.9.1) |
 | Atributos | 49, calculados só com transações de minutos anteriores: contagens e somas em janelas de 6, 24 e 72 h, tempo desde o último recebimento, desvio do valor, par novo, contrapartes distintas, formato e moeda. Lista e cálculo: [manual, seção 6](guias/COMO_FUNCIONA_O_NODEWATCH.md) |
+| Cenários | Um modelo por cenário ([decisão 0004](decisoes/0004-um-modelo-por-cenario.md)): estrangeiro (IBM AML) e brasileiro (gerador da equipe). Cada análise usa o modelo do cenário dos formatos de pagamento do arquivo (RN-M13). O modelo brasileiro usa a representação G2: 34 atributos, com o formato trocado por uma categoria comum (PIX e ACH são "transferência de varejo", por exemplo) e sem as colunas de identidade da moeda. Hoje só o modelo do IBM é distribuído, e toda análise usa esse modelo |
 | Grafo no modelo | Só medidas de 1 salto (grau distinto e par novo). DFS, Kosaraju e centralidade foram medidos e descartados ([decisão 0001](decisoes/0001-grafos-e-ml.md)) |
 | Limiar de alerta | 0,0910 no valor bruto, escolhido na validação; corresponde ao score **701** |
 | Teste | HI-Small, 09 e 10/09/2022, 862.792 transações, 0,11% de lavagem, com o modelo congelado pela validação. O período foi consultado três vezes até 02/11/2026: os números descrevem esse período e não são uma avaliação inédita |
@@ -388,6 +395,11 @@ participa no recorte; 2º maior score entre elas; 3º ordem alfabética. Até 10
 arestas desenhadas, com "x de y" quando há corte. A ordem no tempo marca só os repasses com horários compatíveis.
 
 ## 9. Regras de negócio
+
+**Nota de 09/12/2026, etapa 2 da decisão 0004:** a RN-M13 foi implementada (`src/ml/cenarios.py` e
+`src/painel/pipeline.py`). A representação G2 entrou nas duas implementações dos atributos (RN-M04), e o
+provisionamento passou a ter um manifesto por modelo (RN-M11-v2). Como `modelos/` ainda tem só o modelo do IBM, toda
+análise continua usando esse modelo, com os mesmos scores de antes.
 
 **Nota de 09/12/2026, depois:** a [decisão 0004](decisoes/0004-um-modelo-por-cenario.md) substituiu a RN-M11 pela
 RN-M11-v2 e criou a RN-M13: um modelo por cenário, estrangeiro e brasileiro, escolhido pelos formatos de pagamento
@@ -462,7 +474,7 @@ código e o teste que a garante. "Sem teste" quer dizer que a regra depende de r
 | RN-M01 | **Nenhuma tela nem rota treina ou reajusta o modelo.** O treino só existe na linha de comando (`python -m src.treino.cli treinar`). Atualizar o estado das contas durante a análise não é treino. | Inferência reproduzível; o modelo só muda por decisão. | `src/treino/`, `src/painel/pipeline.py` · `test_abrir_o_painel_nao_inicia_analise`, `test_treino_cli.py` |
 | RN-M02 | O **rótulo** (`Is Laundering`, `rotulo`) e o **arquivo de padrões** (tipologias) **nunca são atributos** do modelo nem alteram o score. O rótulo só serve para medir precisão e recall do arquivo. | São a própria resposta: usá-los é vazamento. | `preparacao.py`, `datasets.py` · `test_padroes_sao_lidos_e_casados_mas_nao_viram_atributo`, `test_rotulo_do_dataset_fica_separado_da_previsao` |
 | RN-M03 | Atributos são ***point-in-time***: a janela é `[t − w, t)`; transações do mesmo minuto não se enxergam; o minuto inteiro é pontuado antes de entrar no estado. Identificadores, horário, calendário e rótulos passados não são atributos. | Vazamento torna a avaliação otimista e o painel enganoso. | `preparacao.py`, `incremental.py` · `test_atributos_nao_mudam_com_transacoes_futuras`, `test_transacoes_do_mesmo_minuto_nao_se_enxergam`, `test_bordas_das_janelas_e_mesmo_minuto` |
-| RN-M04 | As duas implementações dos atributos, **lote** (treino) e **incremental** (painel), dão o mesmo resultado, com erro abaixo de 1e-6 contra uma referência por força bruta. Mudar um atributo exige mudar as duas e a referência. | O painel precisa pontuar exatamente o que o modelo aprendeu. | `preparacao.py`, `incremental.py`, `testes/ml/referencia_financeira.py` · `test_incremental_do_zero_igual_ao_lote`, `test_incremental_confere_com_forca_bruta_inclusive_razao` |
+| RN-M04 | As duas implementações dos atributos, **lote** (treino) e **incremental** (painel), dão o mesmo resultado, com erro abaixo de 1e-6 contra uma referência por força bruta. Mudar um atributo exige mudar as duas e a referência. Vale para as duas representações: a original (49 colunas, modelo do IBM) e a G2 (34 colunas, decisão 0004). | O painel precisa pontuar exatamente o que o modelo aprendeu. | `preparacao.py`, `incremental.py`, `testes/ml/referencia_financeira.py` · `test_incremental_do_zero_igual_ao_lote`, `test_incremental_confere_com_forca_bruta_inclusive_razao`, `test_incremental_g2_igual_ao_lote_e_a_forca_bruta` |
 | RN-M05 | Cada análise começa com o **estado das contas vazio**. Transação com menos de 72 h de observação no próprio arquivo é marcada como `historico_incompleto`; arquivo que cobre menos de 72 h gera aviso. | O painel só conhece o passado que está no arquivo. | `pipeline.py`, `datasets.py` · testes do pipeline |
 | RN-M06 | **Integridade do modelo:** o arquivo só é carregado depois de o SHA-256 conferir com o manifesto versionado. scikit-learn na versão exata; NumPy, pandas e joblib na mesma versão principal. Um modelo treinado na própria máquina nunca é sobrescrito; uma cópia de versão distribuída anterior é trocada sem ser carregada. | `joblib` executa código ao carregar. | `src/ml/provisionamento.py` · `test_provisionamento.py` (todos), `test_manifesto_do_repositorio_confere_com_o_modelo_distribuido` |
 | RN-M07 | **Inferência determinística:** o mesmo arquivo com o mesmo modelo dá os mesmos scores. | Resultado auditável. | `src/ml/modelos.py` · `test_inferencia_deterministica.py` |
@@ -472,9 +484,9 @@ código e o teste que a garante. "Sem teste" quer dizer que a regra depende de r
 | RN-M09-v2 | Métrica principal: **AP sem continuação de tentativa**. Sempre reportadas também: AP inteira; precisão, recall, F1, alertas e falsos alertas por 10 mil no limiar; precisão e recall nas k primeiras transações do dia (k = 50, 100, 500 e 1.000 até a M5); recall por formato, por tipologia, nos positivos sem tipologia e por início da tentativa. Cada métrica com média, mínimo e máximo nas 5 sementes, e a AP com intervalo de 95%. **Acurácia não é usada.** Número publicado diz conjunto, período, se é validação ou confirmação, quantas vezes o período foi consultado e a faixa entre sementes. | Prever sempre "não lavagem" daria 99,89% de acurácia. A pessoa analista sente as primeiras do dia e os casos que ficam sem alerta. | `src/treino/avaliacao.py`, `src/treino/experimentos.py` · `test_avaliacao_com_separacao_mede_o_teste_sem_continuacao`, `test_treino_cli.py` |
 | RN-M10 | Câmbio, categorias e quantis são aprendidos **só no treino** e não são reajustados na inferência. | Ajustar na inferência seria treinar escondido. | `preparacao.py` · `test_cambio_recupera_taxas_conhecidas` |
 | RN-M11 | ~~**Trocar o modelo distribuído** exige: candidato congelado pela validação, medição numa base ou período ainda não consultado, decisão registrada e os três arquivos de `modelos/` (modelo, manifesto, metadados) no mesmo commit, gerados por `--preparar-distribuicao`.~~ **Substituída pela RN-M11-v2 em 09/12/2026** ([decisão 0004](decisoes/0004-um-modelo-por-cenario.md)). | O teste do HI-Small já foi reutilizado; diferença pequena não é melhoria comprovada. | `modelos/README.md` · `test_manifesto_do_repositorio_confere_com_o_modelo_distribuido` |
-| RN-M11-v2 | **Acrescentar ou trocar o modelo distribuído de um cenário** (estrangeiro ou brasileiro) exige: candidato congelado pela validação, medição numa base ou período **do mesmo cenário** ainda não consultado, decisão registrada e os três arquivos daquele modelo em `modelos/` (modelo, manifesto, metadados) no mesmo commit, gerados por `--preparar-distribuicao`. Mexer no modelo de um cenário não mexe no do outro. | O teste do HI-Small já foi reutilizado; diferença pequena não é melhoria comprovada; o modelo de um cenário não serve ao outro ([estudo dos dois cenários](../pesquisa/trilha_modelo/DOIS_CENARIOS_RELATORIO.md)). | `modelos/README.md` · `test_manifesto_do_repositorio_confere_com_o_modelo_distribuido` |
+| RN-M11-v2 | **Acrescentar ou trocar o modelo distribuído de um cenário** (estrangeiro ou brasileiro) exige: candidato congelado pela validação, medição numa base ou período **do mesmo cenário** ainda não consultado, decisão registrada e os três arquivos daquele modelo em `modelos/` (modelo, manifesto, metadados) no mesmo commit, gerados por `--preparar-distribuicao`. Mexer no modelo de um cenário não mexe no do outro. | O teste do HI-Small já foi reutilizado; diferença pequena não é melhoria comprovada; o modelo de um cenário não serve ao outro ([estudo dos dois cenários](../pesquisa/trilha_modelo/DOIS_CENARIOS_RELATORIO.md)). | `src/ml/provisionamento.py`, `modelos/README.md` · `test_manifesto_do_repositorio_confere_com_o_modelo_distribuido`, `test_falha_de_um_cenario_nao_mexe_no_outro` |
 | RN-M12 | **Registro e uso dos conjuntos** (nova em 09/12/2026, [decisão 0003](decisoes/0003-protocolo-de-treino-e-avaliacao.md)): antes de treinar ou consultar um período com rótulo, commitar um registro (dados com SHA-256, períodos, candidatos, sementes, métricas, critério de decisão e de parada), com emendas datadas antes de rodar o que mudam; cada consulta com rótulo entra no registro de uso da [trilha](projeto/TRILHA_DO_MODELO.md#32-registro-de-uso) antes de ler o resultado; período de confirmação medido uma vez para decidir. Papéis: HI-Small e LI-Small para desenvolvimento; HI-Medium e LI-Medium para a confirmação única; HI-Large de 24/08/2022 em diante e LI-Large de reserva; no gerador brasileiro, cada par (versão, semente do mundo) é um conjunto, e os mundos de confirmação não são gerados antes da consulta. | Um período consultado várias vezes deixa de medir o desempenho esperado: escolhas feitas depois de ver o resultado o favorecem. | `pesquisa/trilha_modelo/` (modelo de registro) · sem teste (revisão humana) |
-| RN-M13 | **Escolha do modelo pelo arquivo** (nova em 09/12/2026, [decisão 0004](decisoes/0004-um-modelo-por-cenario.md)): cada análise usa o modelo cujo treino viu os formatos de pagamento de mais linhas do arquivo; em empate, inclusive quando nenhuma linha tem formato conhecido, o do cenário estrangeiro. O cenário, a versão e o limiar do modelo usado ficam no manifesto e aparecem na tela. Se o modelo escolhido não passar na conferência de integridade (RN-M06), a análise termina em erro; ela não troca de modelo sozinha. **Ainda não implementada:** com só o modelo do IBM em `modelos/`, toda análise usa esse modelo. | O modelo de cada cenário não serve ao outro: no mundo brasileiro 301, o modelo do IBM teve AP sem continuação de 0,027, contra 0,419 do modelo brasileiro ([BR0](../pesquisa/trilha_modelo/BR0_03_RELATORIO.md)). | a implementar (etapa 2 da decisão 0004) · sem teste |
+| RN-M13 | **Escolha do modelo pelo arquivo** (nova em 09/12/2026, [decisão 0004](decisoes/0004-um-modelo-por-cenario.md)): cada análise usa o modelo cujo treino viu os formatos de pagamento de mais linhas do arquivo; em empate, inclusive quando nenhuma linha tem formato conhecido, o do cenário estrangeiro. O cenário, a versão e o limiar do modelo usado ficam no manifesto e aparecem na tela. Se o modelo escolhido não passar na conferência de integridade (RN-M06), a análise termina em erro; ela não troca de modelo sozinha. Implementada em 09/12/2026, na etapa 2 da decisão 0004. Com mais de um modelo no servidor, a validação do dataset já mostra o modelo previsto. Com só o modelo do IBM em `modelos/`, toda análise usa esse modelo, com os mesmos scores de antes. | O modelo de cada cenário não serve ao outro: no mundo brasileiro 301, o modelo do IBM teve AP sem continuação de 0,027, contra 0,419 do modelo brasileiro ([BR0](../pesquisa/trilha_modelo/BR0_03_RELATORIO.md)). | `src/ml/cenarios.py`, `src/painel/pipeline.py` · `test_arquivo_brasileiro_usa_o_modelo_brasileiro_com_34_colunas`, `test_empate_e_formato_desconhecido_usam_o_estrangeiro`, `test_modelo_escolhido_com_erro_termina_a_analise_sem_trocar_de_modelo`, `test_com_um_modelo_so_os_scores_nao_mudam` |
 
 ### RN-S · Score, alertas e motivos
 
@@ -571,7 +583,8 @@ NodeWatch/
 ├── .github/workflows/         CI: testes no Windows e no Ubuntu, Python 3.14 e 3.15
 ├── src/                       código do sistema (servidor, painel, ML, treino)
 ├── interface/                 painel do analista (HTML, JS, CSS, React vendorizado)
-├── modelos/                   modelo distribuído, manifesto com SHA-256, metadados e resultados oficiais
+├── modelos/                   modelo distribuído de cada cenário (o do IBM na raiz; brasil/ quando houver),
+│                              manifesto com SHA-256, metadados e resultados oficiais
 ├── dados/exemplos/            transações inventadas para testar o painel
 ├── testes/                    pytest: painel, ml e documentação
 ├── scripts/                   inicializador do Windows, ambiente de teste, exemplos, PDF e imagens do site
@@ -621,7 +634,7 @@ Convenções de nomes e de documentos: [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 | arquivo | uso |
 |---|---|
 | `ml_config.exemplo.toml` → `ml_config.local.toml` | caminhos do HI-Small, datas de treino, validação e teste, semente, pastas |
-| `modelos/MANIFESTO_MODELO.json` | versão, SHA-256 e endereço de download do modelo distribuído (fim de linha LF) |
+| `modelos/MANIFESTO_MODELO.json` | versão, SHA-256 e endereço de download do modelo distribuído (fim de linha LF); o do cenário brasileiro, quando houver, fica na subpasta `brasil` de `modelos/` |
 
 **Limites fixos no código.** Cada um fica num lugar só (diretriz D7), e
 `testes/documentacao/test_coerencia.py` confere esta tabela contra o código.
@@ -684,6 +697,7 @@ Convenções de nomes e de documentos: [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 |---|---|
 | Alerta | Transação com score 701 ou mais (valor bruto ≥ limiar). Pedido de atenção, não veredito |
 | AML | *Anti-money laundering*, prevenção à lavagem de dinheiro |
+| Cenário | Origem dos dados de um modelo: estrangeiro (IBM AML) ou brasileiro (gerador da equipe). Cada cenário tem o próprio modelo, e a análise usa o do cenário dos formatos de pagamento do arquivo ([decisão 0004](decisoes/0004-um-modelo-por-cenario.md)) |
 | Conta | Par `banco-conta` |
 | Conta em foco | Conta escolhida na Investigação; centro do grafo |
 | Contas prioritárias | Contas ordenadas pela quantidade de transações com alerta no recorte |

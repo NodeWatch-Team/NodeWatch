@@ -22,6 +22,9 @@ Ainda em 09/12/2026, o estudo dos dois cenários treinou modelos no IBM AML e no
 dela passam na validação do painel (teste automatizado), mas ainda não foram analisados no painel. Por fim, a BR0
 mediu a referência do modelo brasileiro (linha "Pesquisa"), na 0.2.0 e de novo na 0.3.0, que corrigiu as
 transferências isoladas.
+Também em 09/12/2026 veio o código da etapa 2 da decisão 0004: um modelo por cenário e a escolha do modelo pelo
+arquivo (linha "Modelo", RN-M13). Foi conferido no ambiente de teste com um modelo brasileiro de demonstração,
+treinado ali e fora do Git. O modelo distribuído não mudou, e com ele sozinho o painel dá os mesmos alertas de antes.
 
 | status | significado |
 |---|---|
@@ -68,6 +71,7 @@ transferências isoladas.
 | Assistente | Verificar conexão sem chave | Funciona | API ponta a ponta | Estado `nao_configurado`, categoria `sem_chave`, ação "Defina GEMINI_API_KEY…" |
 | Assistente | Sentinel AI com chave real (Gemini e Anthropic) | Não verificado | Sem chave nesta data | Erros e montagem do contexto cobertos por `test_sentinel_erros.py` e `test_assistente_sentinel.py` (R09) |
 | Modelo | Provisionamento e SHA-256 | Funciona | `python -m src.ml.provisionamento --sem-download` | OK; download pela `URL_PADRAO` conferido em 07/12/2026 (R02) |
+| Modelo | Um modelo por cenário e escolha pelo arquivo (RN-M13) | Funciona | Ambiente de teste, em 09/12/2026, com um modelo brasileiro de demonstração (fora do Git) + testes | Arquivo do gerador 0.3.0 (7.586 transações) analisado com o modelo brasileiro, 34 atributos e o motivo "7.586 de 7.586 linhas têm formato de pagamento visto no treino do modelo do cenário brasileiro"; arquivo IBM (5.000) com o modelo do IBM e os mesmos 143 alertas das análises anteriores. Não há modelo brasileiro distribuído. Testes: `test_escolha_modelo.py`, `test_cenarios.py`, `test_provisionamento_cenarios.py`, `test_representacao_g2.py` |
 | Modelo | Validade das métricas publicadas | Funciona com ressalva | Leitura dos relatórios | Teste do HI-Small consultado três vezes, sem separação por tentativa e com uma semente só; nunca medido num conjunto não consultado. Plano: [trilha do modelo](TRILHA_DO_MODELO.md). Na M0 (08/12/2026), só pela semente, a AP de validação vai de 0,472 a 0,498, e o distribuído (0,499) é o topo da faixa ([relatório](../../pesquisa/trilha_modelo/M0_RELATORIO.md)) |
 | Pesquisa | Gerador de dados brasileiros inventados, no painel | Funciona | Ambiente de teste, em 08/12/2026, com a versão 0.1.0 | 128.402 transações validadas e pontuadas. Com os formatos brasileiros, nenhum alerta e aviso de formatos fora do treino; com os formatos do IBM, 7.256 alertas e precisão de cerca de 2,2% ([gerador](../../pesquisa/gerador_brasil/README.md)) |
 | Pesquisa | Estudo dos dois cenários: modelos treinados no IBM AML e no gerador brasileiro, cada um medido nos dois | Funciona | Execução registrada, em 09/12/2026 (35 minutos) | O modelo de cada cenário não serve ao outro: AP sem continuação de 0,018 do modelo do IBM no mundo brasileiro, contra 0,575 do modelo brasileiro. Não muda o painel nem o modelo distribuído ([relatório](../../pesquisa/trilha_modelo/DOIS_CENARIOS_RELATORIO.md)) |

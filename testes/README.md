@@ -7,7 +7,7 @@ sem o HI-Small, sem chave de API e sem rede: usa dados sintéticos e pastas temp
 
 | pasta | o que cobre |
 |---|---|
-| `ml/` | Formatos, atributos (lote, incremental e referência por força bruta), inferência, provisionamento, CLI de treino, a pesquisa do HI-Large, o gerador de dados brasileiros e as métricas da trilha do modelo |
+| `ml/` | Formatos, atributos (lote, incremental e referência por força bruta), inferência, provisionamento, cenários e escolha do modelo, CLI de treino, a pesquisa do HI-Large, o gerador de dados brasileiros e as métricas da trilha do modelo |
 | `painel/` | Score, datasets, pipeline, armazenamento e grafo, sessão e acesso local, API, assistente e Sentinel AI, interface e inicialização |
 | `documentacao/` | Links, seções e caminhos citados nos `.md`; a documentação contra o código (rotas, limites, testes citados, modelo, contagem); versão do sistema e `CHANGELOG.md`; imagens do site; termos proibidos de comunicação |
 
@@ -21,6 +21,9 @@ sem o HI-Small, sem chave de API e sem rede: usa dados sintéticos e pastas temp
 | `ml/test_referencia_financeira.py` | referência por força bruta (`ml/referencia_financeira.py`) | RN-M04 |
 | `ml/test_inferencia_deterministica.py` | `src/ml/modelos.py`, `previsao.py` | RN-M07 |
 | `ml/test_provisionamento.py` | `src/ml/provisionamento.py` e `modelos/` | RN-M06, RN-M11-v2 |
+| `ml/test_provisionamento_cenarios.py` | `src/ml/provisionamento.py` com os modelos de dois cenários | RN-M06, RN-M11-v2 |
+| `ml/test_cenarios.py` | `src/ml/cenarios.py` (escolha do modelo e pastas de cada cenário) | RN-M13 |
+| `ml/test_representacao_g2.py` | representação G2 em `preparacao.py` e `incremental.py` | RN-M04 |
 | `ml/test_formatos_e_resultados.py` | `src/ml/formatos.py`, `resultados_oficiais.py` | RN-D01, RN-D07, RN-E08 |
 | `ml/test_treino_cli.py` | `src/treino/` | RN-M01, RN-M08-v2, RN-M09-v2 |
 | `ml/test_br0.py` | `pesquisa/trilha_modelo/scripts/br0_referencia.py` | (pesquisa; não toca no modelo distribuído) |
@@ -32,6 +35,7 @@ sem o HI-Small, sem chave de API e sem rede: usa dados sintéticos e pastas temp
 | `painel/test_ordem_valor_score.py` | ordenação, valor mínimo, ordem no tempo | RN-I02, RN-I03, RN-I08, RN-S02 |
 | `painel/test_datasets.py` | `src/painel/datasets.py` | RN-D01 a RN-D04, RN-D08 a RN-D10 |
 | `painel/test_pipeline.py` | `src/painel/pipeline.py` | RN-D05, RN-E01, RN-E03 a RN-E08, RN-I10, RN-M01 |
+| `painel/test_escolha_modelo.py` | escolha do modelo no pipeline e na API | RN-M13, RN-D05 |
 | `painel/test_armazenamento.py` | `src/painel/armazenamento.py` | RN-I01 a RN-I07, RN-I09, RN-M02, RN-S06 |
 | `painel/test_sessao_e_acesso.py` | `src/painel/sessoes.py`, `src/seguranca_local.py` | RN-E02 a RN-E04, RN-O01, RN-P04 |
 | `painel/test_api_painel.py` | `src/painel/api.py` | RN-D06, RN-E01, RN-E08, RN-O04, RN-P03, RN-S07 |

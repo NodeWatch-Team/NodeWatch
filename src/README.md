@@ -38,12 +38,13 @@ treino offline. A arquitetura e os fluxos estão no
 | `formatos.py` | Os dois formatos aceitos e o reconhecimento pelo cabeçalho |
 | `esquemas.py` | Contratos versionados dos dados e sua validação |
 | `ingestao.py` | Leitura e validação do HI-Small para o treino |
-| `preparacao.py` | Atributos em lote (treino), motivos verificáveis e pipelines |
-| `incremental.py` | Os mesmos atributos, calculados por estado de conta durante a análise |
+| `preparacao.py` | Atributos em lote (treino), nas representações original e G2, motivos verificáveis e pipelines |
+| `incremental.py` | Os mesmos atributos, nas duas representações, calculados por estado de conta durante a análise |
 | `modelos.py` | Artefato do modelo: preparador e cabeça `lavagem` |
 | `previsao.py` | Inferência com o artefato salvo; nada é reajustado |
-| `modelo_ativo.py` | Modelo carregado no processo do servidor |
-| `provisionamento.py` | Instala o modelo de `modelos/` em `artefatos_ml/` e confere o SHA-256 |
+| `cenarios.py` | Cenários (estrangeiro e brasileiro), pasta de cada modelo e escolha do modelo pelo arquivo (RN-M13) |
+| `modelo_ativo.py` | Modelo de cada cenário carregado no processo do servidor |
+| `provisionamento.py` | Instala o modelo de cada cenário de `modelos/` em `artefatos_ml/` e confere o SHA-256 |
 | `resultados_oficiais.py` | Métricas oficiais lidas dos resultados gravados |
 | `config.py` | Configuração do treino (`ml_config.local.toml`) |
 | `serializacao.py` | Conversão de NumPy e pandas para JSON |

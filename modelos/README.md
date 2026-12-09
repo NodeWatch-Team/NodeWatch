@@ -9,6 +9,18 @@ Esta pasta guarda o **modelo treinado** que o painel do analista usa, para que q
 | `resultados/avaliacao_lavagem.json`, `resultados/treino_lavagem.json` | Avaliação no teste congelado e escolha na validação deste modelo; o painel lê daqui as métricas oficiais |
 | `MANIFESTO_MODELO.json` | SHA-256 e tamanho do modelo, SHA-256 das versões distribuídas anteriores, versões das bibliotecas com que foi salvo, origem e licença dos dados, endereço de download |
 
+## Um modelo por cenário
+
+Desde a [decisão 0004](../docs/decisoes/0004-um-modelo-por-cenario.md), cada cenário tem os próprios arquivos:
+
+| cenário | pasta aqui | pasta instalada | download |
+|---|---|---|---|
+| estrangeiro (IBM AML) | raiz desta pasta, como sempre | `artefatos_ml/` | `NODEWATCH_MODELO_URL` ou o manifesto |
+| brasileiro (gerador da equipe) | `brasil/`, com os mesmos arquivos (modelo, manifesto, metadados e `resultados/`) | `artefatos_ml/brasil/` | `NODEWATCH_MODELO_URL_BRASIL` ou o manifesto |
+
+Hoje só o modelo do IBM é distribuído. O provisionamento instala e confere cada cenário presente, e a falha de um
+não mexe no outro. O painel escolhe o modelo pelos formatos de pagamento do arquivo (RN-M13).
+
 ## Como ele chega ao `artefatos_ml/`
 
 Na primeira execução, `python -m src.ml.provisionamento` (chamado também ao iniciar `python src/servidor.py` e por `iniciar.bat` / `iniciar.sh`):
@@ -55,7 +67,7 @@ Não é preciso para usar o painel. Para reproduzir o treino:
 2. `copy ml_config.exemplo.toml ml_config.local.toml` e aponte `[financeiro].transacoes`, `contas` e `padroes` para os arquivos.
 3. `python -m src.treino.cli treinar --tarefa lavagem` e depois `python -m src.treino.cli avaliar --tarefa lavagem`.
 
-O novo modelo vai para `artefatos_ml/` e passa a ser usado. Para distribuí-lo, um mantenedor roda `python -m src.ml.provisionamento --preparar-distribuicao` (copia para esta pasta, sem caminhos da máquina, e regrava o manifesto), roda os testes e faz commit dos três arquivos juntos. O teste `test_manifesto_do_repositorio_confere_com_o_modelo_distribuido` falha se o modelo e o manifesto não corresponderem.
+O novo modelo vai para `artefatos_ml/` e passa a ser usado. Um modelo do cenário brasileiro fica em `artefatos_ml/brasil/` e é distribuído com `--preparar-distribuicao --cenario brasil`. Para distribuí-lo, um mantenedor roda `python -m src.ml.provisionamento --preparar-distribuicao` (copia para esta pasta, sem caminhos da máquina, e regrava o manifesto), roda os testes e faz commit dos três arquivos juntos. O teste `test_manifesto_do_repositorio_confere_com_o_modelo_distribuido` falha se o modelo e o manifesto não corresponderem.
 
 > **Segurança:** arquivos `joblib` executam código ao serem carregados. O NodeWatch só carrega o modelo depois de conferir o SHA-256 com o manifesto versionado. Não substitua este arquivo por um de origem desconhecida.
 
@@ -63,8 +75,8 @@ O novo modelo vai para `artefatos_ml/` e passa a ser usado. Para distribuí-lo, 
 
 - **Não converta o fim de linha** de nenhum arquivo desta pasta: o SHA-256 do manifesto deixaria de conferir.
   Confira com `git ls-files --eol modelos/`.
-- Trocar o modelo distribuído exige candidato congelado pela validação, medição num período ainda não consultado e
-  decisão registrada. O modelo, o manifesto, os metadados e `resultados/` vão no mesmo commit, gerados por
+- Trocar ou acrescentar o modelo distribuído de um cenário exige candidato congelado pela validação, medição numa
+  base ou período do mesmo cenário ainda não consultado e decisão registrada. O modelo, o manifesto, os metadados e `resultados/` vão no mesmo commit, gerados por
   `--preparar-distribuicao` (RN-M11-v2).
 - Nenhum arquivo daqui é editado à mão, exceto este README.
 

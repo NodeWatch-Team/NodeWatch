@@ -1,5 +1,20 @@
 # 0004 · Um modelo por cenário: estrangeiro e brasileiro
 
+**Nota de 09/12/2026, etapa 2 feita:** o código da etapa 2 da seção "Ordem" entrou na branch `Modelagem-RN`, com
+testes em dados sintéticos:
+- a representação G2 nas duas implementações dos atributos (RN-M04);
+- um manifesto por modelo no provisionamento, com o modelo brasileiro na subpasta `brasil` de `modelos/` e de
+  `artefatos_ml/`;
+- a escolha pelo arquivo no painel (RN-M13).
+
+Com só o modelo do IBM em `modelos/`, o painel dá os mesmos scores de antes. Dois itens do "Impacto" ficaram de
+outro jeito:
+- a contagem dos formatos de cada cenário, antes da análise, ficou na API (`modelo_previsto`), e não em
+  `src/painel/datasets.py`;
+- `src/ml/previsao.py` não mudou: a CLI `prever` continua com o modelo do IBM.
+
+Ainda falta o treino a partir dos arquivos do gerador (`src/treino/`), necessário antes da etapa 3.
+
 **Nota de 09/12/2026, depois da decisão:** aprovada no mesmo dia, sem mudança no texto. O status passou de "proposta"
 para "aceita". A RN-M11-v2 e a RN-M13 entraram no catálogo de regras (seção 9 do documento principal). A RN-M13 ainda
 não está implementada: até a etapa 2 da seção "Ordem", o painel tem só o modelo do IBM, e toda análise usa esse

@@ -4,6 +4,11 @@ Plano para refazer o treino e a avaliação do modelo de lavagem com um protocol
 para aproximar o NodeWatch do que um banco vê de verdade. Junta numa lista só os problemas que hoje estão espalhados
 em vários relatórios, diz o efeito de cada um e propõe etapas em ordem, cada uma com critério de pronto.
 
+**Nota de 09/12/2026, noite: etapa 2 da decisão 0004 feita.** O código tem a representação G2 nas duas
+implementações dos atributos, um manifesto por modelo no provisionamento e a escolha do modelo pelo arquivo no painel
+(RN-M13), com testes em dados sintéticos. Com só o modelo do IBM em `modelos/`, o painel dá os mesmos scores de
+antes. Antes da confirmação (etapa 3), falta o treino a partir dos arquivos do gerador em `src/treino/`.
+
 **Nota de 09/12/2026, fim do dia: decisão 0004 aceita.** A [decisão 0004](../decisoes/0004-um-modelo-por-cenario.md)
 cria um modelo por cenário (R40), escolhido pelos formatos de pagamento do arquivo (RN-M11-v2 e a regra nova RN-M13).
 O modelo brasileiro usa a representação G2 e só é distribuído depois de uma confirmação única nos mundos 901 a 905
