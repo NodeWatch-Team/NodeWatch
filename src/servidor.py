@@ -147,14 +147,18 @@ if __name__ == "__main__":
     else:
         print("  API Key:  configurada")
     print()
-    # Modelo de ML: instala a partir de modelos/ (ou baixa, conferindo o SHA-256) e valida antes de servir.
-    # Se falhar, o servidor sobe assim mesmo (análises gravadas continuam abrindo) e o painel mostra o motivo.
+    # Modelos de ML, um por cenário: instala a partir de modelos/ (ou baixa, conferindo o SHA-256) e valida antes
+    # de servir. Se um falhar, o servidor sobe assim mesmo (análises gravadas continuam abrindo) e o painel mostra o
+    # motivo; a análise que escolher esse modelo termina em erro, sem trocar de modelo (RN-M13).
     from src.ml import provisionamento
-    try:
-        print("\n".join(provisionamento._linhas(provisionamento.garantir_modelo(_PROJECT_ROOT))))
-    except provisionamento.ErroModelo as exc:
-        print(f"[ERRO] Modelo de ML indisponivel: {exc.causa}\n       O que fazer: {exc.acao}\n"
-              "       O painel abre, mas novas analises ficam bloqueadas ate o modelo ser instalado.")
+    resultados = provisionamento.garantir_modelos(_PROJECT_ROOT)
+    print("\n".join(provisionamento.linhas_de_todos(resultados)))
+    if list(resultados) == [provisionamento.cn.PADRAO]:
+        if isinstance(resultados[provisionamento.cn.PADRAO], provisionamento.ErroModelo):
+            print("       O painel abre, mas novas analises ficam bloqueadas ate o modelo ser instalado.")
+    elif any(isinstance(r, provisionamento.ErroModelo) for r in resultados.values()):
+        print("       O painel abre, mas as analises que escolherem o modelo com erro ficam bloqueadas ate ele "
+              "ser instalado.")
     print()
     print("\n".join(linhas_de_inicio()))
     print("-" * 55)

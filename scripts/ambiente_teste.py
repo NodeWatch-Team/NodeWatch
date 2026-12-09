@@ -150,7 +150,7 @@ def preparar(pasta: Path, hismall: Path | None = None, linhas_grande: int = 200_
 
     pasta.mkdir(parents=True, exist_ok=True)
     sincronizar_do_projeto(pasta)
-    print("\n".join(provisionamento._linhas(provisionamento.garantir_modelo(pasta))))
+    print("\n".join(provisionamento.linhas_de_todos(provisionamento.garantir_modelos(pasta))))
 
     dados, envio = pasta / "dados", pasta / "para_enviar"
     pequeno = gerar(5_000, SEMENTE)

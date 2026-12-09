@@ -5,6 +5,9 @@ Nada é treinado nem recalculado aqui: os números vêm dos JSON gerados por
 na falta deles, da cópia versionada junto do modelo distribuído (``modelos/resultados``
 e ``modelos/metadados_modelo.json``). Alimenta a
 legenda do score e a aba de métricas do painel (``src/painel/api.py``).
+
+Cada cenário (decisão 0004) tem as próprias pastas: as do estrangeiro são as de
+sempre; as do brasileiro ficam em ``brasil/`` dentro delas.
 """
 
 from __future__ import annotations
@@ -12,6 +15,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Any, Dict, Optional, Sequence, Tuple
+
+from src.ml import cenarios as cn
 
 
 def ler_json(caminho: Path) -> Optional[Dict[str, Any]]:
@@ -33,8 +38,18 @@ PASTAS_RESULTADOS = ("artefatos_ml/resultados", "modelos/resultados")
 PASTAS_METADADOS = ("artefatos_ml", "modelos")
 
 
-def modelo_resumo(raiz: Path) -> Dict[str, Any]:
-    meta, fonte = ler_primeiro(raiz, "metadados_modelo.json", PASTAS_METADADOS)
+def pastas_metadados(cenario: str = cn.PADRAO) -> Tuple[str, str]:
+    """Onde ficam os metadados do modelo do cenário: o instalado antes do distribuído."""
+    sub = cn.cenario(cenario).subpasta
+    return tuple(f"{p}/{sub}" if sub else p for p in PASTAS_METADADOS)  # type: ignore[return-value]
+
+
+def pastas_resultados(cenario: str = cn.PADRAO) -> Tuple[str, str]:
+    return tuple(f"{p}/resultados" for p in pastas_metadados(cenario))  # type: ignore[return-value]
+
+
+def modelo_resumo(raiz: Path, cenario: str = cn.PADRAO) -> Dict[str, Any]:
+    meta, fonte = ler_primeiro(raiz, "metadados_modelo.json", pastas_metadados(cenario))
     if meta is None:
         return {"disponivel": False, "motivo": "metadados_modelo.json não encontrado (rode `python -m src.treino.cli treinar`)"}
     cabecas = {}
@@ -49,19 +64,21 @@ def modelo_resumo(raiz: Path) -> Dict[str, Any]:
             "n_validacao": md.get("n_validacao"),
             "motivo": c.get("motivo"), "requisitos": c.get("requisitos"), "aviso": md.get("aviso"),
         }
-    artefato = raiz / "artefatos_ml" / "modelo_unificado.joblib"
+    artefato = cn.pasta_ativa(raiz, cenario) / cn.NOME_MODELO
     return {
-        "disponivel": True, "fonte": fonte, "versoes": (meta.get("metadados") or {}).get("versoes"),
+        "disponivel": True, "fonte": fonte, "cenario": cenario, "representacao": (meta.get("preparador") or {}).get(
+            "representacao", "original"), "versoes": (meta.get("metadados") or {}).get("versoes"),
         "salvo_em": (meta.get("metadados") or {}).get("salvo_em"), "cabecas": cabecas,
         "artefato_bytes": artefato.stat().st_size if artefato.is_file() else None,
     }
 
 
-def avaliacao_oficial(raiz: Path) -> Dict[str, Any]:
+def avaliacao_oficial(raiz: Path, cenario: str = cn.PADRAO) -> Dict[str, Any]:
     saida: Dict[str, Any] = {}
+    pastas = pastas_resultados(cenario)
     for tarefa, arq_aval, arq_treino in (("lavagem", "avaliacao_lavagem.json", "treino_lavagem.json"),):
-        aval, f_aval = ler_primeiro(raiz, arq_aval, PASTAS_RESULTADOS)
-        treino, f_treino = ler_primeiro(raiz, arq_treino, PASTAS_RESULTADOS)
+        aval, f_aval = ler_primeiro(raiz, arq_aval, pastas)
+        treino, f_treino = ler_primeiro(raiz, arq_treino, pastas)
         if aval is None:
             saida[tarefa] = {"disponivel": False,
                              "motivo": f"{arq_aval} não encontrado (rode `python -m src.treino.cli avaliar`)"}
@@ -83,11 +100,12 @@ def avaliacao_oficial(raiz: Path) -> Dict[str, Any]:
             if "calibracao" in p:
                 bloco[parte]["calibracao"] = {k: v for k, v in p["calibracao"].items() if k != "caixas"}
         saida[tarefa] = bloco
-    saida["reuso_do_teste"] = (
-        "O período de teste já foi consultado mais de uma vez (avaliação de 26/10/2026, comparação de "
-        "candidatos na auditoria de 02/11/2026 e reavaliação de 02/11/2026). Os números de teste não são "
-        "uma avaliação inédita; diferenças pequenas não são melhoria comprovada. Ver docs/ml/notas_relatorio.md, "
-        "seção 6."
-    )
-    saida["modelo"] = modelo_resumo(raiz)
+    if cenario == cn.ESTRANGEIRO:  # vale para o teste do HI-Small, não para os mundos do gerador
+        saida["reuso_do_teste"] = (
+            "O período de teste já foi consultado mais de uma vez (avaliação de 26/10/2026, comparação de "
+            "candidatos na auditoria de 02/11/2026 e reavaliação de 02/11/2026). Os números de teste não são "
+            "uma avaliação inédita; diferenças pequenas não são melhoria comprovada. Ver docs/ml/notas_relatorio.md, "
+            "seção 6."
+        )
+    saida["modelo"] = modelo_resumo(raiz, cenario)
     return saida

@@ -98,3 +98,34 @@ def modelo_minimo():
     modelo = ModeloUnificado()
     modelo.registrar("lavagem", cab_f, "financeiro", prep)
     return modelo
+
+
+FORMATOS_BRASIL = ("PIX", "TED", "Boleto", "Cartão", "Espécie")
+
+
+@pytest.fixture(scope="session")
+def modelo_minimo_g2():
+    """Como :func:`modelo_minimo`, na representação G2 e com os formatos do gerador brasileiro (decisão 0004).
+
+    Serve para testar o modelo do cenário brasileiro no painel e no provisionamento: não é um modelo do projeto.
+    """
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.pipeline import Pipeline
+
+    from src.ml.modelos import CabecaClassificacao, ModeloUnificado
+    from src.ml.preparacao import REPRESENTACAO_G2, PreparadorFinanceiro, atributos_financeiros
+
+    trans = gerar_transacoes(semente=5)
+    rng = np.random.default_rng(5)
+    trans["formato"] = pd.Categorical(rng.choice(FORMATOS_BRASIL, len(trans)))
+    trans["rotulo"] = ((trans["formato"] == "PIX") & (rng.random(len(trans)) < 0.1)).astype(np.int8)
+    prep = PreparadorFinanceiro.ajustar(trans, representacao=REPRESENTACAO_G2)
+    Xf = atributos_financeiros(trans, np.arange(len(trans)), prep)
+    prep.colunas = list(Xf.columns)
+    prep.registrar_quantis(Xf)
+    rf = RandomForestClassifier(n_estimators=15, random_state=0, n_jobs=2).fit(Xf, trans["rotulo"])
+    cab = CabecaClassificacao("lavagem", Pipeline([("modelo", rf)]), [0, 1], list(Xf.columns),
+                              "random_forest", {}, 0.2, metadados={"versao": "teste-brasil-g2"})
+    modelo = ModeloUnificado()
+    modelo.registrar("lavagem", cab, "financeiro", prep)
+    return modelo

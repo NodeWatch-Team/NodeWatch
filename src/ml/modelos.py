@@ -278,6 +278,11 @@ class ModeloUnificado:
                 for nome, c in self.cabecas.items()
             },
         }
+        prep = self.codificadores.get("financeiro")
+        if prep is not None:
+            # A escolha do modelo pelo arquivo (RN-M13) lê os formatos daqui, sem carregar o modelo.
+            resumo["preparador"] = {"representacao": prep.representacao, "formatos_vistos": prep.formatos_vistos,
+                                    "moedas": list(prep.moedas), "colunas": len(prep.colunas)}
         (pasta / "metadados_modelo.json").write_text(
             json.dumps(resumo, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
         pasta_esq = pasta / "esquemas"
