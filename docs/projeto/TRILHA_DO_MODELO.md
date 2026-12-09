@@ -149,6 +149,7 @@ Atualize esta tabela a cada consulta com rótulo, antes de ler o resultado.
 | 09/12/2026 | LI-Small, 07 e 08/09/2022 | Estudo dos dois cenários | Pesquisa, com registro antes | [DOIS_CENARIOS_REGISTRO](../../pesquisa/trilha_modelo/DOIS_CENARIOS_REGISTRO.md) |
 | 09/12/2026 | Gerador 0.1.0, mundos 101 e 102 (56 dias, 80 tentativas) | Estudo dos dois cenários | Pesquisa, com registro antes | [DOIS_CENARIOS_REGISTRO](../../pesquisa/trilha_modelo/DOIS_CENARIOS_REGISTRO.md) |
 | 09/12/2026 | Gerador 0.2.0, mundo 42 (padrão; e com 56 dias e 80 tentativas) | Nenhum modelo: contagens, duração das tentativas e continuação com divisão no dia 35 | Conferir a versão 0.2.0 | [gerador](../../pesquisa/gerador_brasil/README.md) |
+| 09/12/2026 | Gerador 0.2.0, mundos 201 e 202 (56 dias, 80 tentativas) | BR0: BR-G2 e IBM-G2, 5 sementes | Referência do cenário brasileiro, com registro antes | [BR0_REGISTRO](../../pesquisa/trilha_modelo/BR0_REGISTRO.md) |
 
 ## 4. Etapas
 

@@ -14,6 +14,8 @@ registro escrito e commitado antes de rodar, um script e um resultado em JSON. N
 | [scripts/dois_cenarios.py](scripts/dois_cenarios.py) | Script do estudo dos dois cenários: HI-Small, LI-Small e dois mundos do gerador brasileiro |
 | [`resultados/dois_cenarios.json`](resultados/dois_cenarios.json) | Resultado do estudo dos dois cenários, gerado pelo script em 09/12/2026 (segunda execução, depois da Emenda 1) |
 | [`DOIS_CENARIOS_RELATORIO.md`](DOIS_CENARIOS_RELATORIO.md) | Relatório do estudo dos dois cenários: o modelo de cada cenário não serve ao outro, o modelo com os dois juntos perde no IBM, e tirar a moeda não custa no IBM |
+| [`BR0_REGISTRO.md`](BR0_REGISTRO.md) | Registro da BR0, referência do modelo brasileiro no gerador 0.2.0: mundos, modelos, métricas e como ler, definidos antes de treinar |
+| [scripts/br0_referencia.py](scripts/br0_referencia.py) | Script da BR0: gera os mundos 201 e 202, treina o BR-G2 e o IBM-G2 e mede nos dois mundos |
 | [`M0_RELATORIO.md`](M0_RELATORIO.md) | Relatório da M0: variação entre sementes, modelo distribuído contra as sementes, separação por tentativa e o critério de ganho para as próximas etapas |
 
 ## Como usar
@@ -32,6 +34,13 @@ sozinho:
 
 ```powershell
 .venv\Scripts\python.exe pesquisa/trilha_modelo/scripts/dois_cenarios.py --dados D:/RepositorioND/Datasets
+```
+
+Esse estudo usou o gerador 0.1.0 e só se repete no commit `7e50fde`. A BR0 usa o gerador 0.2.0 e lê só o treino do
+HI-Small:
+
+```powershell
+.venv\Scripts\python.exe pesquisa/trilha_modelo/scripts/br0_referencia.py --dados D:/RepositorioND/Datasets
 ```
 
 ## Regras
