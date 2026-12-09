@@ -4,6 +4,19 @@ Plano para refazer o treino e a avaliação do modelo de lavagem com um protocol
 para aproximar o NodeWatch do que um banco vê de verdade. Junta numa lista só os problemas que hoje estão espalhados
 em vários relatórios, diz o efeito de cada um e propõe etapas em ordem, cada uma com critério de pronto.
 
+**Nota de 09/12/2026, à tarde: estudo dos dois cenários feito.** Fora das etapas M2 a M6, o estudo perguntou se
+um mesmo modelo serve ao IBM AML e ao cenário brasileiro do gerador
+([relatório](../../pesquisa/trilha_modelo/DOIS_CENARIOS_RELATORIO.md)). Pela regra registrada antes:
+- o modelo de cada cenário não serve ao outro;
+- o modelo treinado com os dois juntos perdeu no IBM (AP sem continuação de 0,052 contra 0,228);
+- tirar a identidade da moeda e trocar o formato por uma categoria comum (ACH e PIX, Wire e TED…) não custou nada no
+  IBM.
+
+O caminho registrado passa a ser um modelo por cenário, com os mesmos atributos (R40, classe C, ainda sem decisão).
+O estudo também reforça a P4: no LI-Small, o modelo do IBM cai de 0,228 para 0,046. E mostra que o gerador precisa de
+uma versão 0.2.0 antes de servir de base de treino, porque de 73% a 88% dos positivos da validação são continuação
+de tentativas. O modelo distribuído não mudou.
+
 **Nota de 09/12/2026: M1 feita.** O protocolo virou regra pela
 [decisão 0003](../decisoes/0003-protocolo-de-treino-e-avaliacao.md): RN-M08-v2, RN-M09-v2 e a regra nova RN-M12. Ele
 vale para o cenário estrangeiro (IBM AML) e para o brasileiro (gerador e, um dia, dados de um banco). A métrica

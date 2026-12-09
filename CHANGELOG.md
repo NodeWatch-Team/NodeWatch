@@ -146,6 +146,11 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
   [relatório](pesquisa/trilha_modelo/M0_RELATORIO.md). Só pela semente do treino, a AP de validação vai de 0,472 a
   0,498. A trilha ganhou nota datada, e o README, o documento principal, o CONTEXTO, o README de ML e o estado de
   funcionamento passaram a citar essa faixa.
+- Estudo dos dois cenários (R38), com registro commitado antes do treino, script, resultado e
+  [relatório](pesquisa/trilha_modelo/DOIS_CENARIOS_RELATORIO.md). Pergunta se um mesmo modelo serve ao IBM AML e ao
+  cenário brasileiro do gerador. O modelo de cada cenário não serve ao outro, e o modelo treinado com os dois juntos
+  perdeu no IBM. Tirar a identidade da moeda e trocar o formato por categoria não custou nada no IBM. O ROADMAP
+  ganhou o item proposto R40 (um modelo por cenário, C). O painel e o modelo distribuído não mudaram.
 
 ### Regras e decisões
 - [Decisão 0003](docs/decisoes/0003-protocolo-de-treino-e-avaliacao.md), de 09/12/2026: a RN-M08 e a RN-M09 foram

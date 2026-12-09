@@ -110,6 +110,20 @@ sobre dados reais (RN-C01).
 
 A visão do banco 9001 tem 44.756 transações (35% do total) e 495 das 1.116 de lavagem (44%).
 
+## Treino com os dados do gerador (09/12/2026)
+
+O [estudo dos dois cenários](../trilha_modelo/DOIS_CENARIOS_RELATORIO.md) treinou um modelo nos 35 primeiros dias do
+mundo 101 e o mediu nos 21 seguintes, no mundo 102 e no IBM AML.
+- **Resultado:** AP sem continuação de 0,575 no mundo 101 e de 0,477 no mundo 102. No HI-Small, de 0,0015. As regras
+  do gerador são aprendíveis, mas o que o modelo aprende nelas não serve ao IBM, e o modelo do IBM também não serve
+  aqui (RN-C01).
+- **O que pede uma versão 0.2.0 antes de o gerador servir de base de treino:**
+  - as tentativas atravessam demais a divisão entre treino e validação: de 73% a 88% dos positivos da validação são
+    continuação de tentativas, e sobram poucos casos novos (229 e 91);
+  - não há positivo sem tipologia (no HI-Small, são 37% dos positivos da validação);
+  - a renda incompatível depende da renda do cadastro, que não é atributo do modelo, e teve o menor recall (de 0,25 a
+    0,32).
+
 ## Regras
 
 - Os dados gerados são inventados e ditos como inventados (RN-C05). Não use nomes, códigos ou marcas de bancos

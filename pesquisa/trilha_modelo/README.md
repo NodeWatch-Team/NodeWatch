@@ -12,6 +12,8 @@ registro escrito e commitado antes de rodar, um script e um resultado em JSON. N
 | [`resultados/m0_referencia.json`](resultados/m0_referencia.json) | Resultado da M0, gerado pelo script em 08/12/2026 |
 | [`DOIS_CENARIOS_REGISTRO.md`](DOIS_CENARIOS_REGISTRO.md) | Registro do estudo dos dois cenários: um mesmo modelo serve ao IBM AML e ao cenário brasileiro? Dados, representação por categoria, 4 modelos com 5 sementes e como ler, definidos antes de treinar |
 | [scripts/dois_cenarios.py](scripts/dois_cenarios.py) | Script do estudo dos dois cenários: HI-Small, LI-Small e dois mundos do gerador brasileiro |
+| [`resultados/dois_cenarios.json`](resultados/dois_cenarios.json) | Resultado do estudo dos dois cenários, gerado pelo script em 09/12/2026 (segunda execução, depois da Emenda 1) |
+| [`DOIS_CENARIOS_RELATORIO.md`](DOIS_CENARIOS_RELATORIO.md) | Relatório do estudo dos dois cenários: o modelo de cada cenário não serve ao outro, o modelo com os dois juntos perde no IBM, e tirar a moeda não custa no IBM |
 | [`M0_RELATORIO.md`](M0_RELATORIO.md) | Relatório da M0: variação entre sementes, modelo distribuído contra as sementes, separação por tentativa e o critério de ganho para as próximas etapas |
 
 ## Como usar

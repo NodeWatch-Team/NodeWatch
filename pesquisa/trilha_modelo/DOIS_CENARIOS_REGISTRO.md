@@ -194,3 +194,10 @@ confere que `moeda_diferente` fica no G2. A correção está no commit desta eme
 **O que não muda.** Dados, modelos, sementes, métricas e regra de leitura continuam os deste registro. O estudo roda de
 novo, inteiro, e o resultado válido é o da segunda execução. A primeira fica em
 `artefatos_ml/trilha_modelo/dois_cenarios/execucao_1/`, fora do Git, com o JSON e o log.
+
+### Correção 2 (09/12/2026, depois da segunda execução): regra citada no item 5 da seção 6
+
+O item 5 diz que usar a representação por categoria no modelo distribuído "muda a RN-M03". A RN-M03 trata dos
+atributos *point-in-time* e não da lista de atributos. As regras certas são a RN-M04 (as duas implementações dos
+atributos mudam juntas) e a RN-M11 (troca do modelo distribuído). A correção é só de texto: o item 3 deu negativo, e
+esse ramo do item 5 não se aplica. O resultado está no [relatório](DOIS_CENARIOS_RELATORIO.md).
