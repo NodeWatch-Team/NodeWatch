@@ -29,6 +29,7 @@ sem o HI-Small, sem chave de API e sem rede: usa dados sintéticos e pastas temp
 | `ml/test_treino_brasil.py` | `src/treino/brasil.py` e `mundos.py` (treino pelos mundos do gerador) | RN-M08-v2, RN-M12, RN-M13 |
 | `ml/test_br0.py` | `pesquisa/trilha_modelo/scripts/br0_referencia.py` | (pesquisa; não toca no modelo distribuído) |
 | `ml/test_br1.py` | `pesquisa/trilha_modelo/scripts/br1_candidatos.py`, em mundos pequenos, com o congelamento pelo `src/treino/` | (pesquisa; não toca no modelo distribuído) |
+| `ml/test_confirmacao_br.py` | `pesquisa/trilha_modelo/scripts/confirmacao_br.py`, em mundos pequenos, com o modelo do IBM distribuído e a conferência cruzada pelo `avaliar --cenario brasil` | (pesquisa; não toca no modelo distribuído) |
 | `ml/test_dois_cenarios.py` | `pesquisa/trilha_modelo/scripts/dois_cenarios.py` | (pesquisa; não toca no modelo distribuído) |
 | `ml/test_protocolo.py` | `src/treino/protocolo.py` e a opção `separar_por_tentativa` do treino | RN-M08-v2, RN-M09-v2 |
 | `ml/test_hi_large_avaliacao.py` | `pesquisa/hi_large/scripts/` | (pesquisa; não toca no modelo distribuído) |

@@ -23,6 +23,7 @@ registro escrito e commitado antes de rodar, um script e um resultado em JSON. N
 | [`resultados/br1_candidatos.json`](resultados/br1_candidatos.json) | Resultado da BR1, gerado pelo script em 09/12/2026 |
 | [`resultados/br1_congelamento.json`](resultados/br1_congelamento.json) | Congelamento do candidato brasileiro (C1) pelo `src/treino/`, com a versão, o SHA-256 e a conferência da AP |
 | [`CONFIRMACAO_BR_REGISTRO.md`](CONFIRMACAO_BR_REGISTRO.md) | Registro da confirmação única do modelo brasileiro (etapa 3 da decisão 0004): o C1 congelado e o modelo do IBM nos mundos 901 a 905 do gerador 0.3.0, com o critério de decisão definido antes de gerar os mundos |
+| [scripts/confirmacao_br.py](scripts/confirmacao_br.py) | Script da confirmação única: confere os dois modelos e o registro, treina os modelos que só descrevem, gera os mundos 901 a 905 e mede tudo uma vez, com a conferência cruzada pelo `avaliar --cenario brasil` |
 | [`BR1_RELATORIO.md`](BR1_RELATORIO.md) | Relatório da BR1: só o treino em três mundos (C1) ganhou da referência, com 0,485 contra 0,415, e foi congelado para a confirmação |
 | [`BR0_03_RELATORIO.md`](BR0_03_RELATORIO.md) | Relatório da segunda rodada da BR0: a referência do cenário brasileiro passa a ser 0,419, e as transferências isoladas ficaram difíceis, como os positivos sem padrão do IBM |
 | [`resultados/br0_referencia.json`](resultados/br0_referencia.json) | Resultado da BR0, gerado pelo script em 09/12/2026 |
@@ -60,6 +61,13 @@ brasileiro pelo `src/treino/` e confere que ele é o modelo medido:
 ```powershell
 .venv\Scripts\python.exe pesquisa/trilha_modelo/scripts/br1_candidatos.py
 .venv\Scripts\python.exe pesquisa/trilha_modelo/scripts/br1_candidatos.py --congelar
+```
+
+A confirmação roda uma vez só: o script se recusa a rodar se o resultado ou a pasta dos mundos 901 a 905 já
+existirem, e só gera esses mundos depois de conferir os dois modelos:
+
+```powershell
+.venv\Scripts\python.exe pesquisa/trilha_modelo/scripts/confirmacao_br.py
 ```
 
 ## Regras
