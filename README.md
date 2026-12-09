@@ -2,7 +2,7 @@
 
 **Priorização de investigações de lavagem de dinheiro com Machine Learning e grafos.**
 
-![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB) ![scikit--learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E) ![Flask](https://img.shields.io/badge/Flask-3-000000) ![Testes](https://img.shields.io/badge/testes-439%20passando-2EA44F) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB) ![scikit--learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E) ![Flask](https://img.shields.io/badge/Flask-3-000000) ![Testes](https://img.shields.io/badge/testes-440%20passando-2EA44F) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
 
 O NodeWatch lê um arquivo de transações financeiras e pontua cada transação com um modelo de Machine Learning
 treinado no IBM AML HI-Small (dados sintéticos). O analista recebe uma fila de prioridades:
@@ -323,7 +323,7 @@ qual é a atual, está no [CHANGELOG](CHANGELOG.md).
 ## Desenvolvimento
 
 ```bash
-python -m pytest -q                       # 439 testes, dados sintéticos, nenhum precisa do HI-Small nem de chave
+python -m pytest -q                       # 440 testes, dados sintéticos, nenhum precisa do HI-Small nem de chave
 python -m pytest -q testes/documentacao   # links, documentação contra o código, imagens do site, termos proibidos
 python scripts/ambiente_teste.py          # painel de teste em http://127.0.0.1:5001/, numa pasta isolada (artefatos_teste/)
 python -m src.treino.cli --help           # auditar, treinar, avaliar, prever, relatorio (precisa do HI-Small)

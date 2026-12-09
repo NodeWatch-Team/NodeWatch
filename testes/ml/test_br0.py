@@ -35,7 +35,7 @@ def test_recortes_separam_continuacao_e_isoladas():
 
 
 def test_br0_para_sem_ler_dados_com_outra_versao_do_gerador(monkeypatch, tmp_path):
-    monkeypatch.setattr(br0.gerador, "VERSAO", "0.1.0")
+    monkeypatch.setattr(br0.gerador, "VERSAO", "0.2.0")
     monkeypatch.setattr(sys, "argv", ["br0_referencia.py", "--dados", str(tmp_path / "nao_existe")])
     assert br0.main() == 2
 
@@ -52,7 +52,8 @@ def test_br0_roda_de_ponta_a_ponta_em_dados_pequenos():
         assert "no_limiar" not in r["medidas"]["IBM-G2"][semente]["mundo201"]  # IBM-G2 só pela AP
     leitura = r["leitura"]
     assert isinstance(leitura["2_facil_demais"]["facil_demais"], bool)
+    assert isinstance(leitura["2b_isoladas_dificeis"]["isoladas_faceis"], bool)
     assert isinstance(leitura["3_transferencia"]["ibm_nao_serve_ao_brasil"], bool)
-    assert leitura["5_consequencia"] in {"referencia_brasileira_aceita", "gerador_0_3_0_antes_do_R40",
+    assert leitura["5_consequencia"] in {"referencia_brasileira_aceita", "nova_versao_do_gerador_antes_do_R40",
                                          "explicar_antes_do_R40"}
     assert len(scores) == 2 * 2 * 2

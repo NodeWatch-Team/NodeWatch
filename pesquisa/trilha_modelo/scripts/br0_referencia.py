@@ -1,9 +1,11 @@
-"""BR0: referência do modelo brasileiro no gerador 0.2.0.
+"""BR0: referência do modelo brasileiro no gerador brasileiro.
 
-O plano está em ``pesquisa/trilha_modelo/BR0_REGISTRO.md``, commitado antes da execução. O script:
+O plano está em ``pesquisa/trilha_modelo/BR0_REGISTRO.md``, com as mudanças de ``BR0_03_REGISTRO.md`` (segunda
+rodada, no gerador 0.3.0), commitados antes da execução. A primeira rodada (gerador 0.2.0, mundos 201 e 202) só se
+repete no commit 55f874c. O script:
 
-1. confere a versão do gerador (0.2.0) e o SHA-256 e as contagens do HI-Small;
-2. gera os mundos 201 e 202 (56 dias, 80 tentativas);
+1. confere a versão do gerador (0.3.0) e o SHA-256 e as contagens do HI-Small;
+2. gera os mundos 301 e 302 (56 dias, 80 tentativas);
 3. calcula os atributos G2 do estudo dos dois cenários, com o câmbio do treino do HI-Small;
 4. treina o BR-G2 (mundo 201) e o IBM-G2 (HI-Small) com as 5 sementes do protocolo;
 5. mede os dois nos mundos 201 e 202 e aplica a regra de leitura do registro.
@@ -12,8 +14,8 @@ Uso::
 
     python pesquisa/trilha_modelo/scripts/br0_referencia.py --dados D:/RepositorioND/Datasets
 
-Grava ``pesquisa/trilha_modelo/resultados/br0_referencia.json`` (versionado) e os scores em
-``artefatos_ml/trilha_modelo/br0/`` (ignorado pelo Git).
+Grava ``pesquisa/trilha_modelo/resultados/br0_03_referencia.json`` (versionado) e os scores em
+``artefatos_ml/trilha_modelo/br0_03/`` (ignorado pelo Git).
 """
 
 from __future__ import annotations
@@ -50,13 +52,14 @@ from src.treino.protocolo import (  # noqa: E402
 )
 
 RAIZ = dc.RAIZ
-REGISTRO = RAIZ / "pesquisa" / "trilha_modelo" / "BR0_REGISTRO.md"
-RESULTADO = RAIZ / "pesquisa" / "trilha_modelo" / "resultados" / "br0_referencia.json"
-TRABALHO = RAIZ / "artefatos_ml" / "trilha_modelo" / "br0"
+REGISTRO = RAIZ / "pesquisa" / "trilha_modelo" / "BR0_03_REGISTRO.md"
+RESULTADO = RAIZ / "pesquisa" / "trilha_modelo" / "resultados" / "br0_03_referencia.json"
+TRABALHO = RAIZ / "artefatos_ml" / "trilha_modelo" / "br0_03"
 
-VERSAO_GERADOR = "0.2.0"
-MUNDOS = {"mundo201": 201, "mundo202": 202}
+VERSAO_GERADOR = "0.3.0"
+MUNDOS = {"mundo301": 301, "mundo302": 302}  # o primeiro treina e avalia; o segundo é o outro mundo
 LIMITE_FACIL_DEMAIS = 0.90
+LIMITE_ISOLADAS = 0.10  # item 2b do registro da segunda rodada
 COLUNAS_G2 = 34
 MODELOS = ("BR-G2", "IBM-G2")
 
@@ -185,15 +188,18 @@ def executar(hi: dc.Conjunto, br_treino: dc.Conjunto, br_outro: dc.Conjunto,
                          "ic95_da_media": ref["ap_sem_continuacao_ic95_da_media"]},
         "2_facil_demais": {"media_ap_sem_continuacao_sem_isoladas": sem_iso, "limite": LIMITE_FACIL_DEMAIS,
                            "facil_demais": bool(sem_iso > LIMITE_FACIL_DEMAIS)},
+        "2b_isoladas_dificeis": {"media_ap_so_isoladas": ref["ap_so_isoladas"]["media"], "limite": LIMITE_ISOLADAS,
+                                 "isoladas_faceis": bool(ref["ap_so_isoladas"]["media"] > LIMITE_ISOLADAS)},
         "3_transferencia": {"br_g2_ganha_de_ibm_g2": transferencia,
                             "ibm_nao_serve_ao_brasil": transferencia["ganho"]},
         "4_outro_mundo": {"media_mundo_treino": ref["ap_sem_continuacao"]["media"],
                           "media_outro_mundo": variacao["BR-G2"][outro]["ap_sem_continuacao"]["media"],
                           "queda_relativa": float(queda)},
     }
-    facil, serve = leitura["2_facil_demais"]["facil_demais"], leitura["3_transferencia"]["ibm_nao_serve_ao_brasil"]
-    leitura["5_consequencia"] = ("referencia_brasileira_aceita" if (not facil and serve) else
-                                 "gerador_0_3_0_antes_do_R40" if facil else "explicar_antes_do_R40")
+    facil = leitura["2_facil_demais"]["facil_demais"] or leitura["2b_isoladas_dificeis"]["isoladas_faceis"]
+    serve = leitura["3_transferencia"]["ibm_nao_serve_ao_brasil"]
+    leitura["5_consequencia"] = ("nova_versao_do_gerador_antes_do_R40" if facil else
+                                 "referencia_brasileira_aceita" if serve else "explicar_antes_do_R40")
     resultado = {
         "colunas_g2": g2,
         "cambio": {"real_para_dolar": prep.cambio[gerador.MOEDA]},
@@ -229,8 +235,8 @@ def main() -> int:
     TRABALHO.mkdir(parents=True, exist_ok=True)
     try:
         hi = dc.ler_ibm(Path(args.dados), "HI-Small", conferir_contagens=True)
-        mundos = {nome: dc.mundo_brasileiro(semente, nome) for nome, semente in MUNDOS.items()}
-        resultado, scores = executar(hi, mundos["mundo201"], mundos["mundo202"])
+        treino, outro = (dc.mundo_brasileiro(semente, nome) for nome, semente in MUNDOS.items())
+        resultado, scores = executar(hi, treino, outro)
         if resultado["leitura"]["0_conferencia"]["colunas_g2"] != COLUNAS_G2:
             raise dc.Parada(f"G2 com {resultado['leitura']['0_conferencia']['colunas_g2']} colunas")
     except dc.Parada as exc:
@@ -239,7 +245,7 @@ def main() -> int:
     np.savez_compressed(TRABALHO / "scores_avaliacao.npz",
                         **{k.replace("|", "__").replace("/", "_"): v for k, v in scores.items()})
     saida = {
-        "estudo": "br0_referencia",
+        "estudo": "br0_referencia, segunda rodada (gerador 0.3.0)",
         "registro": REGISTRO.relative_to(RAIZ).as_posix(),
         "registro_sha256": dc._sha256(REGISTRO),
         "commit": dc._commit(),

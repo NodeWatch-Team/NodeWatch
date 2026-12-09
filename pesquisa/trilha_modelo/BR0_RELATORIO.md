@@ -164,3 +164,6 @@ conta de origem. Isso fica para uma versão 0.3.0. Ela gera mundos novos, e a BR
 
 O script só roda com o gerador 0.2.0. As sementes do treino, do gerador e do bootstrap são fixas, e no mesmo ambiente
 ele dá os mesmos números.
+
+**Nota de 09/12/2026, depois do relatório:** o gerador passou para a versão 0.3.0, e o script passou a rodar a BR0 na
+0.3.0, nos mundos 301 e 302 ([registro](BR0_03_REGISTRO.md)). Para repetir esta rodada, use o commit `55f874c`.

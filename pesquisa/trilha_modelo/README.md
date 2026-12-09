@@ -15,7 +15,8 @@ registro escrito e commitado antes de rodar, um script e um resultado em JSON. N
 | [`resultados/dois_cenarios.json`](resultados/dois_cenarios.json) | Resultado do estudo dos dois cenários, gerado pelo script em 09/12/2026 (segunda execução, depois da Emenda 1) |
 | [`DOIS_CENARIOS_RELATORIO.md`](DOIS_CENARIOS_RELATORIO.md) | Relatório do estudo dos dois cenários: o modelo de cada cenário não serve ao outro, o modelo com os dois juntos perde no IBM, e tirar a moeda não custa no IBM |
 | [`BR0_REGISTRO.md`](BR0_REGISTRO.md) | Registro da BR0, referência do modelo brasileiro no gerador 0.2.0: mundos, modelos, métricas e como ler, definidos antes de treinar |
-| [scripts/br0_referencia.py](scripts/br0_referencia.py) | Script da BR0: gera os mundos 201 e 202, treina o BR-G2 e o IBM-G2 e mede nos dois mundos |
+| [scripts/br0_referencia.py](scripts/br0_referencia.py) | Script da BR0: gera os dois mundos, treina o BR-G2 e o IBM-G2 e mede nos dois. Hoje roda a segunda rodada (gerador 0.3.0, mundos 301 e 302); a primeira (0.2.0, mundos 201 e 202) está no commit `55f874c` |
+| [`BR0_03_REGISTRO.md`](BR0_03_REGISTRO.md) | Registro da segunda rodada da BR0, no gerador 0.3.0: o que muda em relação ao registro da BR0, definido antes de treinar |
 | [`resultados/br0_referencia.json`](resultados/br0_referencia.json) | Resultado da BR0, gerado pelo script em 09/12/2026 |
 | [`BR0_RELATORIO.md`](BR0_RELATORIO.md) | Relatório da BR0: referência do cenário brasileiro (AP sem continuação de 0,556), o modelo do IBM continua sem servir, e as transferências isoladas do gerador ficaram fáceis demais |
 | [`M0_RELATORIO.md`](M0_RELATORIO.md) | Relatório da M0: variação entre sementes, modelo distribuído contra as sementes, separação por tentativa e o critério de ganho para as próximas etapas |
@@ -38,8 +39,8 @@ sozinho:
 .venv\Scripts\python.exe pesquisa/trilha_modelo/scripts/dois_cenarios.py --dados D:/RepositorioND/Datasets
 ```
 
-Esse estudo usou o gerador 0.1.0 e só se repete no commit `7e50fde`. A BR0 usa o gerador 0.2.0 e lê só o treino do
-HI-Small:
+Esse estudo usou o gerador 0.1.0 e só se repete no commit `7e50fde`. A BR0 lê só o treino do HI-Small e roda com o
+gerador 0.3.0 (a primeira rodada, com o 0.2.0, está no commit `55f874c`):
 
 ```powershell
 .venv\Scripts\python.exe pesquisa/trilha_modelo/scripts/br0_referencia.py --dados D:/RepositorioND/Datasets
