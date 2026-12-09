@@ -65,8 +65,14 @@ _ctx: Dict[str, Any] = {}
 
 
 def configurar(raiz: Path, modelo: Any = None, config_financeiro: Optional[Dict[str, Any]] = None,
-               bloco: Optional[int] = None, max_analises: Optional[int] = None, sessoes: Any = None) -> None:
-    """Define a raiz dos dados e o modelo (os testes usam uma pasta temporária e um modelo pequeno)."""
+               bloco: Optional[int] = None, max_analises: Optional[int] = None, sessoes: Any = None,
+               modelos: Optional[Dict[str, Any]] = None) -> None:
+    """Define a raiz dos dados e os modelos (os testes usam uma pasta temporária e modelos pequenos).
+
+    ``modelo`` é o do cenário estrangeiro; ``modelos`` dá um modelo por cenário (decisão 0004). Sem nenhum dos
+    dois, os modelos são lidos de ``artefatos_ml/`` na primeira análise que precisar de cada um.
+    """
+    from src.ml import cenarios as cn
     from src.painel import pipeline as pl
     from src.painel.datasets import RepositorioDatasets
     from src.painel.sistema import Latencias, MonitorRecursos, Registro
@@ -80,23 +86,32 @@ def configurar(raiz: Path, modelo: Any = None, config_financeiro: Optional[Dict[
         registro = Registro(raiz / "artefatos_ml" / "painel" / "logs")
         datasets = RepositorioDatasets(raiz, registro, config_financeiro)
 
+        injetados = dict(modelos or {})
+        if modelo is not None:
+            injetados.setdefault(cn.PADRAO, modelo)
+
+        def carregar(cenario: str) -> Any:
+            if raiz == _RAIZ:  # um único objeto por processo e por cenário (src/ml/modelo_ativo.py)
+                from src.ml import modelo_ativo
+                return modelo_ativo.obter(raiz, cenario)
+            from src.ml.modelos import ModeloUnificado
+            return ModeloUnificado.carregar(cn.pasta_ativa(raiz, cenario))
+
         def obter_modelo() -> Any:
+            """Catálogo dos modelos (um por cenário); só carrega um modelo quando uma análise o escolhe."""
             with _trava:
-                if _ctx.get("modelo") is None:
-                    if raiz == _RAIZ:  # um único objeto por processo (src/ml/modelo_ativo.py)
-                        from src.ml import modelo_ativo
-                        _ctx["modelo"] = modelo_ativo.obter(raiz)
-                    else:
-                        from src.ml.modelos import ModeloUnificado
-                        _ctx["modelo"] = ModeloUnificado.carregar(raiz / "artefatos_ml")
-                return _ctx["modelo"]
+                if _ctx.get("catalogo") is None:
+                    _ctx["catalogo"] = (cn.CatalogoModelos.de_modelos(injetados) if injetados
+                                        else cn.CatalogoModelos.da_raiz(raiz, carregar))
+                return _ctx["catalogo"]
 
         analises = pl.GerenciadorAnalises(raiz, datasets, obter_modelo, registro, bloco or pl.BLOCO,
                                           max_analises or pl.MAX_ANALISES, sessao_ativa=sessoes.ativa,
                                           janela_sessao_s=sessoes.ttl_s)
         _ctx.clear()
-        _ctx.update(raiz=raiz, modelo=modelo, registro=registro, datasets=datasets, analises=analises,
-                    monitor=MonitorRecursos(), latencias=Latencias(), metricas_dataset={}, sessoes=sessoes)
+        _ctx.update(raiz=raiz, modelos_injetados=injetados, catalogo=None, registro=registro, datasets=datasets,
+                    analises=analises, monitor=MonitorRecursos(), latencias=Latencias(), metricas_dataset={},
+                    sessoes=sessoes)
 
 
 def _c() -> Dict[str, Any]:
@@ -185,36 +200,57 @@ def _filtros():
 # ---------------------------------------------------------------------------
 # Estado e legendas
 # ---------------------------------------------------------------------------
+def _situacao_modelo(c: Dict[str, Any], cenario: str) -> Dict[str, Any]:
+    """Modelo de um cenário para a tela: versão e limiar, ou o motivo de não estar disponível."""
+    from src.ml import cenarios as cn
+    from src.ml import provisionamento
+    from src.ml.resultados_oficiais import modelo_resumo
+
+    resumo = modelo_resumo(c["raiz"], cenario)
+    lav = (resumo.get("cabecas") or {}).get("lavagem") if resumo.get("disponivel") else None
+    # Disponível = há modelo carregado ou instalado. Os metadados sozinhos (há uma cópia versionada em
+    # modelos/) não bastam: numa instalação limpa eles existiam sem o .joblib, a tela liberava
+    # o Analisar e a análise falhava.
+    injetado = c["modelos_injetados"].get(cenario)
+    tem_modelo = injetado is not None or (cn.pasta_ativa(c["raiz"], cenario) / cn.NOME_MODELO).is_file()
+    base = {"cenario": cenario, "cenario_nome": cn.CENARIOS[cenario].nome}
+    if injetado is not None and not lav:  # modelo injetado (testes) sem metadados gravados
+        cab = injetado.cabeca("lavagem")
+        lav = {"versao": (cab.metadados or {}).get("versao"), "familia": cab.familia,
+               "limiar_alerta": cab.limiar_alerta}
+    if lav and tem_modelo:
+        return {**base, "disponivel": True, "versao": lav.get("versao"), "familia": lav.get("familia"),
+                "limiar_alerta": lav.get("limiar_alerta"), "treinado_ate": lav.get("treinado_ate"),
+                "aviso": lav.get("aviso")}
+    erro = provisionamento.ultimo_erro(cenario)
+    motivo = (f"{erro.causa} O que fazer: {erro.acao}" if erro else
+              "O modelo de ML ainda não foi instalado nesta máquina. Feche o servidor e rode "
+              "python -m src.ml.provisionamento (ou inicie por iniciar.bat ou iniciar.sh), depois inicie de novo.")
+    return {**base, "disponivel": tem_modelo, "motivo": None if tem_modelo else motivo}
+
+
 @bp.get("/estado")
 @_protegido()
 def estado():
-    from src.ml.resultados_oficiais import modelo_resumo
+    from src.ml import cenarios as cn
     from src.painel import armazenamento as arm
     from src.painel import datasets as ds
     from src.painel import pipeline as pl
     from src.painel import score as sc
     from src.painel import tipologias as tp
 
-    from src.ml import provisionamento
-    from src.ml.modelos import NOME_ARTEFATO
-
     c = _c()
-    resumo = modelo_resumo(c["raiz"])
-    lav = (resumo.get("cabecas") or {}).get("lavagem") if resumo.get("disponivel") else None
-    # Disponível = há modelo carregado ou instalado. Os metadados sozinhos (há uma cópia versionada em
-    # modelos/) não bastam: numa instalação limpa eles existiam sem o .joblib, a tela liberava
-    # o Analisar e a análise falhava.
-    tem_modelo = c.get("modelo") is not None or (c["raiz"] / "artefatos_ml" / NOME_ARTEFATO).is_file()
-    erro = provisionamento.ultimo_erro()
-    motivo = (f"{erro.causa} O que fazer: {erro.acao}" if erro else
-              "O modelo de ML ainda não foi instalado nesta máquina. Feche o servidor e rode "
-              "python -m src.ml.provisionamento (ou inicie por iniciar.bat ou iniciar.sh), depois inicie de novo.")
+    catalogo = c["analises"].catalogo()
+    modelos = [_situacao_modelo(c, cid) for cid in catalogo.cenarios()]
+    padrao = next((m for m in modelos if m["cenario"] == cn.PADRAO), modelos[0])
+    lav = padrao if padrao.get("disponivel") else None
     return _json({
         "servico": "NodeWatch — painel do analista",
-        "modelo": ({"disponivel": True, "versao": lav.get("versao"), "familia": lav.get("familia"),
-                    "limiar_alerta": lav.get("limiar_alerta"), "treinado_ate": lav.get("treinado_ate"),
-                    "aviso": lav.get("aviso")} if lav and tem_modelo else
-                   {"disponivel": tem_modelo, "motivo": None if tem_modelo else motivo}),
+        # "modelo": o do cenário estrangeiro (o de sempre); "modelos": um por cenário, escolhido pelo arquivo
+        "modelo": padrao,
+        "modelos": modelos,
+        "escolha_do_modelo": ("Cada análise usa o modelo cujo treino viu os formatos de pagamento de mais linhas do "
+                              "arquivo; em empate, o do cenário estrangeiro (RN-M13)."),
         "analise_em_andamento": c["analises"].em_andamento(),
         "limites": {"extensoes": list(ds.EXTENSOES), "datasets_enviados_guardados": ds.MAX_ENVIADOS,
                     "analises_guardadas": c["analises"].max_analises, "pagina_max": arm.TAMANHO_PAGINA_MAX,
@@ -340,10 +376,28 @@ def sessao_ver():
 # ---------------------------------------------------------------------------
 # Datasets
 # ---------------------------------------------------------------------------
+def _com_modelo_previsto(c: Dict[str, Any], reg: Dict[str, Any]) -> Dict[str, Any]:
+    """Acrescenta ao dataset validado o modelo que a análise vai usar (RN-M13), pelos formatos contados na validação.
+
+    Só aparece com mais de um cenário no servidor: com o modelo do IBM sozinho, a resposta é a de antes. É uma
+    previsão: a escolha que vale é a da análise, que conta as linhas de novo e fica no manifesto."""
+    from src.ml import cenarios as cn
+    v = reg.get("validacao")
+    if not isinstance(v, dict) or not v.get("formatos_pagamento"):
+        return reg
+    catalogo = c["analises"].catalogo()
+    if len(catalogo.cenarios()) < 2:
+        return reg
+    e = catalogo.escolher({x["valor"]: x["n"] for x in v["formatos_pagamento"]})
+    return {**reg, "modelo_previsto": {**e.para_dict(), "cenario_nome": cn.CENARIOS[e.cenario].nome
+                                       if e.cenario in cn.CENARIOS else e.cenario}}
+
+
 @bp.get("/datasets")
 @_protegido()
 def datasets_listar():
-    return _json({"datasets": _c()["datasets"].listar()})
+    c = _c()
+    return _json({"datasets": [_com_modelo_previsto(c, r) for r in c["datasets"].listar()]})
 
 
 @bp.post("/datasets")
@@ -374,7 +428,8 @@ def datasets_enviar():
 @bp.get("/datasets/<did>")
 @_protegido()
 def datasets_ver(did: str):
-    return _json(_c()["datasets"].obter(did))
+    c = _c()
+    return _json(_com_modelo_previsto(c, c["datasets"].obter(did)))
 
 
 @bp.post("/datasets/<did>/validar")
@@ -690,10 +745,22 @@ def _metricas_do_dataset(aid: str) -> Dict[str, Any]:
     return saida
 
 
-def _historicas(c: Dict[str, Any]) -> Dict[str, Any]:
-    """Métricas do teste oficial do modelo (modelos/resultados), usadas no painel operacional e pelo Sentinel AI."""
-    from src.ml.resultados_oficiais import PASTAS_RESULTADOS, avaliacao_oficial
-    oficial = avaliacao_oficial(c["raiz"]).get("lavagem", {})
+def _cenario_da_analise(c: Dict[str, Any], aid: str) -> str:
+    """Cenário do modelo usado na análise (manifestos de antes da decisão 0004 usaram o estrangeiro)."""
+    from src.ml import cenarios as cn
+    try:
+        cid = ((c["analises"].obter(aid).get("modelo") or {}).get("cenario")) if aid else None
+    except KeyError:
+        cid = None
+    return cid if cid in cn.CENARIOS else cn.PADRAO
+
+
+def _historicas(c: Dict[str, Any], cenario: Optional[str] = None) -> Dict[str, Any]:
+    """Métricas do teste oficial do modelo do cenário, usadas no painel operacional e pelo Sentinel AI."""
+    from src.ml import cenarios as cn
+    from src.ml.resultados_oficiais import avaliacao_oficial
+    cenario = cenario or cn.PADRAO
+    oficial = avaliacao_oficial(c["raiz"], cenario).get("lavagem", {})
     historicas: Dict[str, Any]
     if not oficial.get("disponivel"):
         historicas = {"disponivel": False,
@@ -704,7 +771,7 @@ def _historicas(c: Dict[str, Any]) -> Dict[str, Any]:
         data = (datetime.fromtimestamp(caminho.stat().st_mtime, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                 if caminho.is_file() else None)
         from src.ml.resultados_oficiais import modelo_resumo
-        lav = (modelo_resumo(c["raiz"]).get("cabecas") or {}).get("lavagem") or {}
+        lav = (modelo_resumo(c["raiz"], cenario).get("cabecas") or {}).get("lavagem") or {}
         limites = lav.get("limites") or {}
         conjuntos = []
         for nome, rotulo, periodo in (
@@ -719,22 +786,27 @@ def _historicas(c: Dict[str, Any]) -> Dict[str, Any]:
                                   "rotuladas_lavagem": mod.get("positivos"), "precisao": mod.get("precisao"),
                                   "recall": mod.get("recall"), "f1": mod.get("f1"),
                                   "average_precision": mod.get("average_precision"), "limiar": mod.get("limiar")})
+        cen = cn.CENARIOS[cenario]
+        ressalva = ("Medidas na avaliação do modelo, em dados sintéticos do IBM AML HI-Small. O período de teste já "
+                    "foi consultado mais de uma vez; não é uma avaliação inédita. Outro dataset pode ter outro "
+                    "desempenho." if cenario == cn.ESTRANGEIRO else
+                    f"Medidas na avaliação do modelo, em {cen.dados}. Mostram o quanto as regras do gerador são "
+                    "aprendíveis, não o desempenho num banco. Outro dataset pode ter outro desempenho.")
         historicas = {"disponivel": True, "versao_modelo": oficial.get("versao"), "origem": fonte,
-                      "arquivo_gravado_em": data, "dados": "IBM AML HI-Small (sintético)",
-                      "conjuntos": conjuntos,
-                      "ressalva": "Medidas na avaliação do modelo, em dados sintéticos do IBM AML HI-Small. O período "
-                                  "de teste já foi consultado mais de uma vez; não é uma avaliação inédita. Outro "
-                                  "dataset pode ter outro desempenho."}
+                      "arquivo_gravado_em": data, "dados": cen.dados, "conjuntos": conjuntos,
+                      "ressalva": ressalva}
+    historicas.update(cenario=cenario, cenario_nome=cn.CENARIOS[cenario].nome)
     return historicas
 
 
 @bp.get("/operacao/metricas")
 @_protegido()
 def operacao_metricas():
-    from src.ml.resultados_oficiais import PASTAS_RESULTADOS
+    from src.ml.resultados_oficiais import pastas_resultados
     c = _c()
-    historicas = _historicas(c)
     aid = request.args.get("analise") or ""
+    cenario = _cenario_da_analise(c, aid)  # as históricas são as do modelo que a análise aberta usou
+    historicas = _historicas(c, cenario)
     do_dataset = _metricas_do_dataset(aid) if aid else {
         "disponivel": False, "motivo": "Nenhuma análise aberta."}
     return _json({
@@ -745,7 +817,7 @@ def operacao_metricas():
             "f1": "Média harmônica entre precisão e recall.",
             "average_precision": "Resumo da curva precisão × recall em todos os limiares (qualidade da ordenação).",
         },
-        "pastas_consultadas": list(PASTAS_RESULTADOS),
+        "pastas_consultadas": list(pastas_resultados(cenario)),
     })
 
 
@@ -845,19 +917,21 @@ def assistente():
     if not pergunta.strip():
         return _json(local())
     _sessao()  # enviar dados a um serviço externo exige a sessão ativa da aba (como enviar ou analisar)
+    cenario = _cenario_da_analise(c, aid)  # o modelo descrito é o que a análise aberta usou
     modelo = None
     try:
-        modelo = c["analises"].obter_modelo()
+        modelo = c["analises"].catalogo().modelo(cenario)
     except Exception:  # sem modelo instalado: o contexto vai sem a seção do modelo (e diz isso nos limites)
         modelo = None
-    hist = _historicas(c)
+    hist = _historicas(c, cenario)
     avaliacao = None
     if hist.get("disponivel"):
         teste = next((x for x in hist["conjuntos"] if x["id"] == "teste"), None)
         avaliacao = {"versao_modelo": hist.get("versao_modelo"), "dados": hist.get("dados"), "teste": teste,
                      "ressalva": hist.get("ressalva")}
     try:
-        contexto = ctxs.montar(manifesto, conexao, filtros, params_filtros, transacao_id, modelo, avaliacao)
+        contexto = ctxs.montar(manifesto, conexao, filtros, params_filtros, transacao_id, modelo, avaliacao,
+                               cenario)
     except Exception as exc:  # falha ao ler a análise: é erro do NodeWatch, não do Gemini
         c["registro"].sistema("assistente_contexto_falhou", "Falha ao montar o contexto da análise", "erro",
                               erro=type(exc).__name__)

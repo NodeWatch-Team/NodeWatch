@@ -74,8 +74,14 @@
         h('div', { className: 'rodape' },
           h('button', { type: 'button', className: 'nav-item nav-alternar', 'aria-pressed': !!recolhida, 'data-dica-nav': 'Expandir menu', onClick: aoRecolher },
             h(Icone, { nome: 'recolher' }), h('span', { className: 'rotulo-nav' }, recolhida ? 'Expandir menu' : 'Recolher menu')),
-          estado && estado.modelo && estado.modelo.disponivel ? h('div', { className: 'modelo mono', title: 'Modelo salvo usado na pontuação: ' + estado.modelo.versao },
-            h('span', null, estado.modelo.versao)) : null)));
+          estado && estado.modelo && estado.modelo.disponivel ? (() => {
+            /* um modelo por cenário (decisão 0004): cada análise usa o dos formatos do arquivo */
+            const outros = (estado.modelos || []).filter(m => m.disponivel && m.cenario !== estado.modelo.cenario);
+            const dica = outros.length
+              ? 'Modelos salvos, um por cenário: ' + [estado.modelo].concat(outros).map(m => m.versao + ' (cenário ' + m.cenario_nome + ')').join('; ') + '. ' + (estado.escolha_do_modelo || '')
+              : 'Modelo salvo usado na pontuação: ' + estado.modelo.versao;
+            return h('div', { className: 'modelo mono', title: dica }, h('span', null, estado.modelo.versao + (outros.length ? ' +' + outros.length : '')));
+          })() : null)));
   }
 
   function App() {

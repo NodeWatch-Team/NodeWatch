@@ -40,6 +40,12 @@ recentes; as mais antigas são removidas quando uma nova começa.
 Uma análise por vez. Nada é treinado nem reajustado: a pontuação reusa
 ``EstadoFinanceiro`` e ``pontuar_lavagem``; o estado incremental dá os mesmos atributos do cálculo em
 lote usado no treino (testes/ml/test_incremental.py).
+
+Modelo por cenário (decisão 0004, RN-M13): antes de pontuar, a análise conta os formatos de pagamento do arquivo e
+escolhe o modelo cujo treino viu os formatos de mais linhas; em empate, o do cenário estrangeiro. A escolha, o
+cenário, a versão e o limiar ficam em ``manifesto["modelo"]``. Se o modelo escolhido não carregar, a análise termina
+em erro, sem trocar de modelo. ``obter_modelo`` devolve um :class:`~src.ml.cenarios.CatalogoModelos` ou, como antes,
+um modelo só, que vale como o do cenário estrangeiro.
 """
 
 from __future__ import annotations
@@ -56,6 +62,7 @@ import numpy as np
 import pandas as pd
 
 from src import __version__ as VERSAO_SISTEMA
+from src.ml import cenarios as cn
 from src.ml.incremental import EstadoFinanceiro
 from src.ml.previsao import pontuar_lavagem
 from src.painel import armazenamento as arm
@@ -512,14 +519,31 @@ class GerenciadorAnalises:
             m["status"] = status
             self._gravar(m)
 
+    def catalogo(self) -> cn.CatalogoModelos:
+        """Os modelos disponíveis. Um modelo só (uso direto, testes antigos) vale como o do cenário estrangeiro."""
+        fonte = self.obter_modelo()
+        return fonte if isinstance(fonte, cn.CatalogoModelos) else cn.CatalogoModelos.de_modelos({cn.PADRAO: fonte})
+
     def _pontuar(self, m: Dict[str, Any], df: pd.DataFrame, gravador: arm.Gravador) -> None:
-        modelo = self.obter_modelo()
+        catalogo = self.catalogo()
+        contagem = {str(k): int(v) for k, v in df["formato"].value_counts().items()}
+        escolha = catalogo.escolher(contagem)
+        cen = cn.CENARIOS.get(escolha.cenario)
+        # A escolha vai para o manifesto antes da carga: se o modelo escolhido falhar, o erro diz qual era.
+        m["modelo"] = {"cenario": escolha.cenario, "cenario_nome": cen.nome if cen else escolha.cenario,
+                       "dados_do_cenario": cen.dados if cen else None, "escolha": escolha.para_dict()}
+        self._log_ml("modelo_escolhido", "Modelo escolhido pelos formatos de pagamento do arquivo (RN-M13)",
+                     analise=m["id"], cenario=escolha.cenario, linhas_por_cenario=escolha.linhas_por_cenario,
+                     empate=escolha.empate)
+        modelo = catalogo.modelo(escolha.cenario)
         cab, prep = modelo.cabeca("lavagem"), modelo.codificadores["financeiro"]
         limiar = float(cab.limiar_alerta)
         md = cab.metadados or {}
-        m["modelo"] = {"versao": md.get("versao", ""), "familia": getattr(cab, "familia", None),
-                       "limiar_alerta": limiar, "treinado_ate": md.get("treinado_ate") or md.get("treinado_ate_utc"),
-                       "fonte": md.get("fonte"), "aviso": md.get("aviso")}
+        m["modelo"].update({"versao": md.get("versao", ""), "familia": getattr(cab, "familia", None),
+                            "limiar_alerta": limiar, "representacao": prep.representacao,
+                            "atributos": len(cab.colunas_entrada),
+                            "treinado_ate": md.get("treinado_ate") or md.get("treinado_ate_utc"),
+                            "fonte": md.get("fonte"), "aviso": md.get("aviso")})
         # só exibição: arquivo e período de treino (marcação "base usada no treino" na tela); sem eles, a tela
         # trata como "não confirmado", igual a um manifesto antigo
         for chave, origem in (("sha256_treino", "sha256"), ("limites_treino", "limites")):
@@ -528,24 +552,33 @@ class GerenciadorAnalises:
         m["conversao_score"] = sc.descricao_conversao(limiar)
         self._log_ml("modelo_carregado", "Modelo de lavagem carregado para a análise", analise=m["id"],
                      versao=m["modelo"]["versao"], familia=m["modelo"]["familia"], limiar_alerta=limiar,
-                     treinado_ate=m["modelo"]["treinado_ate"], atributos=len(cab.colunas_entrada))
+                     treinado_ate=m["modelo"]["treinado_ate"], atributos=len(cab.colunas_entrada),
+                     cenario=escolha.cenario)
         # avisos de esquema e de atributos (nada é corrigido nem inventado)
         moedas = set(pd.unique(df["moeda_pagamento"]))
-        formatos = set(pd.unique(df["formato"])) - {""}
-        fora_m, fora_f = sorted(moedas - set(prep.moedas)), sorted(formatos - set(prep.formatos))
+        formatos = set(contagem) - {""}
+        # "não visto no treino" é no treino do modelo usado (RN-D05); inclui os formatos do outro cenário
+        fora_m, fora_f = sorted(moedas - set(prep.moedas)), sorted(formatos - set(prep.formatos_vistos))
+        linhas_fora_f = sum(contagem[f] for f in fora_f)
         sem_taxa = int((~df["moeda_pagamento"].isin(list(prep.cambio))).sum())
         sem_formato = int((df["formato"] == "").sum())
         for cond, evento, texto, ctx in (
             (fora_m, "moedas_fora_do_treino", "Moedas de pagamento que o modelo não viu no treino", {"valores": fora_m}),
-            (fora_f, "formatos_fora_do_treino", "Formatos de pagamento que o modelo não viu no treino", {"valores": fora_f}),
+            (fora_f, "formatos_fora_do_treino", "Formatos de pagamento que o modelo não viu no treino",
+             {"valores": fora_f, "transacoes": linhas_fora_f}),
             (sem_taxa, "sem_taxa_de_cambio", "Transações em moeda sem taxa de câmbio aprendida (valor em USD ausente)",
              {"transacoes": sem_taxa}),
             (sem_formato, "formato_nao_informado", "Transações sem formato de pagamento", {"transacoes": sem_formato}),
         ):
             if cond:
                 self._log_ml(evento, texto, "aviso", analise=m["id"], **ctx)
-                m["avisos"].append(texto + ": " + (", ".join(ctx["valores"][:10]) if "valores" in ctx
-                                                  else str(ctx["transacoes"])) + ".")
+                if "valores" in ctx:
+                    n_tx = ctx.get("transacoes")
+                    detalhe = ", ".join(ctx["valores"][:10]) + (
+                        f" ({_n(n_tx)} {'transação' if n_tx == 1 else 'transações'})" if n_tx else "")
+                else:
+                    detalhe = str(ctx["transacoes"])
+                m["avisos"].append(texto + ": " + detalhe + ".")
         estado = EstadoFinanceiro(prep)
         n = len(df)
         minutos = df["minuto"].to_numpy()

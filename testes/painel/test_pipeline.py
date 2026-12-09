@@ -54,8 +54,14 @@ def test_analise_completa_registra_etapas_reais_e_manifesto(ambiente, cenario):
                   "conversao_score", "retencao"):
         assert chave in em_disco, chave
     assert em_disco["dataset"]["sha256"] and len(em_disco["dataset"]["sha256"]) == 64
-    assert em_disco["modelo"] == {"versao": "teste-painel-v1", "familia": "regra_de_teste", "limiar_alerta": 0.5,
-                                  "treinado_ate": "2020-01-01", "fonte": "regra fixa de teste", "aviso": None}
+    modelo = em_disco["modelo"]
+    assert {k: modelo[k] for k in ("versao", "familia", "limiar_alerta", "treinado_ate", "fonte", "aviso")} == {
+        "versao": "teste-painel-v1", "familia": "regra_de_teste", "limiar_alerta": 0.5,
+        "treinado_ate": "2020-01-01", "fonte": "regra fixa de teste", "aviso": None}
+    # decisão 0004: com um modelo só, ele é o do cenário estrangeiro, e a escolha fica registrada (RN-M13)
+    assert (modelo["cenario"], modelo["representacao"]) == ("estrangeiro", "original")
+    assert modelo["escolha"]["cenario"] == "estrangeiro" and modelo["escolha"]["linhas"] == 13
+    assert modelo["escolha"]["regra"] == "RN-M13" and modelo["escolha"]["motivo"].startswith("Só há o modelo")
     assert em_disco["conversao_score"]["limiar_bruto"] == 0.5
     c = em_disco["contagens"]
     assert (c["lidas"], c["validas"], c["recusadas"], c["pontuadas"], c["alertas"]) == (13, 13, 0, 13, 5)

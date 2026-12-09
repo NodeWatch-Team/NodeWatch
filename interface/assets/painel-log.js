@@ -60,7 +60,8 @@
   function textoLimiar(m) {
     const mod = m.modelo, conv = m.conversao_score;
     if (!mod || !conv || !conv.ancoras || !conv.ancoras[1]) return 'Limiar de alerta do modelo: indisponível até o modelo ser carregado.';
-    return 'Limiar de alerta do modelo ' + (mod.versao || INDISPONIVEL) + ': score ' + conv.ancoras[1].score + ' (original ' + f.numero(conv.limiar_bruto, 4) + ').';
+    return 'Limiar de alerta do modelo ' + (mod.versao || INDISPONIVEL) + (mod.cenario_nome ? ' (cenário ' + mod.cenario_nome + ')' : '') +
+      ': score ' + conv.ancoras[1].score + ' (original ' + f.numero(conv.limiar_bruto, 4) + ').';
   }
   const situacaoTreino = m => {
     const a = (m.dataset || {}).sha256, b = (m.modelo || {}).sha256_treino;

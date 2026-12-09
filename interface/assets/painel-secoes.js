@@ -146,6 +146,8 @@
         h(Estat, { nome: 'Linhas válidas', valor: f.inteiro(v.linhas.validas), sub: f.inteiro(v.linhas.lidas) + ' lidas · ' + f.inteiro(v.linhas.recusadas) + ' recusadas' }),
         h(Estat, { nome: 'Contas distintas', valor: f.inteiro(v.contas_distintas) }),
         h(Estat, { nome: 'Período', valor: v.periodo ? f.dataHora(v.periodo.inicio) : '—', sub: v.periodo ? 'até ' + f.dataHora(v.periodo.fim) + (exibir('fuso') ? ' — ' + v.periodo.fuso : '') : null })),
+      /* decisão 0004: com mais de um modelo no servidor, diz qual a análise vai usar (RN-M13); a escolha que vale é a da análise */
+      d.modelo_previsto ? h(Pares, { itens: [['Modelo que a análise vai usar', 'cenário ' + d.modelo_previsto.cenario_nome + ' — ' + d.modelo_previsto.motivo]] }) : null,
       ROTULO ? h(Pares, { itens: [
         ['Rótulo do dataset', v.rotulo.disponivel ? 'coluna "' + v.rotulo.coluna + '": ' + f.inteiro(v.rotulo.positivos) + ' transações rotuladas como lavagem' : 'não há (' + v.rotulo.motivo + ')'],
       ] }) : null,
@@ -495,7 +497,10 @@
           h('div', { className: 'kpi', title: v.score ? v.score.legenda : '' },
             h('div', { className: 'nome' }, h(Icone, { nome: 'score' }), 'Score'),
             h('div', { className: 'valor' }, v.score ? f.numero(v.score.mediana, Number.isInteger(v.score.mediana) ? 0 : 1) : '—', v.score ? h('small', null, 'mediano') : null),
-            h('div', { className: 'detalhe' }, v.score ? 'mínimo–máximo: ' + v.score.min + '–' + v.score.max + ' (de 0 a 1000)' : '—'))),
+            h('div', { className: 'detalhe' }, v.score ? 'mínimo–máximo: ' + v.score.min + '–' + v.score.max + ' (de 0 a 1000)' : '—'),
+            /* decisão 0004: o modelo usado é o do cenário dos formatos do arquivo (RN-M13); a escolha fica na dica */
+            manifesto && manifesto.modelo && manifesto.modelo.cenario_nome ? h('div', { className: 'detalhe', title: (manifesto.modelo.escolha && manifesto.modelo.escolha.motivo) || '' },
+              'Modelo do cenário ' + manifesto.modelo.cenario_nome) : null)),
         v.valor_minimo && v.valor_minimo.fora ? h(Aviso, { tom: 'atencao', titulo: 'Valor mínimo ' + f.numero(v.valor_minimo.aplicado, 0) + ' deixa ' + f.plural(v.valor_minimo.fora, 'transação', 'transações') + ' fora do recorte' },
           h('details', null, h('summary', null, (v.valor_minimo.alertas_fora ? f.plural(v.valor_minimo.alertas_fora, 'com alerta', 'com alerta') : 'Nenhuma com alerta') + ' · detalhes'),
             h('p', { className: 'legenda' }, 'Por moeda: ' + v.valor_minimo.por_moeda.map(m => m.moeda + ' ' + f.inteiro(m.n)).join(', ') + '. ' + v.valor_minimo.legenda))) : null,
@@ -708,12 +713,14 @@
           h('div', { className: 'conteudo' },
             /* score, faixa e alerta já estão no medidor e no título: aqui só o que é técnico */
             h(Pares, { itens: [['Score original do modelo', f.numero(t.score_bruto, 4) + ' (0 a 1, não calibrado)'],
-              ['Limiar do modelo', f.numero(mod.limiar_alerta, 4) + ' na escala de 0 a 1'], ['Versão do modelo', mod.versao],
+              ['Limiar do modelo', f.numero(mod.limiar_alerta, 4) + ' na escala de 0 a 1'], ['Versão do modelo', mod.versao]].concat(
+              /* decisão 0004: um modelo por cenário; análises gravadas antes dela não trazem o cenário */
+              mod.cenario_nome ? [['Cenário do modelo', mod.cenario_nome + (mod.atributos ? ' · ' + mod.atributos + ' atributos' : '') + (mod.dados_do_cenario ? ' · treinado com ' + mod.dados_do_cenario : '')]] : [], [
               ['Versão do sistema', d.versao_sistema],
               ['Histórico da conta', t.historico_incompleto ? 'incompleto: menos de 72 h observadas antes desta transação' : 'ao menos 72 h observadas'],
               ['ID de exibição', f.idExibicao(t.id_exibicao, total)], ['ID original do arquivo', t.id_original || 'o arquivo não tem coluna de identificador'],
               ['Linha no arquivo', f.inteiro(t.linha_arquivo) + ' (o cabeçalho é a linha 1)']].concat(
-              Object.entries(t.extras || {}).map(([k, v]) => [k + ' (coluna original)', v])) }))),
+              Object.entries(t.extras || {}).map(([k, v]) => [k + ' (coluna original)', v]))) }))),
         aoPerguntar ? h('div', { className: 'linha' },
           h('button', { type: 'button', className: 'botao', onClick: () => aoPerguntar(t.id_exibicao) }, h(Icone, { nome: 'assistente' }), 'Perguntar ao assistente')) : null);
       titulo = h(React.Fragment, null, 'Transação ' + f.idExibicao(t.id_exibicao, total), t.alerta ? h(Selo, { tom: 'alerta' }, '⚠ Com alerta') : h(Selo, { tom: TOM_FAIXA[t.faixa] }, 'Faixa ' + NOME_FAIXA[t.faixa]));
@@ -1359,7 +1366,8 @@
       itens.push(fraseHistorico(manifesto));
     } else if (vista === 'detalhes') {
       const mod = manifesto && manifesto.modelo;
-      if (mod && !f.vazio(mod.limiar_alerta)) itens.push({ tom: '', texto: frase('Modelo ', h('strong', null, mod.versao), ': alerta a partir do score 701 (limiar ' + f.numero(mod.limiar_alerta, 4) + ' no score bruto).') });
+      if (mod && !f.vazio(mod.limiar_alerta)) itens.push({ tom: '', texto: frase('Modelo ', h('strong', null, mod.versao), mod.cenario_nome ? ' (cenário ' + mod.cenario_nome + ')' : '',
+        ': alerta a partir do score 701 (limiar ' + f.numero(mod.limiar_alerta, 4) + ' no score bruto).') });
       if (v) itens.push({ tom: v.alertas.n ? 'alerta' : 'ok', texto: fraseRecorte(v) });
       itens.push(fraseHistorico(manifesto));
     } else {

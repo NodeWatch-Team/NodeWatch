@@ -22,6 +22,7 @@ from __future__ import annotations
 
 from typing import Any, Callable, Dict, List, Optional
 
+from src.ml import cenarios as cn
 from src.painel import armazenamento as arm
 from src.painel import score as sc
 from src.painel.util import id_exibicao_texto
@@ -91,8 +92,11 @@ def _transacao(d: Dict[str, Any], total: int = 0) -> Dict[str, Any]:
 
 def montar(manifesto: Optional[Dict[str, Any]], conexao: Optional[Callable[[], Any]], filtros: arm.Filtros,
            params_filtros: Dict[str, str], transacao_id: Optional[int], modelo: Any,
-           avaliacao: Optional[Dict[str, Any]]) -> Dict[str, Any]:
-    """Contexto do painel para o Sentinel AI; ``conexao`` abre o SQLite da análise (None sem resultados)."""
+           avaliacao: Optional[Dict[str, Any]], cenario: Optional[str] = None) -> Dict[str, Any]:
+    """Contexto do painel para o Sentinel AI; ``conexao`` abre o SQLite da análise (None sem resultados).
+
+    ``modelo`` é o do cenário da análise aberta (``cenario``; o estrangeiro se não houver análise).
+    """
     ctx: Dict[str, Any] = {
         "tela": "Painel do analista do NodeWatch (nova interface); o assistente se chama 'Assistente de dúvidas'.",
         "escala_do_score": {"faixas": sc.FAIXAS, "score_de_alerta": sc.SCORE_ALERTA, "aviso": sc.AVISO_FAIXAS},
@@ -102,7 +106,9 @@ def montar(manifesto: Optional[Dict[str, Any]], conexao: Optional[Callable[[], A
     if modelo is not None:
         cab = modelo.cabeca("lavagem")
         md = cab.metadados or {}
+        cen = cn.CENARIOS.get(cenario or cn.PADRAO)
         ctx["modelo"] = {
+            "cenario": cen.nome if cen else cenario, "dados_de_treino_do_cenario": cen.dados if cen else None,
             "versao": md.get("versao"), "familia": cab.familia, "parametros": cab.params,
             "atributos": len(cab.colunas_entrada), "limiar_alerta_score_original": cab.limiar_alerta,
             "treinado_ate": md.get("treinado_ate"), "fonte_dos_dados_de_treino": md.get("fonte"),
