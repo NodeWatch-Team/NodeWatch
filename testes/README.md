@@ -20,7 +20,7 @@ sem o HI-Small, sem chave de API e sem rede: usa dados sintéticos e pastas temp
 | `ml/test_incremental.py` | `src/ml/incremental.py` | RN-M03, RN-M04 |
 | `ml/test_referencia_financeira.py` | referência por força bruta (`ml/referencia_financeira.py`) | RN-M04 |
 | `ml/test_inferencia_deterministica.py` | `src/ml/modelos.py`, `previsao.py` | RN-M07 |
-| `ml/test_provisionamento.py` | `src/ml/provisionamento.py` e `modelos/` | RN-M06, RN-M11 |
+| `ml/test_provisionamento.py` | `src/ml/provisionamento.py` e `modelos/` | RN-M06, RN-M11-v2 |
 | `ml/test_formatos_e_resultados.py` | `src/ml/formatos.py`, `resultados_oficiais.py` | RN-D01, RN-D07, RN-E08 |
 | `ml/test_treino_cli.py` | `src/treino/` | RN-M01, RN-M08-v2, RN-M09-v2 |
 | `ml/test_br0.py` | `pesquisa/trilha_modelo/scripts/br0_referencia.py` | (pesquisa; não toca no modelo distribuído) |

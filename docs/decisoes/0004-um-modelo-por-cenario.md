@@ -1,8 +1,13 @@
 # 0004 · Um modelo por cenário: estrangeiro e brasileiro
 
-Data: 09/12/2026. Status: proposta. Aprovada por: ainda não. Escrita a pedido de Guilherme Lombardi, em 09/12/2026,
-para a equipe avaliar. Branch: `Modelagem-RN`. Item R40 do [ROADMAP](../projeto/ROADMAP.md); etapas M6 e M7 da
-[trilha de melhoria do modelo](../projeto/TRILHA_DO_MODELO.md).
+**Nota de 09/12/2026, depois da decisão:** aprovada no mesmo dia, sem mudança no texto. O status passou de "proposta"
+para "aceita". A RN-M11-v2 e a RN-M13 entraram no catálogo de regras (seção 9 do documento principal). A RN-M13 ainda
+não está implementada: até a etapa 2 da seção "Ordem", o painel tem só o modelo do IBM, e toda análise usa esse
+modelo.
+
+Data: 09/12/2026. Status: aceita. Aprovada por: Guilherme Lombardi, em 09/12/2026, ao responder que a equipe aprovou
+a decisão como proposta. Escrita como proposta, a pedido dele, no mesmo dia. Branch: `Modelagem-RN`. Item R40 do
+[ROADMAP](../projeto/ROADMAP.md); etapas M6 e M7 da [trilha de melhoria do modelo](../projeto/TRILHA_DO_MODELO.md).
 
 ## Contexto
 

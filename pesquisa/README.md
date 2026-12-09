@@ -1,7 +1,7 @@
 # pesquisa: estudos fora do modelo distribuído
 
 Experimentos que respondem a uma pergunta sobre o modelo sem mudar o que o painel usa. Um estudo só vira código
-de `src/` com ganho medido e decisão registrada (diretriz D2, regra RN-M11).
+de `src/` com ganho medido e decisão registrada (diretriz D2, regra RN-M11-v2).
 
 ## Conteúdo
 

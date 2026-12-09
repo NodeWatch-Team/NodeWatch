@@ -178,7 +178,7 @@ origem. Na [segunda rodada da BR0](../trilha_modelo/BR0_03_RELATORIO.md), no mun
   reais.
 - Os arquivos gerados não entram no repositório: grave em `artefatos_ml/`.
 - Um modelo treinado com estes dados é pesquisa. Ele só vira modelo distribuído com decisão registrada e medição
-  num conjunto não consultado (RN-M11).
+  num conjunto não consultado (RN-M11-v2).
 - A prevalência padrão (cerca de 1,2%) é mais alta que a do HI-Small (0,11%), para que haja casos suficientes num
   arquivo pequeno. Ajuste com `--tentativas`, `--fracao-isolada` e `--clientes`.
 - Nos estudos da trilha, os mundos 901 a 905 de cada versão ficam reservados para confirmação e não são gerados

@@ -175,10 +175,11 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
 - [Decisão 0003](docs/decisoes/0003-protocolo-de-treino-e-avaliacao.md), de 09/12/2026: a RN-M08 e a RN-M09 foram
   substituídas pela RN-M08-v2 e pela RN-M09-v2, e foi criada a RN-M12. É o protocolo de treino e avaliação (etapa
   M1 da trilha), para o cenário estrangeiro e para o brasileiro. O modelo distribuído e o painel não mudaram.
-- [Decisão 0004](docs/decisoes/0004-um-modelo-por-cenario.md) proposta em 09/12/2026 (R40): um modelo por cenário,
-  estrangeiro e brasileiro, com a escolha do modelo pelos formatos de pagamento do arquivo (RN-M11-v2 e a regra nova
-  RN-M13). Aguarda a aprovação da equipe. Nada muda no painel nem no modelo enquanto isso.
-- Até a decisão 0003, tudo aqui era de classe B (versão 1.1.0). A decisão é de classe C, que sobe o número MAIOR
+- [Decisão 0004](docs/decisoes/0004-um-modelo-por-cenario.md), de 09/12/2026 (R40): um modelo por cenário,
+  estrangeiro e brasileiro. A RN-M11 foi substituída pela RN-M11-v2, e foi criada a RN-M13, a escolha do modelo pelos
+  formatos de pagamento do arquivo. A RN-M13 ainda não está implementada: o painel e o modelo distribuído não
+  mudaram.
+- Até a decisão 0003, tudo aqui era de classe B (versão 1.1.0). As decisões 0003 e 0004 são de classe C, que sobe o número MAIOR
   e, pela seção "Como atualizar", fecha uma versão própria. A equipe escolhe ao fechar: a 1.1.0 com as mudanças de
   classe B e depois a 2.0.0 com a decisão, ou tudo junto na 2.0.0.
 

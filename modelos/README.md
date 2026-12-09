@@ -65,7 +65,7 @@ O novo modelo vai para `artefatos_ml/` e passa a ser usado. Para distribuí-lo, 
   Confira com `git ls-files --eol modelos/`.
 - Trocar o modelo distribuído exige candidato congelado pela validação, medição num período ainda não consultado e
   decisão registrada. O modelo, o manifesto, os metadados e `resultados/` vão no mesmo commit, gerados por
-  `--preparar-distribuicao` (RN-M11).
+  `--preparar-distribuicao` (RN-M11-v2).
 - Nenhum arquivo daqui é editado à mão, exceto este README.
 
 ## Veja também

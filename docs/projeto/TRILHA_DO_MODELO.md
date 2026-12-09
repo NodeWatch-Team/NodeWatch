@@ -4,11 +4,11 @@ Plano para refazer o treino e a avaliação do modelo de lavagem com um protocol
 para aproximar o NodeWatch do que um banco vê de verdade. Junta numa lista só os problemas que hoje estão espalhados
 em vários relatórios, diz o efeito de cada um e propõe etapas em ordem, cada uma com critério de pronto.
 
-**Nota de 09/12/2026, fim do dia: decisão 0004 proposta.** A [decisão 0004](../decisoes/0004-um-modelo-por-cenario.md)
-propõe um modelo por cenário (R40), escolhido pelos formatos de pagamento do arquivo. O modelo brasileiro usaria a
-representação G2 e só seria distribuído depois de uma confirmação única nos mundos 901 a 905 do gerador 0.3.0. O
-modelo do IBM fica como está até a M6. A decisão é de classe C e aguarda a aprovação da equipe; até lá, nada muda
-no painel nem no modelo.
+**Nota de 09/12/2026, fim do dia: decisão 0004 aceita.** A [decisão 0004](../decisoes/0004-um-modelo-por-cenario.md)
+cria um modelo por cenário (R40), escolhido pelos formatos de pagamento do arquivo (RN-M11-v2 e a regra nova RN-M13).
+O modelo brasileiro usa a representação G2 e só é distribuído depois de uma confirmação única nos mundos 901 a 905
+do gerador 0.3.0. O modelo do IBM fica como está até a M6. A ordem é: candidatos brasileiros, código, confirmação e
+distribuição. Por enquanto, nada mudou no painel nem no modelo.
 
 **Nota de 09/12/2026, fim do dia: gerador 0.3.0 e segunda rodada da BR0.** O gerador 0.3.0 corrigiu as transferências
 isoladas, que passaram a copiar o valor e o formato do movimento normal da conta. Na segunda rodada da BR0
@@ -234,7 +234,7 @@ Cada etapa compara contra a referência M0 (T8) e termina com o resultado regist
      cadastro de cliente que o IBM oferece.
 - **Pronto quando:** a AP e o recall na visão de uma instituição estiverem registrados para cada banco escolhido,
   junto com a lista dos atributos que perdem sentido nessa visão.
-- **Classe:** a medição é pesquisa (B). Mudar atributos do modelo é C (RN-M03, RN-M04 e RN-M11).
+- **Classe:** a medição é pesquisa (B). Mudar atributos do modelo é C (RN-M03, RN-M04 e RN-M11-v2).
 
 ### M4. Mais anomalias, conta a conta (R37 e R38)
 
@@ -261,7 +261,7 @@ Cada etapa compara contra a referência M0 (T8) e termina com o resultado regist
      - [IBM AMLSim](https://github.com/IBM/AMLSim): simulador de código aberto em que se escolhem as tipologias.
 - **Pronto quando:** cada sinal novo tiver ganho medido na validação maior que a variação entre sementes, ou tiver
   registro de que não ajudou.
-- **Classe:** a pesquisa é B. Atributo novo no modelo é C (RN-M03, RN-M04, RN-M11); motivo novo é C (RN-S05).
+- **Classe:** a pesquisa é B. Atributo novo no modelo é C (RN-M03, RN-M04, RN-M11-v2); motivo novo é C (RN-S05).
 
 ### M5. Limiar por capacidade e score calibrado (R17, R18, R22)
 
@@ -282,7 +282,7 @@ Cada etapa compara contra a referência M0 (T8) e termina com o resultado regist
   1. Congelar pela validação um candidato: o melhor das etapas M0 a M5, ou o modelo atual, se nada vencer.
   2. Registrar o critério de troca antes da consulta (T1).
   3. Consultar o HI-Medium e o LI-Medium uma vez cada, com o candidato e o modelo atual na mesma consulta.
-  4. Se o candidato vencer pelo critério, trocar o modelo distribuído (RN-M11). A troca de modelo é classe C e abre
+  4. Se o candidato vencer pelo critério, trocar o modelo distribuído (RN-M11-v2). A troca de modelo é classe C e abre
      uma versão MAIOR do sistema no [CHANGELOG](../../CHANGELOG.md).
 - **Pronto quando:** a decisão estiver registrada com o resultado, ganhe ou perca o candidato, e o registro de uso
   (seção 3.2) estiver atualizado. Os números do modelo que ficar passam a ser os números públicos no README.
