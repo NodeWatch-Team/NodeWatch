@@ -1,5 +1,11 @@
 # 0004 · Um modelo por cenário: estrangeiro e brasileiro
 
+**Nota de 09/12/2026, etapa 1 feita:** a [BR1](../../pesquisa/trilha_modelo/BR1_RELATORIO.md) rodou como registrada. O candidato brasileiro é o C1: a
+Random Forest da referência, treinada nos mundos 301, 303 e 304 do gerador 0.3.0. A AP sem continuação dele foi de
+0,485 no mundo 301, contra 0,415 da referência refeita, e de 0,480 no mundo 302. Ele passou nas quatro condições do
+registro. Foi congelado pelo `src/treino/`, com a semente 42, como `lavagem-brasil-20261209T220530Z`, fora do painel
+e de `modelos/`. A etapa 3 (confirmação nos mundos 901 a 905) precisa de registro próprio antes.
+
 **Nota de 09/12/2026, etapa 1 registrada:** o registro da etapa 1 da seção "Ordem" é a
 [BR1](../../pesquisa/trilha_modelo/BR1_REGISTRO.md), commitada antes de qualquer treino. Além das condições da etapa 1
 (média acima de 0,474 e intervalo da diferença acima de zero), ela pede o critério de ganho da RN-M08-v2 contra a

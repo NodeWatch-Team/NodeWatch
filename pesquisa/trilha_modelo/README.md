@@ -20,6 +20,9 @@ registro escrito e commitado antes de rodar, um script e um resultado em JSON. N
 | [`resultados/br0_03_referencia.json`](resultados/br0_03_referencia.json) | Resultado da segunda rodada da BR0, gerado pelo script em 09/12/2026 |
 | [`BR1_REGISTRO.md`](BR1_REGISTRO.md) | Registro da BR1, etapa 1 da decisão 0004: a referência refeita pelo código do treino, quatro candidatos brasileiros, o critério de ganho e como o modelo da confirmação é congelado, tudo definido antes de treinar |
 | [scripts/br1_candidatos.py](scripts/br1_candidatos.py) | Script da BR1: gera os mundos 301 a 304, treina a referência e os quatro candidatos com as funções do `src/treino/`, mede nos mundos 301 e 302 e, com `--congelar`, treina o candidato brasileiro pelo `src/treino/` |
+| [`resultados/br1_candidatos.json`](resultados/br1_candidatos.json) | Resultado da BR1, gerado pelo script em 09/12/2026 |
+| [`resultados/br1_congelamento.json`](resultados/br1_congelamento.json) | Congelamento do candidato brasileiro (C1) pelo `src/treino/`, com a versão, o SHA-256 e a conferência da AP |
+| [`BR1_RELATORIO.md`](BR1_RELATORIO.md) | Relatório da BR1: só o treino em três mundos (C1) ganhou da referência, com 0,485 contra 0,415, e foi congelado para a confirmação |
 | [`BR0_03_RELATORIO.md`](BR0_03_RELATORIO.md) | Relatório da segunda rodada da BR0: a referência do cenário brasileiro passa a ser 0,419, e as transferências isoladas ficaram difíceis, como os positivos sem padrão do IBM |
 | [`resultados/br0_referencia.json`](resultados/br0_referencia.json) | Resultado da BR0, gerado pelo script em 09/12/2026 |
 | [`BR0_RELATORIO.md`](BR0_RELATORIO.md) | Relatório da BR0: referência do cenário brasileiro (AP sem continuação de 0,556), o modelo do IBM continua sem servir, e as transferências isoladas do gerador ficaram fáceis demais |

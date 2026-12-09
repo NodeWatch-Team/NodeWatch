@@ -1,0 +1,46 @@
+{
+  "estudo": "br1_candidatos (etapa 1 da decisão 0004)",
+  "registro": "pesquisa/trilha_modelo/BR1_REGISTRO.md",
+  "registro_sha256": "f179c27a0075c34d7d47c308e91db8df8db65da49d55d3bada470b2cfbc1cac0",
+  "commit": "92068af3dfa2992a3a407d9fca415aa4873630de",
+  "inicio_utc": "2026-12-09T22:05:19Z",
+  "ambiente": {
+    "python": "3.15.2",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "sistema": "Windows-11-10.0.26300-SP0"
+  },
+  "resultado_da_etapa": "pesquisa/trilha_modelo/resultados/br1_candidatos.json",
+  "candidato": "C1",
+  "receita": {
+    "descricao": "três mundos no treino",
+    "mundos_treino": [
+      "mundo301",
+      "mundo303",
+      "mundo304"
+    ],
+    "familia": "random_forest",
+    "params": {
+      "n_estimators": 100,
+      "min_samples_leaf": 50,
+      "max_samples": 0.5
+    },
+    "fracao_negativos_treino": 0.2
+  },
+  "semente": 42,
+  "versao": "lavagem-brasil-20261209T220530Z",
+  "pasta": "artefatos_ml/trilha_modelo/br1/congelado/brasil",
+  "sha256_modelo": "7555cf273a39f17abff83c20760246cb9ecff1e11ad8e26fec794a2241a28c0b",
+  "limiar": 0.2444042540816969,
+  "sha256_mundos": [
+    "276c41bbedf5ac76cc34a946e9d714416159965f092e9cc825862d505235f231",
+    "8116b4e7e97218cd3bf6944d881c57aae1f8b003f52c1f54a0c0871cb3edea2a",
+    "89da35f840470df2ec4e2c7f22d1fc86608255282f8ef1fe26203c3f47294be6"
+  ],
+  "ap_sem_continuacao_mundo301": 0.4937365654615211,
+  "ap_sem_continuacao_esperada": 0.4937365654615211,
+  "diferenca": 0.0,
+  "tolerancia": 0.001,
+  "confere": true
+}

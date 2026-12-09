@@ -190,6 +190,11 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
   [relatório](pesquisa/trilha_modelo/BR0_03_RELATORIO.md). A referência do cenário brasileiro passa a ser 0,419
   (amplitude de 0,056), e as transferências isoladas ficaram difíceis (recall de 0,003 a 0,006), como os positivos
   sem padrão do IBM. Pela regra registrada, a decisão do R40 pode ser escrita.
+- BR1, candidatos do modelo brasileiro (R40, etapa 1 da decisão 0004), com registro e script commitados antes do
+  treino, resultado e [relatório](pesquisa/trilha_modelo/BR1_RELATORIO.md). Dos quatro candidatos, só o treino em
+  três mundos do gerador ganhou da referência, com AP sem continuação de 0,485 contra 0,415. Ele foi congelado pelo
+  `src/treino/` para a confirmação nos mundos 901 a 905, fora do painel e de `modelos/`. O modelo distribuído não
+  mudou.
 
 ### Regras e decisões
 - [Decisão 0003](docs/decisoes/0003-protocolo-de-treino-e-avaliacao.md), de 09/12/2026: a RN-M08 e a RN-M09 foram

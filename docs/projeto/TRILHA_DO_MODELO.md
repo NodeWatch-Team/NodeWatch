@@ -4,6 +4,12 @@ Plano para refazer o treino e a avaliação do modelo de lavagem com um protocol
 para aproximar o NodeWatch do que um banco vê de verdade. Junta numa lista só os problemas que hoje estão espalhados
 em vários relatórios, diz o efeito de cada um e propõe etapas em ordem, cada uma com critério de pronto.
 
+**Nota de 09/12/2026, noite: BR1 feita.** A BR1 rodou como registrada ([relatório](../../pesquisa/trilha_modelo/BR1_RELATORIO.md)). A referência refeita
+pelo `src/treino/` deu 0,415, dentro da faixa da BR0. Dos quatro candidatos, só o treino em três mundos (C1) ganhou:
+AP sem continuação de 0,485 no mundo 301 e de 0,480 no mundo 302, contra 0,415 e 0,418. Ele foi congelado com a
+semente 42 (`lavagem-brasil-20261209T220530Z`) para a confirmação única nos mundos 901 a 905, que precisa de registro
+próprio antes. O modelo distribuído não mudou.
+
 **Nota de 09/12/2026, noite: BR1 registrada.** O [registro da BR1](../../pesquisa/trilha_modelo/BR1_REGISTRO.md),
 etapa 1 da decisão 0004, foi commitado antes de qualquer treino. Ele refaz a referência brasileira pelo código do
 `src/treino/` e compara com ela quatro candidatos, cada um com uma mudança só:
@@ -191,6 +197,7 @@ Atualize esta tabela a cada consulta com rótulo, antes de ler o resultado.
 | 09/12/2026 | Gerador 0.2.0, mundo 42 (padrão; e com 56 dias e 80 tentativas) | Nenhum modelo: contagens, duração das tentativas e continuação com divisão no dia 35 | Conferir a versão 0.2.0 | [gerador](../../pesquisa/gerador_brasil/README.md) |
 | 09/12/2026 | Gerador 0.2.0, mundos 201 e 202 (56 dias, 80 tentativas) | BR0: BR-G2 e IBM-G2, 5 sementes | Referência do cenário brasileiro, com registro antes | [BR0_REGISTRO](../../pesquisa/trilha_modelo/BR0_REGISTRO.md) |
 | 09/12/2026 | Gerador 0.3.0, mundos 301 e 302 (56 dias, 80 tentativas) | BR0, segunda rodada: BR-G2 e IBM-G2, 5 sementes | Referência do cenário brasileiro, com registro antes | [BR0_03_REGISTRO](../../pesquisa/trilha_modelo/BR0_03_REGISTRO.md) |
+| 09/12/2026 | Gerador 0.3.0, mundos 301 e 302, dias 36 a 56 (os mundos 303 e 304 só no treino) | BR1: referência refeita e 4 candidatos, 5 sementes | Escolher o candidato brasileiro, com registro antes | [BR1_REGISTRO](../../pesquisa/trilha_modelo/BR1_REGISTRO.md) |
 
 ## 4. Etapas
 
