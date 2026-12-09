@@ -4,6 +4,12 @@ Plano para refazer o treino e a avaliação do modelo de lavagem com um protocol
 para aproximar o NodeWatch do que um banco vê de verdade. Junta numa lista só os problemas que hoje estão espalhados
 em vários relatórios, diz o efeito de cada um e propõe etapas em ordem, cada uma com critério de pronto.
 
+**Nota de 09/12/2026, fim do dia: decisão 0004 proposta.** A [decisão 0004](../decisoes/0004-um-modelo-por-cenario.md)
+propõe um modelo por cenário (R40), escolhido pelos formatos de pagamento do arquivo. O modelo brasileiro usaria a
+representação G2 e só seria distribuído depois de uma confirmação única nos mundos 901 a 905 do gerador 0.3.0. O
+modelo do IBM fica como está até a M6. A decisão é de classe C e aguarda a aprovação da equipe; até lá, nada muda
+no painel nem no modelo.
+
 **Nota de 09/12/2026, fim do dia: gerador 0.3.0 e segunda rodada da BR0.** O gerador 0.3.0 corrigiu as transferências
 isoladas, que passaram a copiar o valor e o formato do movimento normal da conta. Na segunda rodada da BR0
 ([relatório](../../pesquisa/trilha_modelo/BR0_03_RELATORIO.md)), um modelo quase não as acha (recall de 0,003 a
