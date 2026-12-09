@@ -4,6 +4,11 @@ Plano para refazer o treino e a avaliação do modelo de lavagem com um protocol
 para aproximar o NodeWatch do que um banco vê de verdade. Junta numa lista só os problemas que hoje estão espalhados
 em vários relatórios, diz o efeito de cada um e propõe etapas em ordem, cada uma com critério de pronto.
 
+**Nota de 09/12/2026, noite: treino pelo gerador.** O `src/treino/` treina e avalia o modelo brasileiro a partir
+dos mundos do gerador (`treinar --cenario brasil` e `avaliar --cenario brasil`), com o protocolo da decisão 0003. O
+treino recusa os mundos de confirmação 901 a 905. Foi testado só em mundos pequenos com sementes de teste. O próximo
+passo da decisão 0004 é a etapa 1, os candidatos brasileiros, com registro antes.
+
 **Nota de 09/12/2026, noite: etapa 2 da decisão 0004 feita.** O código tem a representação G2 nas duas
 implementações dos atributos, um manifesto por modelo no provisionamento e a escolha do modelo pelo arquivo no painel
 (RN-M13), com testes em dados sintéticos. Com só o modelo do IBM em `modelos/`, o painel dá os mesmos scores de

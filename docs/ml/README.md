@@ -79,6 +79,23 @@ python -m src.treino.cli avaliar --tarefa lavagem
 Avalia uma única vez no teste, com o artefato congelado.
 
 ```bash
+python -m src.treino.cli treinar --cenario brasil
+python -m src.treino.cli avaliar --cenario brasil
+```
+Treinam e avaliam o modelo do cenário brasileiro ([decisão 0004](../decisoes/0004-um-modelo-por-cenario.md)) a partir
+dos mundos do gerador (`pesquisa/gerador_brasil/gerar_dados.py --saida <pasta>`), apontados em `[brasil]` do
+`ml_config.local.toml`:
+- cada mundo de `mundos_treino` é dividido no tempo: os `dias_treino` primeiros dias (35, por padrão) no treino e o
+  resto na validação;
+- a separação por tentativa vale sempre (RN-M08-v2), na representação G2, com o real como moeda base;
+- a grade padrão é `referencia`, só a Random Forest do modelo distribuído: o candidato vem fixado no registro
+  (RN-M12);
+- o modelo vai para `artefatos_ml/brasil/`, e o do IBM não muda;
+- `avaliar --cenario brasil` mede o modelo congelado, uma vez, nos mundos de `mundos_avaliacao`, a partir do mesmo
+  dia de corte. Mundo que entrou no treino é recusado;
+- os mundos de confirmação (901 a 905 do gerador 0.3.0) nunca entram no treino e só são gerados depois do registro.
+
+```bash
 python -m src.treino.cli prever --tarefa lavagem --entrada transacoes.csv --historico HI-Small_Trans.zip --saida previsoes_lavagem.csv
 ```
 O histórico das contas vem de `--historico`. Desse arquivo só entram transações anteriores à primeira transação a pontuar.
@@ -171,6 +188,7 @@ src/ml/            usado pelo servidor para pontuar (e pelo treino)
   preparacao.py          atributos financeiros point-in-time e pipelines de treino
   incremental.py         estado por conta: os mesmos 49 atributos, transação a transação
   modelos.py             CabecaClassificacao e ModeloUnificado (o artefato) e a grade de treino
+  cenarios.py            cenários (estrangeiro e brasileiro), pasta de cada modelo e escolha pelo arquivo
   previsao.py            inferência sem reajuste e motivos verificáveis
   provisionamento.py     instalação do modelo distribuído (conferência de SHA-256)
   modelo_ativo.py        modelo carregado uma vez por processo do servidor
@@ -179,7 +197,10 @@ src/ml/            usado pelo servidor para pontuar (e pelo treino)
 
 src/treino/        só offline (não roda no servidor)
   cli.py                 linha de comando: auditar, treinar, avaliar, prever, exemplos, relatorio, documentar
+                         (treinar, avaliar e tarefas com --cenario brasil para o modelo brasileiro)
   experimentos.py        treino/validação/teste
+  brasil.py              treino e avaliação do modelo brasileiro a partir dos mundos do gerador
+  mundos.py              leitura de um mundo do gerador, conferido com o manifesto
   auditoria.py           verificações de dados refeitas a cada execução
   avaliacao.py           métricas (precisão, recall, F1, AP, calibração, recall por grupo)
   protocolo.py           protocolo da decisão 0003 (tentativa, sementes, bootstrap pareado, ganho)

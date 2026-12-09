@@ -143,6 +143,13 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
     modelo previsto, e o rodapé do menu mostra quantos modelos há;
   - com só o modelo do IBM, que é o caso hoje, o painel dá os mesmos scores e a mesma mensagem de início de antes.
     Nenhum modelo brasileiro foi distribuído.
+- Treino do modelo brasileiro a partir dos mundos do gerador (R40, decisão 0004): `treinar --cenario brasil` e
+  `avaliar --cenario brasil`, com a seção `[brasil]` do `ml_config.local.toml`. Segue o protocolo da decisão 0003,
+  com a separação por tentativa sempre ligada, a representação G2 e o real como moeda base. O modelo vai para
+  `artefatos_ml/brasil/`, e o do IBM não muda. O treino confere o SHA-256 de cada mundo com o manifesto do gerador
+  e recusa os mundos de confirmação (901 a 905 do gerador 0.3.0). A avaliação só aceita mundos que não entraram no
+  treino, e o painel mostra essas métricas como "mundos de avaliação do gerador". A grade ganhou a opção
+  `referencia`, só com a Random Forest do modelo distribuído, que é o padrão do cenário brasileiro.
 
 ### Alterado
 - Gerador brasileiro 0.2.0 (R38). Cada tentativa de lavagem tem duração própria, de horas a três semanas: na 0.1.0,
@@ -199,6 +206,8 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
 ### Ao atualizar
 - Quem treina: o `ml_config.local.toml` aceita `separar_por_tentativa` (padrão `false`). Treino de candidato novo
   usa `true` e precisa de `padroes` configurado.
+- Quem treina o modelo brasileiro: gere os mundos com `pesquisa/gerador_brasil/gerar_dados.py --saida <pasta>` e
+  aponte `[brasil].mundos_treino` e `mundos_avaliacao` para as pastas. O `ml_config.exemplo.toml` mostra a seção.
 - Quem usa: nada muda enquanto houver só o modelo do IBM. Um modelo brasileiro em `artefatos_ml/brasil/` passa a ser
   usado nos arquivos com formatos brasileiros. As análises gravadas antes abrem normalmente, sem o cenário.
 

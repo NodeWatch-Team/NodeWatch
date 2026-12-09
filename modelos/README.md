@@ -67,7 +67,7 @@ Não é preciso para usar o painel. Para reproduzir o treino:
 2. `copy ml_config.exemplo.toml ml_config.local.toml` e aponte `[financeiro].transacoes`, `contas` e `padroes` para os arquivos.
 3. `python -m src.treino.cli treinar --tarefa lavagem` e depois `python -m src.treino.cli avaliar --tarefa lavagem`.
 
-O novo modelo vai para `artefatos_ml/` e passa a ser usado. Um modelo do cenário brasileiro fica em `artefatos_ml/brasil/` e é distribuído com `--preparar-distribuicao --cenario brasil`. Para distribuí-lo, um mantenedor roda `python -m src.ml.provisionamento --preparar-distribuicao` (copia para esta pasta, sem caminhos da máquina, e regrava o manifesto), roda os testes e faz commit dos três arquivos juntos. O teste `test_manifesto_do_repositorio_confere_com_o_modelo_distribuido` falha se o modelo e o manifesto não corresponderem.
+O novo modelo vai para `artefatos_ml/` e passa a ser usado. O modelo do cenário brasileiro é treinado a partir dos mundos do gerador, com `python -m src.treino.cli treinar --cenario brasil` (seção `[brasil]` do `ml_config.local.toml`), fica em `artefatos_ml/brasil/` e é distribuído com `--preparar-distribuicao --cenario brasil`. Para distribuí-lo, um mantenedor roda `python -m src.ml.provisionamento --preparar-distribuicao` (copia para esta pasta, sem caminhos da máquina, e regrava o manifesto), roda os testes e faz commit dos três arquivos juntos. O teste `test_manifesto_do_repositorio_confere_com_o_modelo_distribuido` falha se o modelo e o manifesto não corresponderem.
 
 > **Segurança:** arquivos `joblib` executam código ao serem carregados. O NodeWatch só carrega o modelo depois de conferir o SHA-256 com o manifesto versionado. Não substitua este arquivo por um de origem desconhecida.
 

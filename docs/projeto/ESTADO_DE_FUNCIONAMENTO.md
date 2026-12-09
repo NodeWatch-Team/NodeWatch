@@ -25,6 +25,8 @@ transferências isoladas.
 Também em 09/12/2026 veio o código da etapa 2 da decisão 0004: um modelo por cenário e a escolha do modelo pelo
 arquivo (linha "Modelo", RN-M13). Foi conferido no ambiente de teste com um modelo brasileiro de demonstração,
 treinado ali e fora do Git. O modelo distribuído não mudou, e com ele sozinho o painel dá os mesmos alertas de antes.
+Depois, o treino passou a ler os mundos do gerador (`treinar --cenario brasil`; linha "Treino (CLI)"). Foi
+conferido só em mundos pequenos com sementes de teste; nenhum mundo de desenvolvimento foi treinado.
 
 | status | significado |
 |---|---|
@@ -78,6 +80,7 @@ treinado ali e fora do Git. O modelo distribuído não mudou, e com ele sozinho 
 | Pesquisa | BR0: referência do modelo brasileiro no gerador | Funciona | Duas execuções registradas, em 09/12/2026 (6 minutos cada) | Na 0.3.0, AP sem continuação de 0,419 (amplitude de 0,056), com transferências isoladas difíceis, como no IBM ([relatório](../../pesquisa/trilha_modelo/BR0_03_RELATORIO.md)). A primeira rodada, na 0.2.0, deu 0,556, otimista porque as isoladas eram fáceis demais |
 | Treino (CLI) | Ajuda, `tarefas`, `prever` | Funciona | Linha de comando | `tarefas`: "lavagem: treinada"; `prever` no exemplo IBM: 2 previsões |
 | Treino (CLI) | `auditar`, `treinar`, `avaliar` com o HI-Small | Não verificado | Precisa do HI-Small e do `ml_config.local.toml` | Cobertos por `test_treino_cli.py` com dados sintéticos |
+| Treino (CLI) | `treinar` e `avaliar --cenario brasil`, a partir dos mundos do gerador (decisão 0004) | Funciona em dados sintéticos | Ensaio em pasta temporária, em 09/12/2026, e `test_treino_brasil.py`, com mundos pequenos de sementes de teste | Modelo G2 de 34 atributos em `artefatos_ml/brasil/`, achado pelo provisionamento e pelo painel, com as métricas lidas como "mundos de avaliação"; o modelo do IBM não muda. Nenhum mundo de desenvolvimento foi treinado ainda (etapa 1, com registro) |
 | Treino (CLI) | `separar_por_tentativa = true` (decisão 0003) | Não verificado com o HI-Small | Rodar no HI-Small consultaria o teste de novo com `avaliar` | Coberto por `test_protocolo.py` com dados sintéticos e arquivo de padrões; a mesma separação foi usada na M0, só na validação |
 | Scripts | `scripts/gerar_exemplos.py` | Funciona | Execução | Arquivos idênticos aos versionados |
 | Scripts | `scripts/site/preparar_imagens.py` | Funciona (corrigido) | Execução + teste | Corrigido em `8e5741b`; `test_imagens_do_site.py` |

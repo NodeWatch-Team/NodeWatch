@@ -614,6 +614,7 @@ As versões fixadas em `requirements-ml.txt` são as do treino documentado: Pyth
 | `python scripts/ambiente_teste.py` | Painel de teste em `http://127.0.0.1:5001/`, numa pasta isolada, com datasets sintéticos |
 | `python -m src.treino.cli auditar` | Audita os dados (precisa do HI-Small em `ml_config.local.toml`) |
 | `python -m src.treino.cli treinar --tarefa lavagem` | **Treina** e salva o artefato em `artefatos_ml/` |
+| `python -m src.treino.cli treinar --cenario brasil` | **Treina** o modelo do cenário brasileiro com os mundos do gerador e salva em `artefatos_ml/brasil/` |
 | `python -m src.treino.cli avaliar` | Avalia no teste (já reutilizado) |
 | `python -m src.treino.cli prever --entrada a.csv --historico h.zip --saida s.csv` | Pontua um arquivo, com o histórico das contas, sem o painel |
 | `python -m src.ml.provisionamento --preparar-distribuicao` | (Mantenedores) leva o modelo treinado para `modelos/` e regrava o manifesto |
