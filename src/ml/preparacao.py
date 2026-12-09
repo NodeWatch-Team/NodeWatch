@@ -6,6 +6,13 @@ Financeiro (HI-Small)
     (janela ``[t - w, t)``). Como o horário tem resolução de minuto,
     transações do mesmo minuto não se enxergam: a ordem dentro do minuto não
     é confiável. O rótulo de transações passadas nunca vira atributo.
+
+Representações (decisão 0004, item 3)
+    ``original``: as 49 colunas do modelo do IBM, com uma coluna por formato de
+    pagamento e uma por moeda vistos no treino. ``G2``: as 34 colunas do modelo
+    brasileiro, com o formato trocado por uma categoria comum aos dois cenários
+    (:data:`CATEGORIAS_FORMATO`) e sem as colunas de identidade da moeda
+    (``moeda_diferente`` fica). O preparador salvo diz qual das duas o modelo usa.
 """
 
 from __future__ import annotations
@@ -97,6 +104,26 @@ def estimar_cambio(trans: pd.DataFrame, moeda_base: str = "US Dollar") -> Tuple[
     return taxa, info
 
 
+# ---------------------------------------------------------------------------
+# Representações dos atributos (decisão 0004, item 3)
+# ---------------------------------------------------------------------------
+REPRESENTACAO_ORIGINAL = "original"
+REPRESENTACAO_G2 = "G2"
+REPRESENTACOES = (REPRESENTACAO_ORIGINAL, REPRESENTACAO_G2)
+# Formato de pagamento -> categoria comum aos dois cenários: a tabela da seção 3 do registro do estudo dos dois
+# cenários (pesquisa/trilha_modelo/DOIS_CENARIOS_REGISTRO.md), a mesma da BR0. Formato fora da tabela não tem
+# categoria: todas as colunas formato_ dele valem 0, como um formato não visto no treino na representação original.
+CATEGORIAS_FORMATO: Dict[str, str] = {
+    "ACH": "transferencia_varejo", "PIX": "transferencia_varejo",
+    "Wire": "transferencia_alto_valor", "TED": "transferencia_alto_valor",
+    "Cheque": "documento_de_pagamento", "Boleto": "documento_de_pagamento",
+    "Credit Card": "cartao", "Cartão": "cartao",
+    "Cash": "especie", "Espécie": "especie",
+    "Bitcoin": "cripto",
+    "Reinvestment": "reinvestimento",
+}
+
+
 _M = np.int64(1 << 26)  # separa chave e minuto no índice composto
 _SEM_HISTORICO_MIN = 14_400.0  # 10 dias: teto para "minutos desde o último evento"
 # Piso da variância do log-valor no z-score (desvio mínimo de 0,1 em log, ~10% no valor).
@@ -163,7 +190,13 @@ class _IndiceEventos:
 
 @dataclass
 class PreparadorFinanceiro:
-    """Parâmetros aprendidos no treino para os atributos financeiros."""
+    """Parâmetros aprendidos no treino para os atributos financeiros.
+
+    ``formatos`` são os valores das colunas ``formato_``: os formatos do arquivo na representação original e as
+    categorias na G2. ``formatos_treino`` guarda, na G2, os formatos do arquivo vistos no treino. Os três últimos
+    campos têm valor padrão na classe: um preparador salvo antes deles (o do modelo do IBM) continua carregando e é
+    lido como representação original.
+    """
 
     cambio: Dict[str, float]
     info_cambio: Dict[str, Any]
@@ -173,11 +206,17 @@ class PreparadorFinanceiro:
     taxa_base: float
     colunas: List[str] = field(default_factory=list)
     quantis: Dict[str, float] = field(default_factory=dict)
+    representacao: str = REPRESENTACAO_ORIGINAL
+    categorias: Optional[Dict[str, str]] = None
+    formatos_treino: Optional[List[str]] = None
 
     @classmethod
-    def ajustar(cls, trans_treino: pd.DataFrame, moeda_base: str = "US Dollar") -> "PreparadorFinanceiro":
+    def ajustar(cls, trans_treino: pd.DataFrame, moeda_base: str = "US Dollar",
+                representacao: str = REPRESENTACAO_ORIGINAL) -> "PreparadorFinanceiro":
+        if representacao not in REPRESENTACOES:
+            raise ValueError(f"Representação desconhecida: {representacao}. Use uma de {REPRESENTACOES}.")
         cambio, info = estimar_cambio(trans_treino, moeda_base)
-        formatos = sorted(trans_treino["formato"].astype(str).unique())
+        brutos = sorted(trans_treino["formato"].astype(str).unique())
         moedas = sorted(trans_treino["moeda_pagamento"].astype(str).unique())
         taxa_formato: Dict[str, float] = {}
         taxa_base = float("nan")
@@ -185,7 +224,34 @@ class PreparadorFinanceiro:
             g = trans_treino.groupby(trans_treino["formato"].astype(str), observed=True)["rotulo"].mean()
             taxa_formato = {k: float(v) for k, v in g.items()}
             taxa_base = float(trans_treino["rotulo"].mean())
-        return cls(cambio, info, formatos, moedas, taxa_formato, taxa_base)
+        if representacao == REPRESENTACAO_G2:
+            return cls(cambio, info, sorted(set(CATEGORIAS_FORMATO.values())), moedas, taxa_formato, taxa_base,
+                       representacao=REPRESENTACAO_G2, categorias=dict(CATEGORIAS_FORMATO), formatos_treino=brutos)
+        return cls(cambio, info, brutos, moedas, taxa_formato, taxa_base)
+
+    @property
+    def formatos_vistos(self) -> List[str]:
+        """Formatos do arquivo vistos no treino: os do aviso de formato não visto (RN-D05) e da escolha (RN-M13)."""
+        return list(self.formatos_treino if self.formatos_treino is not None else self.formatos)
+
+    def colunas_categoricas(self, formato: np.ndarray, moeda: np.ndarray) -> Dict[str, np.ndarray]:
+        """Colunas ``formato_`` e ``moeda_`` da representação do preparador (as duas implementações usam esta).
+
+        ``formato`` e ``moeda`` vêm como estão no arquivo, uma posição por transação.
+        """
+        if self.representacao not in REPRESENTACOES:
+            raise ValueError(f"Representação desconhecida no preparador: {self.representacao}.")
+        formato = np.asarray(formato, dtype=object)
+        if self.representacao == REPRESENTACAO_G2:
+            formato = pd.Series(formato, dtype=object).map(self.categorias or {}).fillna("").to_numpy(dtype=object)
+        X: Dict[str, np.ndarray] = {}
+        for f in self.formatos:
+            X[f"formato_{f}"] = (formato == f).astype(np.float32)
+        if self.representacao == REPRESENTACAO_ORIGINAL:
+            moeda = np.asarray(moeda, dtype=object)
+            for m in self.moedas:
+                X[f"moeda_{m}"] = (moeda == m).astype(np.float32)
+        return X
 
     def registrar_quantis(self, X_treino: pd.DataFrame) -> None:
         for col in ("n_env_origem_24h", "orig_distintas_destino", "dest_distintos_origem",
@@ -323,12 +389,8 @@ def atributos_financeiros(
         X[f"sem_historico_{col[10:]}"] = np.isnan(v).astype(np.float32)
         X[col] = np.where(np.isnan(v), _SEM_HISTORICO_MIN, np.minimum(v, _SEM_HISTORICO_MIN))
 
-    formato = trans["formato"].astype(str).to_numpy()[consulta]
-    for f in prep.formatos:
-        X[f"formato_{f}"] = (formato == f).astype(np.float32)
-    moeda = trans["moeda_pagamento"].astype(str).to_numpy()[consulta]
-    for m in prep.moedas:
-        X[f"moeda_{m}"] = (moeda == m).astype(np.float32)
+    X.update(prep.colunas_categoricas(trans["formato"].astype(str).to_numpy()[consulta],
+                                      trans["moeda_pagamento"].astype(str).to_numpy()[consulta]))
 
     saida = pd.DataFrame({k: np.asarray(v, dtype=np.float32) for k, v in X.items()})
     if prep.colunas:

@@ -3,12 +3,16 @@
 Reescreve as definições de ``src/ml/preparacao.py`` (janela ``[t - w, t)``,
 só minutos estritamente anteriores) com filtros diretos, sem índices
 ordenados nem somas acumuladas. É O(n) por consulta: lenta de propósito.
+
+Representação G2 (decisão 0004): com ``categorias``, a coluna ``formato_<c>``
+vale 1 quando a categoria do formato da transação é ``c``; com
+``com_moedas=False``, não há colunas ``moeda_<nome>``.
 """
 
 from __future__ import annotations
 
 import math
-from typing import Dict, Iterable, List
+from typing import Dict, Iterable, List, Optional
 
 import numpy as np
 import pandas as pd
@@ -21,7 +25,8 @@ def _min_desde(minutos: np.ndarray, t: int) -> float:
 
 
 def atributos_referencia(trans: pd.DataFrame, consulta: Iterable[int], cambio: Dict[str, float],
-                         formatos: List[str], moedas: List[str]) -> pd.DataFrame:
+                         formatos: List[str], moedas: List[str], categorias: Optional[Dict[str, str]] = None,
+                         com_moedas: bool = True) -> pd.DataFrame:
     minuto = trans["minuto"].to_numpy(dtype=np.int64)
     o_all = trans["conta_origem"].to_numpy(dtype=np.int64)
     d_all = trans["conta_destino"].to_numpy(dtype=np.int64)
@@ -75,10 +80,12 @@ def atributos_referencia(trans: pd.DataFrame, consulta: Iterable[int], cambio: D
             v = r[col]
             r[f"sem_historico_{col[10:]}"] = float(math.isnan(v))
             r[col] = _SEM_HISTORICO_MIN if math.isnan(v) else min(v, _SEM_HISTORICO_MIN)
+        valor_formato = formato[i] if categorias is None else categorias.get(formato[i])
         for f in formatos:
-            r[f"formato_{f}"] = float(formato[i] == f)
-        for m in moedas:
-            r[f"moeda_{m}"] = float(moeda_pag[i] == m)
+            r[f"formato_{f}"] = float(valor_formato == f)
+        if com_moedas:
+            for m in moedas:
+                r[f"moeda_{m}"] = float(moeda_pag[i] == m)
         linhas.append(r)
     return pd.DataFrame(linhas)
 

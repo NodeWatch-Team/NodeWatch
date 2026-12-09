@@ -1,7 +1,8 @@
 """Atributos financeiros incrementais (estado por conta, sem reconstruir o histórico).
 
-Calcula, transação a transação, os mesmos 49 atributos de
-:func:`src.ml.preparacao.atributos_financeiros`, mas a partir de um estado
+Calcula, transação a transação, os mesmos atributos de
+:func:`src.ml.preparacao.atributos_financeiros` (as 49 colunas da representação
+original ou as 34 da G2, conforme o preparador), mas a partir de um estado
 mantido em memória, em vez de reler e reindexar o histórico inteiro a cada
 transação nova. O :class:`~src.ml.preparacao.PreparadorFinanceiro` salvo no
 artefato é usado como está (câmbio, formatos, moedas e colunas); nada é
@@ -49,7 +50,7 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 import numpy as np
 import pandas as pd
 
-from src.ml.preparacao import _SEM_HISTORICO_MIN, _VAR_MIN_Z, PreparadorFinanceiro
+from src.ml.preparacao import _SEM_HISTORICO_MIN, _VAR_MIN_Z, REPRESENTACAO_ORIGINAL, PreparadorFinanceiro
 
 VERSAO_ESTADO = "estado_financeiro_v1"
 JANELAS_ENVIO = (6 * 60, 24 * 60, 72 * 60)
@@ -60,9 +61,15 @@ _PAR = 1 << 32
 
 
 def assinatura_preparador(prep: PreparadorFinanceiro) -> str:
-    """Hash dos parâmetros que definem os atributos (o estado depende deles)."""
+    """Hash dos parâmetros que definem os atributos (o estado depende deles).
+
+    A representação e as categorias só entram fora da representação original: o hash do preparador do modelo do
+    IBM fica o mesmo de antes da decisão 0004.
+    """
     dados = {"cambio": prep.cambio, "formatos": prep.formatos, "moedas": prep.moedas,
              "colunas": prep.colunas}
+    if prep.representacao != REPRESENTACAO_ORIGINAL:
+        dados.update(representacao=prep.representacao, categorias=prep.categorias)
     return hashlib.sha256(json.dumps(dados, sort_keys=True).encode()).hexdigest()[:16]
 
 
@@ -302,12 +309,8 @@ class EstadoFinanceiro:
             X[f"sem_historico_{col[10:]}"] = np.isnan(v).astype(np.float32)
             X[col] = np.where(np.isnan(v), _SEM_HISTORICO_MIN, np.minimum(v, _SEM_HISTORICO_MIN))
 
-        formato = np.array([x["formato"] for x in grupo], dtype=object)
-        for f in self.prep.formatos:
-            X[f"formato_{f}"] = (formato == f).astype(np.float32)
-        moeda = np.array([x["moeda_pagamento"] for x in grupo], dtype=object)
-        for m in self.prep.moedas:
-            X[f"moeda_{m}"] = (moeda == m).astype(np.float32)
+        X.update(self.prep.colunas_categoricas(np.array([x["formato"] for x in grupo], dtype=object),
+                                               np.array([x["moeda_pagamento"] for x in grupo], dtype=object)))
 
         saida = pd.DataFrame({k: np.asarray(v, dtype=np.float32) for k, v in X.items()})
         if self.prep.colunas:
