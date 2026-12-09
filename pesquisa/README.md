@@ -8,7 +8,8 @@ de `src/` com ganho medido e decisão registrada (diretriz D2, regra RN-M11).
 | pasta | pergunta | conclusão |
 |---|---|---|
 | [`hi_large/`](hi_large/README.md) | O IBM AML HI-Large melhora o modelo de lavagem? | Compatível em formato e rótulo, mas sem melhora confirmada; o modelo não foi trocado |
-| [`trilha_modelo/`](trilha_modelo/README.md) | Quanto vale e quanto varia o modelo quando medido com o protocolo da trilha do modelo? | Em andamento: etapa M0 registrada em 08/12/2026 |
+| [`gerador_brasil/`](gerador_brasil/README.md) | Como testar o NodeWatch com dados parecidos com os de um banco brasileiro? | Gerador de dados inventados com PIX, TED, boleto, cartão e espécie, cadastro e seis tipologias; versão 0.1.0, de 08/12/2026. O modelo distribuído não se transfere para esses dados: nenhum alerta com os formatos brasileiros |
+| [`trilha_modelo/`](trilha_modelo/README.md) | Quanto vale e quanto varia o modelo quando medido com o protocolo da trilha do modelo? | Em andamento. M0 feita em 08/12/2026: só pela semente do treino, a AP de validação vai de 0,472 a 0,498, e a do modelo distribuído (0,499) é o topo da faixa. Sem a continuação de tentativas, de 0,212 a 0,228 |
 | `atributos_grafo/` | Atributos de grafo calculados só com o passado melhoram os 49 atuais? | Sem ganho; base da [decisão 0001](../docs/decisoes/0001-grafos-e-ml.md) |
 
 `atributos_grafo/` tem o script `experimento_atributos_grafo.py` e os resultados em `resultados/*.json`. Ele exige

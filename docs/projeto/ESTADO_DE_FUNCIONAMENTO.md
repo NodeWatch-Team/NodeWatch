@@ -13,6 +13,8 @@ e em Dados técnicos, no detalhe da transação. Isso foi conferido no ambiente 
 uma antiga, que mostra "—".
 Também em 08/12/2026, a validade das métricas do modelo entrou na matriz como ressalva (seção 2, linha "Modelo"), com
 o plano na [trilha de melhoria do modelo](TRILHA_DO_MODELO.md).
+Ainda em 08/12/2026, a etapa M0 da trilha mediu a variação do modelo entre sementes (linha "Modelo"), e o gerador de
+dados brasileiros passou pelo painel no ambiente de teste (linha "Pesquisa").
 
 | status | significado |
 |---|---|
@@ -59,7 +61,8 @@ o plano na [trilha de melhoria do modelo](TRILHA_DO_MODELO.md).
 | Assistente | Verificar conexão sem chave | Funciona | API ponta a ponta | Estado `nao_configurado`, categoria `sem_chave`, ação "Defina GEMINI_API_KEY…" |
 | Assistente | Sentinel AI com chave real (Gemini e Anthropic) | Não verificado | Sem chave nesta data | Erros e montagem do contexto cobertos por `test_sentinel_erros.py` e `test_assistente_sentinel.py` (R09) |
 | Modelo | Provisionamento e SHA-256 | Funciona | `python -m src.ml.provisionamento --sem-download` | OK; download pela `URL_PADRAO` conferido em 07/12/2026 (R02) |
-| Modelo | Validade das métricas publicadas | Funciona com ressalva | Leitura dos relatórios | Teste do HI-Small consultado três vezes, sem separação por tentativa e com uma semente só; nunca medido num conjunto não consultado. Plano: [trilha do modelo](TRILHA_DO_MODELO.md) (R34) |
+| Modelo | Validade das métricas publicadas | Funciona com ressalva | Leitura dos relatórios | Teste do HI-Small consultado três vezes, sem separação por tentativa e com uma semente só; nunca medido num conjunto não consultado. Plano: [trilha do modelo](TRILHA_DO_MODELO.md). Na M0 (08/12/2026), só pela semente, a AP de validação vai de 0,472 a 0,498, e o distribuído (0,499) é o topo da faixa ([relatório](../../pesquisa/trilha_modelo/M0_RELATORIO.md)) |
+| Pesquisa | Gerador de dados brasileiros inventados, no painel | Funciona | Ambiente de teste, em 08/12/2026 | 128.402 transações validadas e pontuadas. Com os formatos brasileiros, nenhum alerta e aviso de formatos fora do treino; com os formatos do IBM, 7.256 alertas e precisão de cerca de 2,2% ([gerador](../../pesquisa/gerador_brasil/README.md)) |
 | Treino (CLI) | Ajuda, `tarefas`, `prever` | Funciona | Linha de comando | `tarefas`: "lavagem: treinada"; `prever` no exemplo IBM: 2 previsões |
 | Treino (CLI) | `auditar`, `treinar`, `avaliar` com o HI-Small | Não verificado | Precisa do HI-Small e do `ml_config.local.toml` | Cobertos por `test_treino_cli.py` com dados sintéticos |
 | Scripts | `scripts/gerar_exemplos.py` | Funciona | Execução | Arquivos idênticos aos versionados |

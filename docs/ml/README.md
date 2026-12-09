@@ -146,6 +146,11 @@ O modelo `lavagem-20261102T083253Z` não cumpriu todo o protocolo acima:
 - o treino usou o cálculo em lote anterior à correção de 09/11/2026. Recalculado com o lote corrigido, o teste dá
   os mesmos 620 alertas e a mesma AP.
 
+**Medido na M0 (08/12/2026),** só na validação: retreinada com o lote corrigido e 5 sementes, a mesma configuração
+dá AP de 0,472 a 0,498 (o modelo distribuído, 0,499) e, sem a continuação de tentativas, de 0,212 a 0,228. Com a
+mesma semente (42), o lote corrigido muda a AP em menos de 0,001. Detalhes no
+[relatório da M0](../../pesquisa/trilha_modelo/M0_RELATORIO.md).
+
 Os dez problemas conhecidos e as etapas para corrigi-los estão na
 [trilha de melhoria do modelo](../projeto/TRILHA_DO_MODELO.md).
 

@@ -356,7 +356,7 @@ versionados) e `artefatos_ml/exemplos/`, além do caminho configurado em `ml_con
 | Métricas no teste | Average precision 0,464; precisão 0,627 (389 de 620 alertas); recall 0,407; 2,7 falsos alertas por 10 mil transações |
 | Métricas no LI-Small | Outro mundo simulado do IBM AML, analisado inteiro no painel em 15/11/2026: average precision 0,175; precisão 0,275 (713 de 2.592 alertas); recall 0,200 |
 | Ressalva | Dados sintéticos: os números não se transferem automaticamente para dados reais |
-| Validade e plano | Dez problemas conhecidos no treino e na avaliação (P1 a P10) e as etapas para corrigi-los: [trilha de melhoria do modelo](projeto/TRILHA_DO_MODELO.md) |
+| Validade e plano | Dez problemas conhecidos no treino e na avaliação (P1 a P10) e as etapas para corrigi-los: [trilha de melhoria do modelo](projeto/TRILHA_DO_MODELO.md). A etapa M0 (08/12/2026) mediu a variação entre 5 sementes, só na validação: AP de 0,472 a 0,498, e de 0,212 a 0,228 sem a continuação de tentativas ([relatório](../pesquisa/trilha_modelo/M0_RELATORIO.md)) |
 
 **Score 0–1000** (`src/painel/score.py`). O valor bruto do modelo não é probabilidade calibrada; a escala é linear
 por partes, ancorada no limiar:

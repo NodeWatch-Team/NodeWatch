@@ -9,7 +9,8 @@ registro escrito e commitado antes de rodar, um script e um resultado em JSON. N
 |---|---|
 | [`M0_REGISTRO.md`](M0_REGISTRO.md) | Registro da M0, retreino de referência no HI-Small: pergunta, dados com SHA-256, sementes, métricas e como ler, tudo definido antes de treinar |
 | [scripts/m0_referencia.py](scripts/m0_referencia.py) | Script da M0: lê o HI-Small sem o teste e a cauda, treina 5 sementes e mede na validação |
-| `resultados/` | Resultados pequenos, em JSON, gerados pelos scripts |
+| [`resultados/m0_referencia.json`](resultados/m0_referencia.json) | Resultado da M0, gerado pelo script em 08/12/2026 |
+| [`M0_RELATORIO.md`](M0_RELATORIO.md) | Relatório da M0: variação entre sementes, modelo distribuído contra as sementes, separação por tentativa e o critério de ganho para as próximas etapas |
 
 ## Como usar
 

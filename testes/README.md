@@ -7,7 +7,7 @@ sem o HI-Small, sem chave de API e sem rede: usa dados sintéticos e pastas temp
 
 | pasta | o que cobre |
 |---|---|
-| `ml/` | Formatos, atributos (lote, incremental e referência por força bruta), inferência, provisionamento, CLI de treino e a pesquisa do HI-Large |
+| `ml/` | Formatos, atributos (lote, incremental e referência por força bruta), inferência, provisionamento, CLI de treino, a pesquisa do HI-Large, o gerador de dados brasileiros e as métricas da trilha do modelo |
 | `painel/` | Score, datasets, pipeline, armazenamento e grafo, sessão e acesso local, API, assistente e Sentinel AI, interface e inicialização |
 | `documentacao/` | Links, seções e caminhos citados nos `.md`; a documentação contra o código (rotas, limites, testes citados, modelo, contagem); versão do sistema e `CHANGELOG.md`; imagens do site; termos proibidos de comunicação |
 
@@ -24,6 +24,7 @@ sem o HI-Small, sem chave de API e sem rede: usa dados sintéticos e pastas temp
 | `ml/test_formatos_e_resultados.py` | `src/ml/formatos.py`, `resultados_oficiais.py` | RN-D01, RN-D07, RN-E08 |
 | `ml/test_treino_cli.py` | `src/treino/` | RN-M01, RN-M08, RN-M09 |
 | `ml/test_hi_large_avaliacao.py` | `pesquisa/hi_large/scripts/` | (pesquisa; não toca no modelo distribuído) |
+| `ml/test_gerador_brasil.py` | `pesquisa/gerador_brasil/gerar_dados.py` e as métricas da M0 (`pesquisa/trilha_modelo/scripts/`) | RN-C05; o arquivo gerado passa na validação do painel |
 | `painel/test_score.py` | `src/painel/score.py` | RN-S01 a RN-S04 |
 | `painel/test_ordem_valor_score.py` | ordenação, valor mínimo, ordem no tempo | RN-I02, RN-I03, RN-I08, RN-S02 |
 | `painel/test_datasets.py` | `src/painel/datasets.py` | RN-D01 a RN-D04, RN-D08 a RN-D10 |

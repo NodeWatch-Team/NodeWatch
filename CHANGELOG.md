@@ -123,6 +123,10 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
   - no histórico de análises;
   - em Dados técnicos, no detalhe da transação.
 - Análises gravadas antes desta mudança abrem normalmente e mostram "—" no lugar da versão.
+- Gerador de dados inventados com contexto brasileiro, versão 0.1.0, em
+  [`pesquisa/gerador_brasil/`](pesquisa/gerador_brasil/README.md) (R38, etapa M7 da trilha). Gera PIX, TED, boleto,
+  cartão e espécie em real, cadastro de clientes, casos legítimos que parecem suspeitos e seis tipologias. Também
+  gera a visão de um banco só. Não muda o painel nem o modelo.
 
 ### Documentação e processo
 - Trilha de melhoria do modelo ([`docs/projeto/TRILHA_DO_MODELO.md`](docs/projeto/TRILHA_DO_MODELO.md)), ainda como
@@ -135,6 +139,10 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
 - ROADMAP: itens propostos R34 (retreino de referência, B), R35 a R38 (protocolo, visão de uma instituição, mais
   anomalias e segundo simulador, C) e R39 (perfil da conta e do par, B). O mapa de evolução ganhou nota datada que
   liga as frentes F4, F6 e F7 à trilha.
+- Etapa M0 da trilha feita (R34), com registro commitado antes do treino, script, resultado e
+  [relatório](pesquisa/trilha_modelo/M0_RELATORIO.md). Só pela semente do treino, a AP de validação vai de 0,472 a
+  0,498. A trilha ganhou nota datada, e o README, o documento principal, o CONTEXTO, o README de ML e o estado de
+  funcionamento passaram a citar essa faixa.
 
 ### Regras e decisões
 - Nenhuma regra mudou. É uma mudança de classe B: ao fechar, esta versão será a 1.1.0. A trilha só propõe; as

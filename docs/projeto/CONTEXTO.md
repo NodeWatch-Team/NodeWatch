@@ -25,7 +25,10 @@ treinado e avaliado em dados **sintéticos** (IBM AML HI-Small).
 - Modelo `lavagem-20261102T083253Z`, com limiar 0,0910 (= score 701). No teste do HI-Small: precisão 0,627, recall
   0,407 e average precision 0,464. Esse período foi consultado três vezes, então os números não são uma avaliação
   inédita. No LI-Small, outro mundo simulado: precisão 0,275, recall 0,200 e average precision 0,175. O que está
-  errado no treino e o plano para corrigir: [`TRILHA_DO_MODELO.md`](TRILHA_DO_MODELO.md).
+  errado no treino e o plano para corrigir: [`TRILHA_DO_MODELO.md`](TRILHA_DO_MODELO.md). Na etapa M0 (08/12/2026),
+  só a semente do treino mudou a AP de validação de 0,472 a 0,498.
+- Dados brasileiros inventados (PIX, TED, boleto, cartão, espécie) saem do gerador em `pesquisa/gerador_brasil/`. O
+  modelo atual não se transfere para eles.
 - Trajetória:
   - Teoria dos Grafos (Grupo 4, 1º sem/2026);
   - Linguagens Formais e Autômatos (Grupo 1, 2º sem/2026): o autômato foi descartado e o ML foi a entrega;

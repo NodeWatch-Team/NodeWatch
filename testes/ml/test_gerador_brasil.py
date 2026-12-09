@@ -1,0 +1,120 @@
+"""Gerador de dados brasileiros (``pesquisa/gerador_brasil``) e funções da M0 da trilha do modelo.
+
+Tudo com dados inventados e pequenos: nada aqui precisa do HI-Small (RN-O06).
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+RAIZ = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RAIZ / "pesquisa" / "gerador_brasil"))
+sys.path.insert(0, str(RAIZ / "pesquisa" / "trilha_modelo" / "scripts"))
+
+import gerar_dados as g  # noqa: E402
+import m0_referencia as m0  # noqa: E402
+
+from src.painel.datasets import validar_arquivo  # noqa: E402
+
+PEQUENO = g.Parametros(clientes=400, dias=14, tentativas=12, semente=7)
+
+
+@pytest.fixture(scope="module")
+def mundo():
+    return g.gerar(PEQUENO)
+
+
+def test_mesma_semente_gera_os_mesmos_dados(mundo):
+    outra = g.gerar(PEQUENO)
+    for nome in ("transacoes", "contas", "padroes"):
+        pd.testing.assert_frame_equal(mundo[nome], outra[nome])
+    diferente = g.gerar(g.Parametros(**{**PEQUENO.__dict__, "semente": 8}))
+    assert not diferente["transacoes"].equals(mundo["transacoes"])
+
+
+def test_arquivo_gerado_passa_na_validacao_do_painel(mundo, tmp_path):
+    manifesto = g.salvar(tmp_path, PEQUENO, mundo, banco_visao=9001, formatos_ibm=True)
+    for arquivo in ("transacoes.csv", "transacoes_formatos_ibm.csv", "transacoes_banco_9001.csv"):
+        r = validar_arquivo(tmp_path / arquivo)
+        assert r["formato"] == "transacao_hismall_v1"
+        assert r["problemas"] == [] and r["linhas"]["recusadas"] == 0
+    r = validar_arquivo(tmp_path / "transacoes.csv")
+    assert r["rotulo"]["positivos"] == len(mundo["padroes"]) == manifesto["contagens"]["lavagem"]
+    assert {f["valor"] for f in r["formatos_pagamento"]} <= set(g.FORMATOS)
+    ibm = validar_arquivo(tmp_path / "transacoes_formatos_ibm.csv")
+    assert {f["valor"] for f in ibm["formatos_pagamento"]} <= set(g.FORMATOS_IBM.values())
+
+
+def test_rotulo_coincide_com_os_padroes_e_todas_as_tipologias_aparecem(mundo):
+    t, pad = mundo["transacoes"], mundo["padroes"]
+    assert set(t.loc[t["rotulo"] == 1, "id_transacao"]) == set(pad["id_transacao"])
+    assert set(pad["tipologia"]) == set(g.TIPOLOGIAS)
+    descobertas = pad.drop_duplicates("tentativa")
+    assert (descobertas.loc[~descobertas["descoberta"], "data_conhecimento"] == "").all()
+    assert (descobertas.loc[descobertas["descoberta"], "data_conhecimento"] != "").all()
+
+
+def test_ted_e_especie_respeitam_dia_util_e_horario(mundo):
+    t = mundo["transacoes"]
+    instante = pd.to_datetime(t["timestamp"], format="%Y/%m/%d %H:%M")
+    minuto_do_dia = instante.dt.hour * 60 + instante.dt.minute
+    for formato, de, ate in (("TED", 6.5 * 60, 17 * 60), ("Espécie", 10 * 60, 16 * 60)):
+        m = (t["formato"] == formato).to_numpy()
+        assert m.any()
+        assert (instante[m].dt.day_of_week < 5).all()
+        assert ((minuto_do_dia[m] >= de) & (minuto_do_dia[m] < ate)).all()
+    especie = t[t["formato"] == "Espécie"]
+    assert ((especie["conta_origem"] == "00000000") | (especie["conta_destino"] == "00000000")).all()
+
+
+def test_visao_do_banco_so_tem_transacoes_do_banco(mundo):
+    t = mundo["transacoes"]
+    v = g.visao_do_banco(t, 9001)
+    assert len(v) < len(t)
+    assert ((v["banco_origem"] == 9001) | (v["banco_destino"] == 9001)).all()
+
+
+def test_dados_sao_ditos_inventados(mundo, tmp_path):
+    manifesto = g.salvar(tmp_path, PEQUENO, mundo)
+    assert "inventados" in manifesto["aviso"]
+    assert json.loads((tmp_path / "manifesto.json").read_text(encoding="utf-8"))["aviso"] == g.AVISO
+    assert (mundo["contas"]["banco"] >= 9001).all()
+
+
+# ---------------------------------------------------------------------------
+# M0: métricas e bootstrap
+# ---------------------------------------------------------------------------
+def _validacao_sintetica(n: int = 4_000, semente: int = 0):
+    rng = np.random.default_rng(semente)
+    y = (rng.random(n) < 0.05).astype(int)
+    score = np.clip(0.3 * y + rng.random(n) * 0.7, 0, 1)
+    minuto = np.sort(rng.integers(0, 2 * 1440, n))
+    continuacao = (y == 1) & (rng.random(n) < 0.5)
+    return y, score, minuto, continuacao
+
+
+def test_m0_exclui_a_continuacao_e_agrupa_o_recall():
+    y, score, minuto, continuacao = _validacao_sintetica()
+    dia = np.where(minuto < 1440, "d1", "d2")
+    pos = y == 1
+    grupos = {"inicio": pd.Series(np.where(continuacao[pos], "treino", "validacao"))}
+    r = m0.avaliar(y, score, dia, continuacao, grupos, limiar_distribuido=0.5)
+    assert r["no_limiar_max_f1_sem_continuacao"]["positivos"] == int((pos & ~continuacao).sum())
+    assert r["no_limiar_max_f1"]["positivos"] == int(pos.sum())
+    assert set(r["recall_por_grupo"]["inicio"]) == {"treino", "validacao"}
+    assert set(r["no_limiar_max_f1"]["por_dia_topk"]) == {"d1", "d2"}
+
+
+def test_m0_bootstrap_e_pareado_por_blocos_de_hora():
+    y, score, minuto, _ = _validacao_sintetica()
+    blocos = m0.blocos_por_hora(minuto)
+    assert sum(len(b) for b in blocos) == len(y) and len(blocos) <= 48
+    boot = m0.bootstrap_ap(y, {"a": score, "b": score.copy()}, blocos)
+    assert len(boot["a"]) == m0.N_BOOT
+    np.testing.assert_array_equal(boot["a"], boot["b"])  # mesmas reamostras para todos os modelos

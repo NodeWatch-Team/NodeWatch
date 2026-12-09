@@ -1,0 +1,1238 @@
+{
+  "etapa": "M0",
+  "registro": "pesquisa/trilha_modelo/M0_REGISTRO.md",
+  "registro_sha256": "63c5ddc2968fc05d478a559c9826b86d092ac61460397058da7d4f54278fda89",
+  "commit": "c83390f78ab520433855d08e28129ee58bf8ddb5",
+  "inicio_utc": "2026-12-08T22:50:10Z",
+  "ambiente": {
+    "python": "3.15.2",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "sistema": "Windows-11-10.0.26300-SP0"
+  },
+  "dados": {
+    "transacoes_sha256": "b19d39f515523373f991b689c07e11e7b0b95c17a2c27a87d91584ae16c5b040",
+    "padroes_sha256": "2c546b5ce6009e73851f0139af053cf845f08bf92f3bc82fe1eb937dec2ef39b",
+    "contagens": {
+      "linhas_arquivo": 5078345,
+      "treino": [
+        3248921,
+        2530
+      ],
+      "validacao": [
+        965524,
+        1036
+      ],
+      "fora_do_periodo": 0
+    },
+    "continuacao": {
+      "linhas_validacao_excluidas": 420,
+      "positivos_excluidos": 420,
+      "positivos_restantes": 616
+    }
+  },
+  "configuracao": {
+    "familia": "random_forest",
+    "params": {
+      "n_estimators": 100,
+      "min_samples_leaf": 50,
+      "max_samples": 0.5
+    },
+    "sementes": [
+      42,
+      7,
+      1234,
+      2026,
+      31415
+    ],
+    "fracao_negativos_treino": 0.2,
+    "n_jobs": 4,
+    "bootstrap": {
+      "blocos": 48,
+      "reamostras": 200,
+      "semente": 2026
+    }
+  },
+  "conferencia_distribuido": {
+    "versao": "lavagem-20261102T083253Z",
+    "ap_validacao_registrada_em_02_11": 0.49903334444620473,
+    "limiar": 0.09098389273779739,
+    "mesmas_colunas": true,
+    "mesmo_cambio": true,
+    "maior_diferenca_de_atributo_na_validacao": 0.0
+  },
+  "treinos": {
+    "semente_42": {
+      "linhas_ajuste": 651808,
+      "positivos": 2530,
+      "segundos": 38.4
+    },
+    "semente_7": {
+      "linhas_ajuste": 651808,
+      "positivos": 2530,
+      "segundos": 38.1
+    },
+    "semente_1234": {
+      "linhas_ajuste": 651808,
+      "positivos": 2530,
+      "segundos": 37.1
+    },
+    "semente_2026": {
+      "linhas_ajuste": 651808,
+      "positivos": 2530,
+      "segundos": 37.7
+    },
+    "semente_31415": {
+      "linhas_ajuste": 651808,
+      "positivos": 2530,
+      "segundos": 39.2
+    }
+  },
+  "modelos": {
+    "distribuido": {
+      "ap_sem_continuacao": 0.23214885523914708,
+      "ap_validacao": 0.49903334444620473,
+      "limiar_max_f1": {
+        "limiar": 0.09098389273779739,
+        "f1": 0.518348623853211,
+        "precisao": 0.6384180790960452,
+        "recall": 0.4362934362934363
+      },
+      "no_limiar_max_f1": {
+        "n": 965524,
+        "positivos": 1036,
+        "prevalencia": 0.0010729924890525767,
+        "limiar": 0.09098389273779739,
+        "verdadeiros_positivos": 452,
+        "falsos_positivos": 256,
+        "falsos_negativos": 584,
+        "precisao": 0.6384180790960452,
+        "recall": 0.4362934362934363,
+        "f1": 0.518348623853211,
+        "falsos_alertas_por_10k": 2.6514100115584904,
+        "average_precision": 0.49903334444620473,
+        "por_dia_topk": {
+          "2022-09-07": {
+            "n": 482751,
+            "positivos": 497,
+            "recall@50": 0.09859154929577464,
+            "precisao@50": 0.98,
+            "recall@100": 0.193158953722334,
+            "precisao@100": 0.96,
+            "recall@500": 0.4969818913480885,
+            "precisao@500": 0.494,
+            "recall@1000": 0.5895372233400402,
+            "precisao@1000": 0.293
+          },
+          "2022-09-08": {
+            "n": 482773,
+            "positivos": 539,
+            "recall@50": 0.09276437847866419,
+            "precisao@50": 1.0,
+            "recall@100": 0.17810760667903525,
+            "precisao@100": 0.96,
+            "recall@500": 0.47680890538033394,
+            "precisao@500": 0.514,
+            "recall@1000": 0.5825602968460112,
+            "precisao@1000": 0.314
+          }
+        }
+      },
+      "no_limiar_max_f1_sem_continuacao": {
+        "n": 965104,
+        "positivos": 616,
+        "prevalencia": 0.0006382731809214344,
+        "limiar": 0.09098389273779739,
+        "verdadeiros_positivos": 153,
+        "falsos_positivos": 256,
+        "falsos_negativos": 463,
+        "precisao": 0.3740831295843521,
+        "recall": 0.2483766233766234,
+        "f1": 0.2985365853658537,
+        "falsos_alertas_por_10k": 2.6525638687644024,
+        "average_precision": 0.23214885523914708
+      },
+      "no_limiar_distribuido": {
+        "n": 965524,
+        "positivos": 1036,
+        "prevalencia": 0.0010729924890525767,
+        "limiar": 0.09098389273779739,
+        "verdadeiros_positivos": 452,
+        "falsos_positivos": 256,
+        "falsos_negativos": 584,
+        "precisao": 0.6384180790960452,
+        "recall": 0.4362934362934363,
+        "f1": 0.518348623853211,
+        "falsos_alertas_por_10k": 2.6514100115584904,
+        "average_precision": 0.49903334444620473
+      },
+      "recall_por_grupo": {
+        "formato": {
+          "ACH": {
+            "n": 890,
+            "detectados": 452,
+            "recall": 0.5078651685393258
+          },
+          "Bitcoin": {
+            "n": 12,
+            "detectados": 0,
+            "recall": 0.0
+          },
+          "Cash": {
+            "n": 25,
+            "detectados": 0,
+            "recall": 0.0
+          },
+          "Cheque": {
+            "n": 59,
+            "detectados": 0,
+            "recall": 0.0
+          },
+          "Credit Card": {
+            "n": 50,
+            "detectados": 0,
+            "recall": 0.0
+          }
+        },
+        "tipologia": {
+          "BIPARTITE": {
+            "n": 49,
+            "detectados": 31,
+            "recall": 0.6326530612244898
+          },
+          "CYCLE": {
+            "n": 66,
+            "detectados": 39,
+            "recall": 0.5909090909090909
+          },
+          "FAN-IN": {
+            "n": 60,
+            "detectados": 42,
+            "recall": 0.7
+          },
+          "FAN-OUT": {
+            "n": 64,
+            "detectados": 43,
+            "recall": 0.671875
+          },
+          "GATHER-SCATTER": {
+            "n": 96,
+            "detectados": 61,
+            "recall": 0.6354166666666666
+          },
+          "RANDOM": {
+            "n": 38,
+            "detectados": 20,
+            "recall": 0.5263157894736842
+          },
+          "SCATTER-GATHER": {
+            "n": 134,
+            "detectados": 109,
+            "recall": 0.8134328358208955
+          },
+          "STACK": {
+            "n": 150,
+            "detectados": 96,
+            "recall": 0.64
+          },
+          "sem_padrao": {
+            "n": 379,
+            "detectados": 11,
+            "recall": 0.029023746701846966
+          }
+        },
+        "inicio_da_tentativa": {
+          "iniciada_na_validacao": {
+            "n": 237,
+            "detectados": 142,
+            "recall": 0.5991561181434599
+          },
+          "iniciada_no_treino": {
+            "n": 420,
+            "detectados": 299,
+            "recall": 0.7119047619047619
+          },
+          "sem_padrao": {
+            "n": 379,
+            "detectados": 11,
+            "recall": 0.029023746701846966
+          }
+        }
+      },
+      "ap_validacao_ic95": {
+        "p2_5": 0.45563384902775017,
+        "mediana": 0.49688092795051864,
+        "p97_5": 0.5322389469990327
+      }
+    },
+    "semente_42": {
+      "ap_sem_continuacao": 0.22804362531770234,
+      "ap_validacao": 0.4982851802209849,
+      "limiar_max_f1": {
+        "limiar": 0.09017082697922733,
+        "f1": 0.5175792507204611,
+        "precisao": 0.642346208869814,
+        "recall": 0.4333976833976834
+      },
+      "no_limiar_max_f1": {
+        "n": 965524,
+        "positivos": 1036,
+        "prevalencia": 0.0010729924890525767,
+        "limiar": 0.09017082697922733,
+        "verdadeiros_positivos": 449,
+        "falsos_positivos": 250,
+        "falsos_negativos": 587,
+        "precisao": 0.642346208869814,
+        "recall": 0.4333976833976834,
+        "f1": 0.5175792507204611,
+        "falsos_alertas_por_10k": 2.5892675894125885,
+        "average_precision": 0.4982851802209849,
+        "por_dia_topk": {
+          "2022-09-07": {
+            "n": 482751,
+            "positivos": 497,
+            "recall@50": 0.1006036217303823,
+            "precisao@50": 1.0,
+            "recall@100": 0.19114688128772636,
+            "precisao@100": 0.95,
+            "recall@500": 0.49899396378269617,
+            "precisao@500": 0.496,
+            "recall@1000": 0.5855130784708249,
+            "precisao@1000": 0.291
+          },
+          "2022-09-08": {
+            "n": 482773,
+            "positivos": 539,
+            "recall@50": 0.09276437847866419,
+            "precisao@50": 1.0,
+            "recall@100": 0.17439703153988867,
+            "precisao@100": 0.94,
+            "recall@500": 0.47866419294990725,
+            "precisao@500": 0.516,
+            "recall@1000": 0.5862708719851577,
+            "precisao@1000": 0.316
+          }
+        }
+      },
+      "no_limiar_max_f1_sem_continuacao": {
+        "n": 965104,
+        "positivos": 616,
+        "prevalencia": 0.0006382731809214344,
+        "limiar": 0.09017082697922733,
+        "verdadeiros_positivos": 150,
+        "falsos_positivos": 250,
+        "falsos_negativos": 466,
+        "precisao": 0.375,
+        "recall": 0.2435064935064935,
+        "f1": 0.29527559055118113,
+        "falsos_alertas_por_10k": 2.590394403090237,
+        "average_precision": 0.22804362531770234
+      },
+      "no_limiar_distribuido": {
+        "n": 965524,
+        "positivos": 1036,
+        "prevalencia": 0.0010729924890525767,
+        "limiar": 0.09098389273779739,
+        "verdadeiros_positivos": 443,
+        "falsos_positivos": 241,
+        "falsos_negativos": 593,
+        "precisao": 0.6476608187134503,
+        "recall": 0.4276061776061776,
+        "f1": 0.5151162790697675,
+        "falsos_alertas_por_10k": 2.4960539561937356,
+        "average_precision": 0.4982851802209849
+      },
+      "recall_por_grupo": {
+        "formato": {
+          "ACH": {
+            "n": 890,
+            "detectados": 449,
+            "recall": 0.5044943820224719
+          },
+          "Bitcoin": {
+            "n": 12,
+            "detectados": 0,
+            "recall": 0.0
+          },
+          "Cash": {
+            "n": 25,
+            "detectados": 0,
+            "recall": 0.0
+          },
+          "Cheque": {
+            "n": 59,
+            "detectados": 0,
+            "recall": 0.0
+          },
+          "Credit Card": {
+            "n": 50,
+            "detectados": 0,
+            "recall": 0.0
+          }
+        },
+        "tipologia": {
+          "BIPARTITE": {
+            "n": 49,
+            "detectados": 30,
+            "recall": 0.6122448979591837
+          },
+          "CYCLE": {
+            "n": 66,
+            "detectados": 39,
+            "recall": 0.5909090909090909
+          },
+          "FAN-IN": {
+            "n": 60,
+            "detectados": 42,
+            "recall": 0.7
+          },
+          "FAN-OUT": {
+            "n": 64,
+            "detectados": 42,
+            "recall": 0.65625
+          },
+          "GATHER-SCATTER": {
+            "n": 96,
+            "detectados": 62,
+            "recall": 0.6458333333333334
+          },
+          "RANDOM": {
+            "n": 38,
+            "detectados": 21,
+            "recall": 0.5526315789473685
+          },
+          "SCATTER-GATHER": {
+            "n": 134,
+            "detectados": 107,
+            "recall": 0.7985074626865671
+          },
+          "STACK": {
+            "n": 150,
+            "detectados": 96,
+            "recall": 0.64
+          },
+          "sem_padrao": {
+            "n": 379,
+            "detectados": 10,
+            "recall": 0.026385224274406333
+          }
+        },
+        "inicio_da_tentativa": {
+          "iniciada_na_validacao": {
+            "n": 237,
+            "detectados": 140,
+            "recall": 0.5907172995780591
+          },
+          "iniciada_no_treino": {
+            "n": 420,
+            "detectados": 299,
+            "recall": 0.7119047619047619
+          },
+          "sem_padrao": {
+            "n": 379,
+            "detectados": 10,
+            "recall": 0.026385224274406333
+          }
+        }
+      },
+      "ap_validacao_ic95": {
+        "p2_5": 0.45546042827541167,
+        "mediana": 0.4961788178361106,
+        "p97_5": 0.5307611776171365
+      }
+    },
+    "semente_7": {
+      "ap_sem_continuacao": 0.2118039505435104,
+      "ap_validacao": 0.4805882817252794,
+      "limiar_max_f1": {
+        "limiar": 0.08555531038008966,
+        "f1": 0.5050829320492242,
+        "precisao": 0.5666266506602641,
+        "recall": 0.4555984555984556
+      },
+      "no_limiar_max_f1": {
+        "n": 965524,
+        "positivos": 1036,
+        "prevalencia": 0.0010729924890525767,
+        "limiar": 0.08555531038008966,
+        "verdadeiros_positivos": 472,
+        "falsos_positivos": 361,
+        "falsos_negativos": 564,
+        "precisao": 0.5666266506602641,
+        "recall": 0.4555984555984556,
+        "f1": 0.5050829320492242,
+        "falsos_alertas_por_10k": 3.738902399111778,
+        "average_precision": 0.4805882817252794,
+        "por_dia_topk": {
+          "2022-09-07": {
+            "n": 482751,
+            "positivos": 497,
+            "recall@50": 0.1006036217303823,
+            "precisao@50": 1.0,
+            "recall@100": 0.18712273641851107,
+            "precisao@100": 0.93,
+            "recall@500": 0.5010060362173038,
+            "precisao@500": 0.498,
+            "recall@1000": 0.5774647887323944,
+            "precisao@1000": 0.287
+          },
+          "2022-09-08": {
+            "n": 482773,
+            "positivos": 539,
+            "recall@50": 0.09276437847866419,
+            "precisao@50": 1.0,
+            "recall@100": 0.17068645640074212,
+            "precisao@100": 0.92,
+            "recall@500": 0.4601113172541744,
+            "precisao@500": 0.496,
+            "recall@1000": 0.5825602968460112,
+            "precisao@1000": 0.314
+          }
+        }
+      },
+      "no_limiar_max_f1_sem_continuacao": {
+        "n": 965104,
+        "positivos": 616,
+        "prevalencia": 0.0006382731809214344,
+        "limiar": 0.08555531038008966,
+        "verdadeiros_positivos": 163,
+        "falsos_positivos": 361,
+        "falsos_negativos": 453,
+        "precisao": 0.3110687022900763,
+        "recall": 0.26461038961038963,
+        "f1": 0.28596491228070176,
+        "falsos_alertas_por_10k": 3.7405295180623024,
+        "average_precision": 0.2118039505435104
+      },
+      "no_limiar_distribuido": {
+        "n": 965524,
+        "positivos": 1036,
+        "prevalencia": 0.0010729924890525767,
+        "limiar": 0.09098389273779739,
+        "verdadeiros_positivos": 447,
+        "falsos_positivos": 303,
+        "falsos_negativos": 589,
+        "precisao": 0.596,
+        "recall": 0.4314671814671815,
+        "f1": 0.5005599104143338,
+        "falsos_alertas_por_10k": 3.1381923183680573,
+        "average_precision": 0.4805882817252794
+      },
+      "recall_por_grupo": {
+        "formato": {
+          "ACH": {
+            "n": 890,
+            "detectados": 472,
+            "recall": 0.5303370786516854
+          },
+          "Bitcoin": {
+            "n": 12,
+            "detectados": 0,
+            "recall": 0.0
+          },
+          "Cash": {
+            "n": 25,
+            "detectados": 0,
+            "recall": 0.0
+          },
+          "Cheque": {
+            "n": 59,
+            "detectados": 0,
+            "recall": 0.0
+          },
+          "Credit Card": {
+            "n": 50,
+            "detectados": 0,
+            "recall": 0.0
+          }
+        },
+        "tipologia": {
+          "BIPARTITE": {
+            "n": 49,
+            "detectados": 36,
+            "recall": 0.7346938775510204
+          },
+          "CYCLE": {
+            "n": 66,
+            "detectados": 42,
+            "recall": 0.6363636363636364
+          },
+          "FAN-IN": {
+            "n": 60,
+            "detectados": 45,
+            "recall": 0.75
+          },
+          "FAN-OUT": {
+            "n": 64,
+            "detectados": 46,
+            "recall": 0.71875
+          },
+          "GATHER-SCATTER": {
+            "n": 96,
+            "detectados": 62,
+            "recall": 0.6458333333333334
+          },
+          "RANDOM": {
+            "n": 38,
+            "detectados": 24,
+            "recall": 0.631578947368421
+          },
+          "SCATTER-GATHER": {
+            "n": 134,
+            "detectados": 108,
+            "recall": 0.8059701492537313
+          },
+          "STACK": {
+            "n": 150,
+            "detectados": 95,
+            "recall": 0.6333333333333333
+          },
+          "sem_padrao": {
+            "n": 379,
+            "detectados": 14,
+            "recall": 0.036939313984168866
+          }
+        },
+        "inicio_da_tentativa": {
+          "iniciada_na_validacao": {
+            "n": 237,
+            "detectados": 149,
+            "recall": 0.6286919831223629
+          },
+          "iniciada_no_treino": {
+            "n": 420,
+            "detectados": 309,
+            "recall": 0.7357142857142858
+          },
+          "sem_padrao": {
+            "n": 379,
+            "detectados": 14,
+            "recall": 0.036939313984168866
+          }
+        }
+      },
+      "ap_validacao_ic95": {
+        "p2_5": 0.43634481244153445,
+        "mediana": 0.47947825962461854,
+        "p97_5": 0.5121730147266662
+      }
+    },
+    "semente_1234": {
+      "ap_sem_continuacao": 0.21167914458900927,
+      "ap_validacao": 0.47188561285022385,
+      "limiar_max_f1": {
+        "limiar": 0.09596072506362194,
+        "f1": 0.4982164090368609,
+        "precisao": 0.6486068111455109,
+        "recall": 0.40444015444015446
+      },
+      "no_limiar_max_f1": {
+        "n": 965524,
+        "positivos": 1036,
+        "prevalencia": 0.0010729924890525767,
+        "limiar": 0.09596072506362194,
+        "verdadeiros_positivos": 419,
+        "falsos_positivos": 227,
+        "falsos_negativos": 617,
+        "precisao": 0.6486068111455109,
+        "recall": 0.40444015444015446,
+        "f1": 0.4982164090368609,
+        "falsos_alertas_por_10k": 2.35105497118663,
+        "average_precision": 0.47188561285022385,
+        "por_dia_topk": {
+          "2022-09-07": {
+            "n": 482751,
+            "positivos": 497,
+            "recall@50": 0.096579476861167,
+            "precisao@50": 0.96,
+            "recall@100": 0.18712273641851107,
+            "precisao@100": 0.93,
+            "recall@500": 0.4869215291750503,
+            "precisao@500": 0.484,
+            "recall@1000": 0.5754527162977867,
+            "precisao@1000": 0.286
+          },
+          "2022-09-08": {
+            "n": 482773,
+            "positivos": 539,
+            "recall@50": 0.09276437847866419,
+            "precisao@50": 1.0,
+            "recall@100": 0.17625231910946196,
+            "precisao@100": 0.95,
+            "recall@500": 0.45640074211502785,
+            "precisao@500": 0.492,
+            "recall@1000": 0.5584415584415584,
+            "precisao@1000": 0.301
+          }
+        }
+      },
+      "no_limiar_max_f1_sem_continuacao": {
+        "n": 965104,
+        "positivos": 616,
+        "prevalencia": 0.0006382731809214344,
+        "limiar": 0.09596072506362194,
+        "verdadeiros_positivos": 140,
+        "falsos_positivos": 227,
+        "falsos_negativos": 476,
+        "precisao": 0.3814713896457766,
+        "recall": 0.22727272727272727,
+        "f1": 0.2848423194303154,
+        "falsos_alertas_por_10k": 2.3520781180059354,
+        "average_precision": 0.21167914458900927
+      },
+      "no_limiar_distribuido": {
+        "n": 965524,
+        "positivos": 1036,
+        "prevalencia": 0.0010729924890525767,
+        "limiar": 0.09098389273779739,
+        "verdadeiros_positivos": 432,
+        "falsos_positivos": 288,
+        "falsos_negativos": 604,
+        "precisao": 0.6,
+        "recall": 0.416988416988417,
+        "f1": 0.49202733485193617,
+        "falsos_alertas_por_10k": 2.9828362630033016,
+        "average_precision": 0.47188561285022385
+      },
+      "recall_por_grupo": {
+        "formato": {
+          "ACH": {
+            "n": 890,
+            "detectados": 419,
+            "recall": 0.4707865168539326
+          },
+          "Bitcoin": {
+            "n": 12,
+            "detectados": 0,
+            "recall": 0.0
+          },
+          "Cash": {
+            "n": 25,
+            "detectados": 0,
+            "recall": 0.0
+          },
+          "Cheque": {
+            "n": 59,
+            "detectados": 0,
+            "recall": 0.0
+          },
+          "Credit Card": {
+            "n": 50,
+            "detectados": 0,
+            "recall": 0.0
+          }
+        },
+        "tipologia": {
+          "BIPARTITE": {
+            "n": 49,
+            "detectados": 32,
+            "recall": 0.6530612244897959
+          },
+          "CYCLE": {
+            "n": 66,
+            "detectados": 36,
+            "recall": 0.5454545454545454
+          },
+          "FAN-IN": {
+            "n": 60,
+            "detectados": 38,
+            "recall": 0.6333333333333333
+          },
+          "FAN-OUT": {
+            "n": 64,
+            "detectados": 37,
+            "recall": 0.578125
+          },
+          "GATHER-SCATTER": {
+            "n": 96,
+            "detectados": 56,
+            "recall": 0.5833333333333334
+          },
+          "RANDOM": {
+            "n": 38,
+            "detectados": 22,
+            "recall": 0.5789473684210527
+          },
+          "SCATTER-GATHER": {
+            "n": 134,
+            "detectados": 101,
+            "recall": 0.753731343283582
+          },
+          "STACK": {
+            "n": 150,
+            "detectados": 85,
+            "recall": 0.5666666666666667
+          },
+          "sem_padrao": {
+            "n": 379,
+            "detectados": 12,
+            "recall": 0.0316622691292876
+          }
+        },
+        "inicio_da_tentativa": {
+          "iniciada_na_validacao": {
+            "n": 237,
+            "detectados": 128,
+            "recall": 0.540084388185654
+          },
+          "iniciada_no_treino": {
+            "n": 420,
+            "detectados": 279,
+            "recall": 0.6642857142857143
+          },
+          "sem_padrao": {
+            "n": 379,
+            "detectados": 12,
+            "recall": 0.0316622691292876
+          }
+        }
+      },
+      "ap_validacao_ic95": {
+        "p2_5": 0.4281691091956148,
+        "mediana": 0.471075388834434,
+        "p97_5": 0.5068204346266852
+      }
+    },
+    "semente_2026": {
+      "ap_sem_continuacao": 0.21472317588776416,
+      "ap_validacao": 0.4914435531173636,
+      "limiar_max_f1": {
+        "limiar": 0.0776937907803196,
+        "f1": 0.5177498634625887,
+        "precisao": 0.5962264150943396,
+        "recall": 0.4575289575289575
+      },
+      "no_limiar_max_f1": {
+        "n": 965524,
+        "positivos": 1036,
+        "prevalencia": 0.0010729924890525767,
+        "limiar": 0.0776937907803196,
+        "verdadeiros_positivos": 474,
+        "falsos_positivos": 321,
+        "falsos_negativos": 562,
+        "precisao": 0.5962264150943396,
+        "recall": 0.4575289575289575,
+        "f1": 0.5177498634625887,
+        "falsos_alertas_por_10k": 3.3246195848057636,
+        "average_precision": 0.4914435531173636,
+        "por_dia_topk": {
+          "2022-09-07": {
+            "n": 482751,
+            "positivos": 497,
+            "recall@50": 0.09859154929577464,
+            "precisao@50": 0.98,
+            "recall@100": 0.193158953722334,
+            "precisao@100": 0.96,
+            "recall@500": 0.5110663983903421,
+            "precisao@500": 0.508,
+            "recall@1000": 0.5835010060362174,
+            "precisao@1000": 0.29
+          },
+          "2022-09-08": {
+            "n": 482773,
+            "positivos": 539,
+            "recall@50": 0.09090909090909091,
+            "precisao@50": 0.98,
+            "recall@100": 0.17810760667903525,
+            "precisao@100": 0.96,
+            "recall@500": 0.4935064935064935,
+            "precisao@500": 0.532,
+            "recall@1000": 0.5844155844155844,
+            "precisao@1000": 0.315
+          }
+        }
+      },
+      "no_limiar_max_f1_sem_continuacao": {
+        "n": 965104,
+        "positivos": 616,
+        "prevalencia": 0.0006382731809214344,
+        "limiar": 0.0776937907803196,
+        "verdadeiros_positivos": 163,
+        "falsos_positivos": 321,
+        "falsos_negativos": 453,
+        "precisao": 0.3367768595041322,
+        "recall": 0.26461038961038963,
+        "f1": 0.2963636363636364,
+        "falsos_alertas_por_10k": 3.326066413567864,
+        "average_precision": 0.21472317588776416
+      },
+      "no_limiar_distribuido": {
+        "n": 965524,
+        "positivos": 1036,
+        "prevalencia": 0.0010729924890525767,
+        "limiar": 0.09098389273779739,
+        "verdadeiros_positivos": 405,
+        "falsos_positivos": 171,
+        "falsos_negativos": 631,
+        "precisao": 0.703125,
+        "recall": 0.3909266409266409,
+        "f1": 0.5024813895781638,
+        "falsos_alertas_por_10k": 1.7710590311582106,
+        "average_precision": 0.4914435531173636
+      },
+      "recall_por_grupo": {
+        "formato": {
+          "ACH": {
+            "n": 890,
+            "detectados": 474,
+            "recall": 0.5325842696629214
+          },
+          "Bitcoin": {
+            "n": 12,
+            "detectados": 0,
+            "recall": 0.0
+          },
+          "Cash": {
+            "n": 25,
+            "detectados": 0,
+            "recall": 0.0
+          },
+          "Cheque": {
+            "n": 59,
+            "detectados": 0,
+            "recall": 0.0
+          },
+          "Credit Card": {
+            "n": 50,
+            "detectados": 0,
+            "recall": 0.0
+          }
+        },
+        "tipologia": {
+          "BIPARTITE": {
+            "n": 49,
+            "detectados": 38,
+            "recall": 0.7755102040816326
+          },
+          "CYCLE": {
+            "n": 66,
+            "detectados": 39,
+            "recall": 0.5909090909090909
+          },
+          "FAN-IN": {
+            "n": 60,
+            "detectados": 48,
+            "recall": 0.8
+          },
+          "FAN-OUT": {
+            "n": 64,
+            "detectados": 43,
+            "recall": 0.671875
+          },
+          "GATHER-SCATTER": {
+            "n": 96,
+            "detectados": 66,
+            "recall": 0.6875
+          },
+          "RANDOM": {
+            "n": 38,
+            "detectados": 23,
+            "recall": 0.6052631578947368
+          },
+          "SCATTER-GATHER": {
+            "n": 134,
+            "detectados": 109,
+            "recall": 0.8134328358208955
+          },
+          "STACK": {
+            "n": 150,
+            "detectados": 95,
+            "recall": 0.6333333333333333
+          },
+          "sem_padrao": {
+            "n": 379,
+            "detectados": 13,
+            "recall": 0.03430079155672823
+          }
+        },
+        "inicio_da_tentativa": {
+          "iniciada_na_validacao": {
+            "n": 237,
+            "detectados": 150,
+            "recall": 0.6329113924050633
+          },
+          "iniciada_no_treino": {
+            "n": 420,
+            "detectados": 311,
+            "recall": 0.7404761904761905
+          },
+          "sem_padrao": {
+            "n": 379,
+            "detectados": 13,
+            "recall": 0.03430079155672823
+          }
+        }
+      },
+      "ap_validacao_ic95": {
+        "p2_5": 0.4484183629815354,
+        "mediana": 0.48869845770656484,
+        "p97_5": 0.5256307323537225
+      }
+    },
+    "semente_31415": {
+      "ap_sem_continuacao": 0.22369754688809518,
+      "ap_validacao": 0.4918055061045804,
+      "limiar_max_f1": {
+        "limiar": 0.09088105486960531,
+        "f1": 0.5191977077363896,
+        "precisao": 0.6389280677009873,
+        "recall": 0.4372586872586873
+      },
+      "no_limiar_max_f1": {
+        "n": 965524,
+        "positivos": 1036,
+        "prevalencia": 0.0010729924890525767,
+        "limiar": 0.09088105486960531,
+        "verdadeiros_positivos": 453,
+        "falsos_positivos": 256,
+        "falsos_negativos": 583,
+        "precisao": 0.6389280677009873,
+        "recall": 0.4372586872586873,
+        "f1": 0.5191977077363896,
+        "falsos_alertas_por_10k": 2.6514100115584904,
+        "average_precision": 0.4918055061045804,
+        "por_dia_topk": {
+          "2022-09-07": {
+            "n": 482751,
+            "positivos": 497,
+            "recall@50": 0.096579476861167,
+            "precisao@50": 0.96,
+            "recall@100": 0.1851106639839034,
+            "precisao@100": 0.92,
+            "recall@500": 0.5090543259557344,
+            "precisao@500": 0.506,
+            "recall@1000": 0.5814889336016097,
+            "precisao@1000": 0.289
+          },
+          "2022-09-08": {
+            "n": 482773,
+            "positivos": 539,
+            "recall@50": 0.09276437847866419,
+            "precisao@50": 1.0,
+            "recall@100": 0.17810760667903525,
+            "precisao@100": 0.96,
+            "recall@500": 0.46938775510204084,
+            "precisao@500": 0.506,
+            "recall@1000": 0.5807050092764379,
+            "precisao@1000": 0.313
+          }
+        }
+      },
+      "no_limiar_max_f1_sem_continuacao": {
+        "n": 965104,
+        "positivos": 616,
+        "prevalencia": 0.0006382731809214344,
+        "limiar": 0.09088105486960531,
+        "verdadeiros_positivos": 153,
+        "falsos_positivos": 256,
+        "falsos_negativos": 463,
+        "precisao": 0.3740831295843521,
+        "recall": 0.2483766233766234,
+        "f1": 0.2985365853658537,
+        "falsos_alertas_por_10k": 2.6525638687644024,
+        "average_precision": 0.22369754688809518
+      },
+      "no_limiar_distribuido": {
+        "n": 965524,
+        "positivos": 1036,
+        "prevalencia": 0.0010729924890525767,
+        "limiar": 0.09098389273779739,
+        "verdadeiros_positivos": 450,
+        "falsos_positivos": 255,
+        "falsos_negativos": 586,
+        "precisao": 0.6382978723404256,
+        "recall": 0.4343629343629344,
+        "f1": 0.5169442848937392,
+        "falsos_alertas_por_10k": 2.64105294120084,
+        "average_precision": 0.4918055061045804
+      },
+      "recall_por_grupo": {
+        "formato": {
+          "ACH": {
+            "n": 890,
+            "detectados": 453,
+            "recall": 0.5089887640449439
+          },
+          "Bitcoin": {
+            "n": 12,
+            "detectados": 0,
+            "recall": 0.0
+          },
+          "Cash": {
+            "n": 25,
+            "detectados": 0,
+            "recall": 0.0
+          },
+          "Cheque": {
+            "n": 59,
+            "detectados": 0,
+            "recall": 0.0
+          },
+          "Credit Card": {
+            "n": 50,
+            "detectados": 0,
+            "recall": 0.0
+          }
+        },
+        "tipologia": {
+          "BIPARTITE": {
+            "n": 49,
+            "detectados": 32,
+            "recall": 0.6530612244897959
+          },
+          "CYCLE": {
+            "n": 66,
+            "detectados": 40,
+            "recall": 0.6060606060606061
+          },
+          "FAN-IN": {
+            "n": 60,
+            "detectados": 44,
+            "recall": 0.7333333333333333
+          },
+          "FAN-OUT": {
+            "n": 64,
+            "detectados": 41,
+            "recall": 0.640625
+          },
+          "GATHER-SCATTER": {
+            "n": 96,
+            "detectados": 62,
+            "recall": 0.6458333333333334
+          },
+          "RANDOM": {
+            "n": 38,
+            "detectados": 22,
+            "recall": 0.5789473684210527
+          },
+          "SCATTER-GATHER": {
+            "n": 134,
+            "detectados": 106,
+            "recall": 0.7910447761194029
+          },
+          "STACK": {
+            "n": 150,
+            "detectados": 94,
+            "recall": 0.6266666666666667
+          },
+          "sem_padrao": {
+            "n": 379,
+            "detectados": 12,
+            "recall": 0.0316622691292876
+          }
+        },
+        "inicio_da_tentativa": {
+          "iniciada_na_validacao": {
+            "n": 237,
+            "detectados": 141,
+            "recall": 0.5949367088607594
+          },
+          "iniciada_no_treino": {
+            "n": 420,
+            "detectados": 300,
+            "recall": 0.7142857142857143
+          },
+          "sem_padrao": {
+            "n": 379,
+            "detectados": 12,
+            "recall": 0.0316622691292876
+          }
+        }
+      },
+      "ap_validacao_ic95": {
+        "p2_5": 0.4502936199901818,
+        "mediana": 0.49063723269851545,
+        "p97_5": 0.5246436586924224
+      }
+    }
+  },
+  "variacao_entre_sementes": {
+    "ap_sem_continuacao": {
+      "media": 0.21798948864521622,
+      "minimo": 0.21167914458900927,
+      "maximo": 0.22804362531770234,
+      "amplitude": 0.016364480728693065,
+      "desvio_padrao": 0.007456837732544266
+    },
+    "ap_validacao": {
+      "media": 0.4868016268036864,
+      "minimo": 0.47188561285022385,
+      "maximo": 0.4982851802209849,
+      "amplitude": 0.026399567370761046,
+      "desvio_padrao": 0.01048274077198714
+    },
+    "limiar_max_f1": {
+      "media": 0.08805234161457276,
+      "minimo": 0.0776937907803196,
+      "maximo": 0.09596072506362194,
+      "amplitude": 0.01826693428330234,
+      "desvio_padrao": 0.006865982596621522
+    },
+    "f1_max": {
+      "media": 0.5115652326011049,
+      "minimo": 0.4982164090368609,
+      "maximo": 0.5191977077363896,
+      "amplitude": 0.02098129869952875,
+      "desvio_padrao": 0.009392604278336908
+    },
+    "precisao_no_limiar_max_f1": {
+      "media": 0.6185468306941831,
+      "minimo": 0.5666266506602641,
+      "maximo": 0.6486068111455109,
+      "amplitude": 0.08198016048524681,
+      "desvio_padrao": 0.03563465201006154
+    },
+    "recall_no_limiar_max_f1": {
+      "media": 0.4376447876447876,
+      "minimo": 0.40444015444015446,
+      "maximo": 0.4575289575289575,
+      "amplitude": 0.05308880308880304,
+      "desvio_padrao": 0.0214385694440023
+    },
+    "alertas_no_limiar_max_f1": {
+      "media": 736.4,
+      "minimo": 646.0,
+      "maximo": 833.0,
+      "amplitude": 187.0,
+      "desvio_padrao": 75.9723633961719
+    },
+    "precisao_no_limiar_distribuido": {
+      "media": 0.6370167382107752,
+      "minimo": 0.596,
+      "maximo": 0.703125,
+      "amplitude": 0.10712500000000003,
+      "desvio_padrao": 0.04341040126632843
+    },
+    "recall_no_limiar_distribuido": {
+      "media": 0.42027027027027025,
+      "minimo": 0.3909266409266409,
+      "maximo": 0.4343629343629344,
+      "amplitude": 0.04343629343629346,
+      "desvio_padrao": 0.01767490227724835
+    },
+    "alertas_no_limiar_distribuido": {
+      "media": 687.0,
+      "minimo": 576.0,
+      "maximo": 750.0,
+      "amplitude": 174.0,
+      "desvio_padrao": 66.5432190384565
+    }
+  },
+  "diferenca_pareada_ap": {
+    "media_das_sementes_menos_distribuido": {
+      "p2_5": -0.01710091106613893,
+      "mediana": -0.012390263620612851,
+      "p97_5": -0.00820593008864193
+    }
+  },
+  "leitura": {
+    "distribuido_dentro_do_intervalo_das_sementes": false
+  },
+  "tempos": {
+    "leitura_s": 5.9,
+    "atributos_s": 19.3,
+    "bootstrap_s": 120.8,
+    "total_s": 361.7
+  }
+}

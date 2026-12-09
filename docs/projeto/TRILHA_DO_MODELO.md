@@ -4,6 +4,15 @@ Plano para refazer o treino e a avaliação do modelo de lavagem com um protocol
 para aproximar o NodeWatch do que um banco vê de verdade. Junta numa lista só os problemas que hoje estão espalhados
 em vários relatórios, diz o efeito de cada um e propõe etapas em ordem, cada uma com critério de pronto.
 
+**Nota de 08/12/2026: M0 feita e M7 começada.** A M0 rodou no mesmo dia, como registrada
+([relatório](../../pesquisa/trilha_modelo/M0_RELATORIO.md)). Só pela semente do treino, a AP de validação vai de
+0,472 a 0,498, e sem a continuação de tentativas, de 0,212 a 0,228. O modelo distribuído (0,499) é o topo dessa
+faixa. Daqui em diante, um candidato só conta como melhor se ganhar mais de 0,026 na AP de validação ou mais de 0,016
+na AP sem continuação. A separação por tentativa ficou no script da M0, e não em `src/treino/`: isso passa para a M1.
+A M7 começou com o [gerador brasileiro](../../pesquisa/gerador_brasil/README.md), versão 0.1.0. Os arquivos dele
+passam pelo painel, e o modelo distribuído não se transfere para eles. A próxima etapa é a M1. O texto abaixo é o da
+versão 1.0.
+
 **Versão 1.0, de 08/12/2026. Situação: proposta.** Nenhuma etapa começou, e o modelo distribuído continua sendo
 `lavagem-20261102T083253Z`. Uma etapa de classe C só começa depois de uma decisão registrada em
 [`docs/decisoes/`](../decisoes/README.md) ([ESCOPO](ESCOPO_E_DIRETRIZES.md), seção 4.1). Revise esta trilha no fim
@@ -107,6 +116,7 @@ Atualize esta tabela a cada consulta com rótulo, antes de ler o resultado.
 | 09/11/2026 | HI-Large, 01 a 23/08/2022 | Pesquisa S+L, rodadas 1 a 3 | Pesquisa, com plano e emendas registrados | [RELATORIO_HI_LARGE](../../pesquisa/hi_large/RELATORIO_HI_LARGE.md) |
 | 09/11/2026 | HI-Small, 09 e 10/09/2022 | Modelos da pesquisa S+L | Descrever | [RELATORIO_HI_LARGE](../../pesquisa/hi_large/RELATORIO_HI_LARGE.md), seções 5.4 e 6.4 |
 | 15/11/2026 | LI-Small, inteiro | Modelo distribuído, no painel | Descrever | [Sprint 3](../academico/linguagens_formais_e_automatos/Grupo1_Sprint3.md) |
+| 08/12/2026 | HI-Small, 07 e 08/09/2022 (validação) | M0: 5 sementes e o modelo distribuído | Medir a referência e a variação | [M0_RELATORIO](../../pesquisa/trilha_modelo/M0_RELATORIO.md) |
 
 ## 4. Etapas
 
