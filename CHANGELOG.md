@@ -166,6 +166,10 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
   resultado e [relatório](pesquisa/trilha_modelo/BR0_RELATORIO.md). AP sem continuação de 0,556, com amplitude de
   0,035 entre sementes; o modelo do IBM fica em 0,035 nos mesmos dados. As transferências isoladas do gerador ficaram
   fáceis demais, e a correção fica para uma versão 0.3.0.
+- Segunda rodada da BR0, no gerador 0.3.0, com registro antes e
+  [relatório](pesquisa/trilha_modelo/BR0_03_RELATORIO.md). A referência do cenário brasileiro passa a ser 0,419
+  (amplitude de 0,056), e as transferências isoladas ficaram difíceis (recall de 0,003 a 0,006), como os positivos
+  sem padrão do IBM. Pela regra registrada, a decisão do R40 pode ser escrita.
 
 ### Regras e decisões
 - [Decisão 0003](docs/decisoes/0003-protocolo-de-treino-e-avaliacao.md), de 09/12/2026: a RN-M08 e a RN-M09 foram

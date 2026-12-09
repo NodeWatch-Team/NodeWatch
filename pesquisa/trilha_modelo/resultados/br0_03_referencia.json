@@ -1,0 +1,1696 @@
+{
+  "estudo": "br0_referencia, segunda rodada (gerador 0.3.0)",
+  "registro": "pesquisa/trilha_modelo/BR0_03_REGISTRO.md",
+  "registro_sha256": "90abde26c02214afa9041b5ad1669cfa3aa4b5d5e2100573a257c980a0b6beee",
+  "commit": "a989f57348520f45214378bf238c317d7d4f8856",
+  "inicio_utc": "2026-12-09T17:55:31Z",
+  "ambiente": {
+    "python": "3.15.2",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "sistema": "Windows-11-10.0.26300-SP0"
+  },
+  "configuracao": {
+    "familia": "random_forest",
+    "params": {
+      "n_estimators": 100,
+      "min_samples_leaf": 50,
+      "max_samples": 0.5
+    },
+    "sementes": [
+      42,
+      7,
+      1234,
+      2026,
+      31415
+    ],
+    "fracao_negativos_treino": 0.2,
+    "parametros_mundo": {
+      "dias": 56,
+      "tentativas": 80
+    },
+    "versao_gerador": "0.3.0"
+  },
+  "colunas_g2": [
+    "log_valor_usd",
+    "sem_taxa_cambio",
+    "moeda_diferente",
+    "mesmo_banco",
+    "auto_transferencia",
+    "n_env_origem_6h",
+    "n_env_origem_24h",
+    "soma_env_origem_usd_24h",
+    "n_env_origem_72h",
+    "n_env_origem_total",
+    "z_valor_origem",
+    "min_desde_env_origem",
+    "n_env_destino_24h",
+    "n_rec_origem_24h",
+    "soma_rec_origem_usd_24h",
+    "razao_saida_entrada_24h",
+    "min_desde_rec_origem",
+    "n_rec_destino_24h",
+    "n_rec_destino_72h",
+    "min_desde_rec_destino",
+    "par_novo",
+    "n_par_previas",
+    "dest_distintos_origem",
+    "orig_distintas_destino",
+    "sem_historico_env_origem",
+    "sem_historico_rec_origem",
+    "sem_historico_rec_destino",
+    "formato_cartao",
+    "formato_cripto",
+    "formato_documento_de_pagamento",
+    "formato_especie",
+    "formato_reinvestimento",
+    "formato_transferencia_alto_valor",
+    "formato_transferencia_varejo"
+  ],
+  "cambio": {
+    "real_para_dolar": 0.1770961410756421
+  },
+  "conjuntos": {
+    "mundo301": {
+      "contagens": {
+        "semente": 301,
+        "versao_gerador": "0.3.0",
+        "parametros": {
+          "clientes": 4000,
+          "fracao_pj": 0.15,
+          "bancos": 8,
+          "inicio": "2025-06-02",
+          "dias": 56,
+          "tentativas": 80,
+          "valor_referencia_especie": 10000.0,
+          "fracao_nao_descoberta": 0.25,
+          "fracao_isolada": 0.3,
+          "semente": 301
+        },
+        "linhas": 254187,
+        "treino": [
+          158123,
+          1543
+        ],
+        "avaliacao": [
+          96064,
+          1388
+        ],
+        "sha256_transacoes": "6b98647d3f999547b2027db5ee5d7a862b879ab782706d8c7a51dc24523e0747"
+      },
+      "avaliacao": {
+        "linhas": 96064,
+        "positivos": 1388,
+        "positivos_de_continuacao": 282,
+        "positivos_isolados": 332
+      }
+    },
+    "mundo302": {
+      "contagens": {
+        "semente": 302,
+        "versao_gerador": "0.3.0",
+        "parametros": {
+          "clientes": 4000,
+          "fracao_pj": 0.15,
+          "bancos": 8,
+          "inicio": "2025-06-02",
+          "dias": 56,
+          "tentativas": 80,
+          "valor_referencia_especie": 10000.0,
+          "fracao_nao_descoberta": 0.25,
+          "fracao_isolada": 0.3,
+          "semente": 302
+        },
+        "linhas": 256416,
+        "treino": [
+          159720,
+          1801
+        ],
+        "avaliacao": [
+          96696,
+          1155
+        ],
+        "sha256_transacoes": "a3de6f46f1bb8eb8fa6256d90b1ee27f9e4857776490c657a22714aece069292"
+      },
+      "avaliacao": {
+        "linhas": 96696,
+        "positivos": 1155,
+        "positivos_de_continuacao": 123,
+        "positivos_isolados": 342
+      }
+    }
+  },
+  "hi_small": {
+    "linhas_arquivo": 5078345,
+    "treino": [
+      3248921,
+      2530
+    ],
+    "validacao": [
+      965524,
+      1036
+    ],
+    "fora_do_periodo": 0
+  },
+  "medidas": {
+    "BR-G2": {
+      "42": {
+        "mundo301": {
+          "ap_sem_continuacao": 0.42944882270734464,
+          "ap": 0.498554606508278,
+          "limiar": 0.13511629877349937,
+          "no_limiar": {
+            "n": 96064,
+            "positivos": 1388,
+            "prevalencia": 0.014448700866089273,
+            "limiar": 0.13511629877349937,
+            "verdadeiros_positivos": 619,
+            "falsos_positivos": 289,
+            "falsos_negativos": 769,
+            "precisao": 0.6817180616740088,
+            "recall": 0.44596541786743515,
+            "f1": 0.539198606271777,
+            "falsos_alertas_por_10k": 30.084110592938043,
+            "average_precision": 0.498554606508278,
+            "topk_media_dos_dias": {
+              "recall@50": 0.47293500670011984,
+              "precisao@50": 0.6171428571428572,
+              "recall@100": 0.6004294578239174,
+              "precisao@100": 0.4014285714285714,
+              "recall@500": 0.7752384125522741,
+              "precisao@500": 0.10419047619047618,
+              "recall@1000": 0.8733515469033541,
+              "precisao@1000": 0.05814285714285715
+            }
+          },
+          "no_limiar_sem_continuacao": {
+            "n": 95782,
+            "positivos": 1106,
+            "prevalencia": 0.011547054770207345,
+            "limiar": 0.13511629877349937,
+            "verdadeiros_positivos": 447,
+            "falsos_positivos": 289,
+            "falsos_negativos": 659,
+            "precisao": 0.6073369565217391,
+            "recall": 0.40415913200723325,
+            "f1": 0.48534201954397393,
+            "falsos_alertas_por_10k": 30.172683802802197,
+            "average_precision": 0.42944882270734464
+          },
+          "recall_por_grupo": {
+            "formato": {
+              "Cartão": {
+                "n": 299,
+                "detectados": 133,
+                "recall": 0.44481605351170567
+              },
+              "Espécie": {
+                "n": 100,
+                "detectados": 75,
+                "recall": 0.75
+              },
+              "PIX": {
+                "n": 866,
+                "detectados": 352,
+                "recall": 0.4064665127020785
+              },
+              "TED": {
+                "n": 123,
+                "detectados": 59,
+                "recall": 0.4796747967479675
+              }
+            },
+            "tipologia": {
+              "camadas_entre_bancos": {
+                "n": 16,
+                "detectados": 15,
+                "recall": 0.9375
+              },
+              "conta_de_passagem": {
+                "n": 106,
+                "detectados": 74,
+                "recall": 0.6981132075471698
+              },
+              "empresa_de_fachada": {
+                "n": 638,
+                "detectados": 344,
+                "recall": 0.5391849529780565
+              },
+              "fracionamento_especie": {
+                "n": 121,
+                "detectados": 94,
+                "recall": 0.7768595041322314
+              },
+              "renda_incompativel": {
+                "n": 95,
+                "detectados": 46,
+                "recall": 0.4842105263157895
+              },
+              "transferencia_isolada": {
+                "n": 332,
+                "detectados": 1,
+                "recall": 0.0030120481927710845
+              },
+              "valores_redondos": {
+                "n": 80,
+                "detectados": 45,
+                "recall": 0.5625
+              }
+            },
+            "inicio_da_tentativa": {
+              "iniciada_na_avaliacao": {
+                "n": 1106,
+                "detectados": 447,
+                "recall": 0.40415913200723325
+              },
+              "iniciada_no_treino": {
+                "n": 282,
+                "detectados": 172,
+                "recall": 0.6099290780141844
+              }
+            }
+          },
+          "ap_sem_continuacao_sem_isoladas": 0.5873211238132943,
+          "ap_so_isoladas": 0.007654788440409146
+        },
+        "mundo302": {
+          "ap_sem_continuacao": 0.43425317997168156,
+          "ap": 0.4736746165467096,
+          "limiar": 0.13511629877349937,
+          "no_limiar": {
+            "n": 96696,
+            "positivos": 1155,
+            "prevalencia": 0.011944651278232812,
+            "limiar": 0.13511629877349937,
+            "verdadeiros_positivos": 504,
+            "falsos_positivos": 274,
+            "falsos_negativos": 651,
+            "precisao": 0.6478149100257069,
+            "recall": 0.43636363636363634,
+            "f1": 0.521469218830833,
+            "falsos_alertas_por_10k": 28.33622900637048,
+            "average_precision": 0.4736746165467096,
+            "topk_media_dos_dias": {
+              "recall@50": 0.45161271152967875,
+              "precisao@50": 0.5171428571428572,
+              "recall@100": 0.5547991541793887,
+              "precisao@100": 0.3242857142857143,
+              "recall@500": 0.7232281076516595,
+              "precisao@500": 0.08314285714285716,
+              "recall@1000": 0.8404165716643384,
+              "precisao@1000": 0.04738095238095238
+            }
+          },
+          "no_limiar_sem_continuacao": {
+            "n": 96573,
+            "positivos": 1032,
+            "prevalencia": 0.010686216644403715,
+            "limiar": 0.13511629877349937,
+            "verdadeiros_positivos": 422,
+            "falsos_positivos": 274,
+            "falsos_negativos": 610,
+            "precisao": 0.6063218390804598,
+            "recall": 0.40891472868217055,
+            "f1": 0.488425925925926,
+            "falsos_alertas_por_10k": 28.372319385335448,
+            "average_precision": 0.43425317997168156
+          },
+          "recall_por_grupo": {
+            "formato": {
+              "Cartão": {
+                "n": 203,
+                "detectados": 101,
+                "recall": 0.4975369458128079
+              },
+              "Espécie": {
+                "n": 54,
+                "detectados": 18,
+                "recall": 0.3333333333333333
+              },
+              "PIX": {
+                "n": 814,
+                "detectados": 338,
+                "recall": 0.4152334152334152
+              },
+              "TED": {
+                "n": 84,
+                "detectados": 47,
+                "recall": 0.5595238095238095
+              }
+            },
+            "tipologia": {
+              "camadas_entre_bancos": {
+                "n": 14,
+                "detectados": 14,
+                "recall": 1.0
+              },
+              "conta_de_passagem": {
+                "n": 183,
+                "detectados": 131,
+                "recall": 0.7158469945355191
+              },
+              "empresa_de_fachada": {
+                "n": 429,
+                "detectados": 257,
+                "recall": 0.5990675990675991
+              },
+              "fracionamento_especie": {
+                "n": 65,
+                "detectados": 27,
+                "recall": 0.4153846153846154
+              },
+              "renda_incompativel": {
+                "n": 50,
+                "detectados": 28,
+                "recall": 0.56
+              },
+              "transferencia_isolada": {
+                "n": 342,
+                "detectados": 0,
+                "recall": 0.0
+              },
+              "valores_redondos": {
+                "n": 72,
+                "detectados": 47,
+                "recall": 0.6527777777777778
+              }
+            },
+            "inicio_da_tentativa": {
+              "iniciada_na_avaliacao": {
+                "n": 1032,
+                "detectados": 422,
+                "recall": 0.40891472868217055
+              },
+              "iniciada_no_treino": {
+                "n": 123,
+                "detectados": 82,
+                "recall": 0.6666666666666666
+              }
+            }
+          },
+          "ap_sem_continuacao_sem_isoladas": 0.6238484559605098,
+          "ap_so_isoladas": 0.007679312157490668
+        }
+      },
+      "7": {
+        "mundo301": {
+          "ap_sem_continuacao": 0.4019520283918448,
+          "ap": 0.46596646424408056,
+          "limiar": 0.1517757525876683,
+          "no_limiar": {
+            "n": 96064,
+            "positivos": 1388,
+            "prevalencia": 0.014448700866089273,
+            "limiar": 0.1517757525876683,
+            "verdadeiros_positivos": 533,
+            "falsos_positivos": 147,
+            "falsos_negativos": 855,
+            "precisao": 0.7838235294117647,
+            "recall": 0.3840057636887608,
+            "f1": 0.5154738878143135,
+            "falsos_alertas_por_10k": 15.302298467688209,
+            "average_precision": 0.46596646424408056,
+            "topk_media_dos_dias": {
+              "recall@50": 0.47793106626632065,
+              "precisao@50": 0.6228571428571429,
+              "recall@100": 0.5883061480092161,
+              "precisao@100": 0.3938095238095239,
+              "recall@500": 0.7697690821471979,
+              "precisao@500": 0.10333333333333333,
+              "recall@1000": 0.8668204232870698,
+              "precisao@1000": 0.057714285714285725
+            }
+          },
+          "no_limiar_sem_continuacao": {
+            "n": 95782,
+            "positivos": 1106,
+            "prevalencia": 0.011547054770207345,
+            "limiar": 0.1517757525876683,
+            "verdadeiros_positivos": 382,
+            "falsos_positivos": 147,
+            "falsos_negativos": 724,
+            "precisao": 0.722117202268431,
+            "recall": 0.3453887884267631,
+            "f1": 0.4672782874617738,
+            "falsos_alertas_por_10k": 15.347351276857864,
+            "average_precision": 0.4019520283918448
+          },
+          "recall_por_grupo": {
+            "formato": {
+              "Cartão": {
+                "n": 299,
+                "detectados": 101,
+                "recall": 0.3377926421404682
+              },
+              "Espécie": {
+                "n": 100,
+                "detectados": 77,
+                "recall": 0.77
+              },
+              "PIX": {
+                "n": 866,
+                "detectados": 299,
+                "recall": 0.34526558891454967
+              },
+              "TED": {
+                "n": 123,
+                "detectados": 56,
+                "recall": 0.45528455284552843
+              }
+            },
+            "tipologia": {
+              "camadas_entre_bancos": {
+                "n": 16,
+                "detectados": 11,
+                "recall": 0.6875
+              },
+              "conta_de_passagem": {
+                "n": 106,
+                "detectados": 70,
+                "recall": 0.660377358490566
+              },
+              "empresa_de_fachada": {
+                "n": 638,
+                "detectados": 283,
+                "recall": 0.44357366771159873
+              },
+              "fracionamento_especie": {
+                "n": 121,
+                "detectados": 97,
+                "recall": 0.8016528925619835
+              },
+              "renda_incompativel": {
+                "n": 95,
+                "detectados": 40,
+                "recall": 0.42105263157894735
+              },
+              "transferencia_isolada": {
+                "n": 332,
+                "detectados": 1,
+                "recall": 0.0030120481927710845
+              },
+              "valores_redondos": {
+                "n": 80,
+                "detectados": 31,
+                "recall": 0.3875
+              }
+            },
+            "inicio_da_tentativa": {
+              "iniciada_na_avaliacao": {
+                "n": 1106,
+                "detectados": 382,
+                "recall": 0.3453887884267631
+              },
+              "iniciada_no_treino": {
+                "n": 282,
+                "detectados": 151,
+                "recall": 0.5354609929078015
+              }
+            }
+          },
+          "ap_sem_continuacao_sem_isoladas": 0.5494545547013628,
+          "ap_so_isoladas": 0.007363468144737524
+        },
+        "mundo302": {
+          "ap_sem_continuacao": 0.4046797060906944,
+          "ap": 0.43455180427969387,
+          "limiar": 0.1517757525876683,
+          "no_limiar": {
+            "n": 96696,
+            "positivos": 1155,
+            "prevalencia": 0.011944651278232812,
+            "limiar": 0.1517757525876683,
+            "verdadeiros_positivos": 403,
+            "falsos_positivos": 144,
+            "falsos_negativos": 752,
+            "precisao": 0.7367458866544789,
+            "recall": 0.3489177489177489,
+            "f1": 0.4735605170387779,
+            "falsos_alertas_por_10k": 14.892032762472077,
+            "average_precision": 0.43455180427969387,
+            "topk_media_dos_dias": {
+              "recall@50": 0.4528164101279715,
+              "precisao@50": 0.519047619047619,
+              "recall@100": 0.5542875765425426,
+              "precisao@100": 0.3238095238095238,
+              "recall@500": 0.7117371864616532,
+              "precisao@500": 0.08257142857142857,
+              "recall@1000": 0.8517348224024339,
+              "precisao@1000": 0.04795238095238095
+            }
+          },
+          "no_limiar_sem_continuacao": {
+            "n": 96573,
+            "positivos": 1032,
+            "prevalencia": 0.010686216644403715,
+            "limiar": 0.1517757525876683,
+            "verdadeiros_positivos": 350,
+            "falsos_positivos": 144,
+            "falsos_negativos": 682,
+            "precisao": 0.708502024291498,
+            "recall": 0.3391472868217054,
+            "f1": 0.4587155963302752,
+            "falsos_alertas_por_10k": 14.910999968935418,
+            "average_precision": 0.4046797060906944
+          },
+          "recall_por_grupo": {
+            "formato": {
+              "Cartão": {
+                "n": 203,
+                "detectados": 64,
+                "recall": 0.31527093596059114
+              },
+              "Espécie": {
+                "n": 54,
+                "detectados": 21,
+                "recall": 0.3888888888888889
+              },
+              "PIX": {
+                "n": 814,
+                "detectados": 277,
+                "recall": 0.3402948402948403
+              },
+              "TED": {
+                "n": 84,
+                "detectados": 41,
+                "recall": 0.4880952380952381
+              }
+            },
+            "tipologia": {
+              "camadas_entre_bancos": {
+                "n": 14,
+                "detectados": 11,
+                "recall": 0.7857142857142857
+              },
+              "conta_de_passagem": {
+                "n": 183,
+                "detectados": 124,
+                "recall": 0.6775956284153005
+              },
+              "empresa_de_fachada": {
+                "n": 429,
+                "detectados": 186,
+                "recall": 0.43356643356643354
+              },
+              "fracionamento_especie": {
+                "n": 65,
+                "detectados": 30,
+                "recall": 0.46153846153846156
+              },
+              "renda_incompativel": {
+                "n": 50,
+                "detectados": 21,
+                "recall": 0.42
+              },
+              "transferencia_isolada": {
+                "n": 342,
+                "detectados": 1,
+                "recall": 0.0029239766081871343
+              },
+              "valores_redondos": {
+                "n": 72,
+                "detectados": 30,
+                "recall": 0.4166666666666667
+              }
+            },
+            "inicio_da_tentativa": {
+              "iniciada_na_avaliacao": {
+                "n": 1032,
+                "detectados": 350,
+                "recall": 0.3391472868217054
+              },
+              "iniciada_no_treino": {
+                "n": 123,
+                "detectados": 53,
+                "recall": 0.43089430894308944
+              }
+            }
+          },
+          "ap_sem_continuacao_sem_isoladas": 0.579126578652998,
+          "ap_so_isoladas": 0.0074167859963699895
+        }
+      },
+      "1234": {
+        "mundo301": {
+          "ap_sem_continuacao": 0.4450678733695093,
+          "ap": 0.5133513922671835,
+          "limiar": 0.11159815379157483,
+          "no_limiar": {
+            "n": 96064,
+            "positivos": 1388,
+            "prevalencia": 0.014448700866089273,
+            "limiar": 0.11159815379157483,
+            "verdadeiros_positivos": 701,
+            "falsos_positivos": 436,
+            "falsos_negativos": 687,
+            "precisao": 0.6165347405452947,
+            "recall": 0.5050432276657061,
+            "f1": 0.5552475247524753,
+            "falsos_alertas_por_10k": 45.38640906062625,
+            "average_precision": 0.5133513922671835,
+            "topk_media_dos_dias": {
+              "recall@50": 0.4758238220562146,
+              "precisao@50": 0.6171428571428571,
+              "recall@100": 0.5941522005571341,
+              "precisao@100": 0.39809523809523817,
+              "recall@500": 0.7709044396172632,
+              "precisao@500": 0.10342857142857144,
+              "recall@1000": 0.8618478691783144,
+              "precisao@1000": 0.05752380952380953
+            }
+          },
+          "no_limiar_sem_continuacao": {
+            "n": 95782,
+            "positivos": 1106,
+            "prevalencia": 0.011547054770207345,
+            "limiar": 0.11159815379157483,
+            "verdadeiros_positivos": 517,
+            "falsos_positivos": 436,
+            "falsos_negativos": 589,
+            "precisao": 0.5424973767051416,
+            "recall": 0.4674502712477396,
+            "f1": 0.5021855269548324,
+            "falsos_alertas_por_10k": 45.52003507966006,
+            "average_precision": 0.4450678733695093
+          },
+          "recall_por_grupo": {
+            "formato": {
+              "Cartão": {
+                "n": 299,
+                "detectados": 152,
+                "recall": 0.5083612040133779
+              },
+              "Espécie": {
+                "n": 100,
+                "detectados": 89,
+                "recall": 0.89
+              },
+              "PIX": {
+                "n": 866,
+                "detectados": 383,
+                "recall": 0.44226327944572746
+              },
+              "TED": {
+                "n": 123,
+                "detectados": 77,
+                "recall": 0.6260162601626016
+              }
+            },
+            "tipologia": {
+              "camadas_entre_bancos": {
+                "n": 16,
+                "detectados": 15,
+                "recall": 0.9375
+              },
+              "conta_de_passagem": {
+                "n": 106,
+                "detectados": 83,
+                "recall": 0.7830188679245284
+              },
+              "empresa_de_fachada": {
+                "n": 638,
+                "detectados": 373,
+                "recall": 0.5846394984326019
+              },
+              "fracionamento_especie": {
+                "n": 121,
+                "detectados": 109,
+                "recall": 0.9008264462809917
+              },
+              "renda_incompativel": {
+                "n": 95,
+                "detectados": 62,
+                "recall": 0.6526315789473685
+              },
+              "transferencia_isolada": {
+                "n": 332,
+                "detectados": 2,
+                "recall": 0.006024096385542169
+              },
+              "valores_redondos": {
+                "n": 80,
+                "detectados": 57,
+                "recall": 0.7125
+              }
+            },
+            "inicio_da_tentativa": {
+              "iniciada_na_avaliacao": {
+                "n": 1106,
+                "detectados": 517,
+                "recall": 0.4674502712477396
+              },
+              "iniciada_no_treino": {
+                "n": 282,
+                "detectados": 184,
+                "recall": 0.6524822695035462
+              }
+            }
+          },
+          "ap_sem_continuacao_sem_isoladas": 0.6110789052234911,
+          "ap_so_isoladas": 0.007052819610033297
+        },
+        "mundo302": {
+          "ap_sem_continuacao": 0.4487823466966107,
+          "ap": 0.48926672733926885,
+          "limiar": 0.11159815379157483,
+          "no_limiar": {
+            "n": 96696,
+            "positivos": 1155,
+            "prevalencia": 0.011944651278232812,
+            "limiar": 0.11159815379157483,
+            "verdadeiros_positivos": 569,
+            "falsos_positivos": 497,
+            "falsos_negativos": 586,
+            "precisao": 0.5337711069418386,
+            "recall": 0.49264069264069266,
+            "f1": 0.5123818099954975,
+            "falsos_alertas_por_10k": 51.39819640936544,
+            "average_precision": 0.48926672733926885,
+            "topk_media_dos_dias": {
+              "recall@50": 0.46020118996993054,
+              "precisao@50": 0.5238095238095238,
+              "recall@100": 0.5576079918549899,
+              "precisao@100": 0.32571428571428573,
+              "recall@500": 0.7182987019943687,
+              "precisao@500": 0.08257142857142859,
+              "recall@1000": 0.8468632931168013,
+              "precisao@1000": 0.04757142857142857
+            }
+          },
+          "no_limiar_sem_continuacao": {
+            "n": 96573,
+            "positivos": 1032,
+            "prevalencia": 0.010686216644403715,
+            "limiar": 0.11159815379157483,
+            "verdadeiros_positivos": 473,
+            "falsos_positivos": 497,
+            "falsos_negativos": 559,
+            "precisao": 0.48762886597938143,
+            "recall": 0.4583333333333333,
+            "f1": 0.4725274725274725,
+            "falsos_alertas_por_10k": 51.463659615006264,
+            "average_precision": 0.4487823466966107
+          },
+          "recall_por_grupo": {
+            "formato": {
+              "Cartão": {
+                "n": 203,
+                "detectados": 113,
+                "recall": 0.5566502463054187
+              },
+              "Espécie": {
+                "n": 54,
+                "detectados": 34,
+                "recall": 0.6296296296296297
+              },
+              "PIX": {
+                "n": 814,
+                "detectados": 370,
+                "recall": 0.45454545454545453
+              },
+              "TED": {
+                "n": 84,
+                "detectados": 52,
+                "recall": 0.6190476190476191
+              }
+            },
+            "tipologia": {
+              "camadas_entre_bancos": {
+                "n": 14,
+                "detectados": 14,
+                "recall": 1.0
+              },
+              "conta_de_passagem": {
+                "n": 183,
+                "detectados": 148,
+                "recall": 0.8087431693989071
+              },
+              "empresa_de_fachada": {
+                "n": 429,
+                "detectados": 276,
+                "recall": 0.6433566433566433
+              },
+              "fracionamento_especie": {
+                "n": 65,
+                "detectados": 44,
+                "recall": 0.676923076923077
+              },
+              "renda_incompativel": {
+                "n": 50,
+                "detectados": 33,
+                "recall": 0.66
+              },
+              "transferencia_isolada": {
+                "n": 342,
+                "detectados": 2,
+                "recall": 0.005847953216374269
+              },
+              "valores_redondos": {
+                "n": 72,
+                "detectados": 52,
+                "recall": 0.7222222222222222
+              }
+            },
+            "inicio_da_tentativa": {
+              "iniciada_na_avaliacao": {
+                "n": 1032,
+                "detectados": 473,
+                "recall": 0.4583333333333333
+              },
+              "iniciada_no_treino": {
+                "n": 123,
+                "detectados": 96,
+                "recall": 0.7804878048780488
+              }
+            }
+          },
+          "ap_sem_continuacao_sem_isoladas": 0.6439909733806956,
+          "ap_so_isoladas": 0.007461928417662941
+        }
+      },
+      "2026": {
+        "mundo301": {
+          "ap_sem_continuacao": 0.3892713593447098,
+          "ap": 0.45802926405065747,
+          "limiar": 0.15202448084251555,
+          "no_limiar": {
+            "n": 96064,
+            "positivos": 1388,
+            "prevalencia": 0.014448700866089273,
+            "limiar": 0.15202448084251555,
+            "verdadeiros_positivos": 522,
+            "falsos_positivos": 204,
+            "falsos_negativos": 866,
+            "precisao": 0.71900826446281,
+            "recall": 0.3760806916426513,
+            "f1": 0.4938505203405865,
+            "falsos_alertas_por_10k": 21.235842771485675,
+            "average_precision": 0.45802926405065747,
+            "topk_media_dos_dias": {
+              "recall@50": 0.4707846228556317,
+              "precisao@50": 0.6161904761904763,
+              "recall@100": 0.5948220397300419,
+              "precisao@100": 0.3985714285714285,
+              "recall@500": 0.7689099253745049,
+              "precisao@500": 0.10361904761904762,
+              "recall@1000": 0.8678690369687609,
+              "precisao@1000": 0.05790476190476192
+            }
+          },
+          "no_limiar_sem_continuacao": {
+            "n": 95782,
+            "positivos": 1106,
+            "prevalencia": 0.011547054770207345,
+            "limiar": 0.15202448084251555,
+            "verdadeiros_positivos": 366,
+            "falsos_positivos": 204,
+            "falsos_negativos": 740,
+            "precisao": 0.6421052631578947,
+            "recall": 0.3309222423146474,
+            "f1": 0.43675417661097854,
+            "falsos_alertas_por_10k": 21.29836503727214,
+            "average_precision": 0.3892713593447098
+          },
+          "recall_por_grupo": {
+            "formato": {
+              "Cartão": {
+                "n": 299,
+                "detectados": 112,
+                "recall": 0.3745819397993311
+              },
+              "Espécie": {
+                "n": 100,
+                "detectados": 58,
+                "recall": 0.58
+              },
+              "PIX": {
+                "n": 866,
+                "detectados": 307,
+                "recall": 0.35450346420323325
+              },
+              "TED": {
+                "n": 123,
+                "detectados": 45,
+                "recall": 0.36585365853658536
+              }
+            },
+            "tipologia": {
+              "camadas_entre_bancos": {
+                "n": 16,
+                "detectados": 11,
+                "recall": 0.6875
+              },
+              "conta_de_passagem": {
+                "n": 106,
+                "detectados": 76,
+                "recall": 0.7169811320754716
+              },
+              "empresa_de_fachada": {
+                "n": 638,
+                "detectados": 301,
+                "recall": 0.4717868338557994
+              },
+              "fracionamento_especie": {
+                "n": 121,
+                "detectados": 75,
+                "recall": 0.6198347107438017
+              },
+              "renda_incompativel": {
+                "n": 95,
+                "detectados": 36,
+                "recall": 0.37894736842105264
+              },
+              "transferencia_isolada": {
+                "n": 332,
+                "detectados": 1,
+                "recall": 0.0030120481927710845
+              },
+              "valores_redondos": {
+                "n": 80,
+                "detectados": 22,
+                "recall": 0.275
+              }
+            },
+            "inicio_da_tentativa": {
+              "iniciada_na_avaliacao": {
+                "n": 1106,
+                "detectados": 366,
+                "recall": 0.3309222423146474
+              },
+              "iniciada_no_treino": {
+                "n": 282,
+                "detectados": 156,
+                "recall": 0.5531914893617021
+              }
+            }
+          },
+          "ap_sem_continuacao_sem_isoladas": 0.5300816103633286,
+          "ap_so_isoladas": 0.00782959998208615
+        },
+        "mundo302": {
+          "ap_sem_continuacao": 0.4046685022323489,
+          "ap": 0.43508888839789966,
+          "limiar": 0.15202448084251555,
+          "no_limiar": {
+            "n": 96696,
+            "positivos": 1155,
+            "prevalencia": 0.011944651278232812,
+            "limiar": 0.15202448084251555,
+            "verdadeiros_positivos": 426,
+            "falsos_positivos": 216,
+            "falsos_negativos": 729,
+            "precisao": 0.6635514018691588,
+            "recall": 0.36883116883116884,
+            "f1": 0.47412353923205347,
+            "falsos_alertas_por_10k": 22.338049143708115,
+            "average_precision": 0.43508888839789966,
+            "topk_media_dos_dias": {
+              "recall@50": 0.4531630467352632,
+              "precisao@50": 0.5190476190476191,
+              "recall@100": 0.5557962148852374,
+              "precisao@100": 0.32571428571428573,
+              "recall@500": 0.7070229562006073,
+              "precisao@500": 0.08161904761904763,
+              "recall@1000": 0.8501065204590439,
+              "precisao@1000": 0.04776190476190477
+            }
+          },
+          "no_limiar_sem_continuacao": {
+            "n": 96573,
+            "positivos": 1032,
+            "prevalencia": 0.010686216644403715,
+            "limiar": 0.15202448084251555,
+            "verdadeiros_positivos": 369,
+            "falsos_positivos": 216,
+            "falsos_negativos": 663,
+            "precisao": 0.6307692307692307,
+            "recall": 0.35755813953488375,
+            "f1": 0.4564007421150279,
+            "falsos_alertas_por_10k": 22.366499953403125,
+            "average_precision": 0.4046685022323489
+          },
+          "recall_por_grupo": {
+            "formato": {
+              "Cartão": {
+                "n": 203,
+                "detectados": 66,
+                "recall": 0.3251231527093596
+              },
+              "Espécie": {
+                "n": 54,
+                "detectados": 21,
+                "recall": 0.3888888888888889
+              },
+              "PIX": {
+                "n": 814,
+                "detectados": 301,
+                "recall": 0.36977886977886976
+              },
+              "TED": {
+                "n": 84,
+                "detectados": 38,
+                "recall": 0.4523809523809524
+              }
+            },
+            "tipologia": {
+              "camadas_entre_bancos": {
+                "n": 14,
+                "detectados": 12,
+                "recall": 0.8571428571428571
+              },
+              "conta_de_passagem": {
+                "n": 183,
+                "detectados": 135,
+                "recall": 0.7377049180327869
+              },
+              "empresa_de_fachada": {
+                "n": 429,
+                "detectados": 201,
+                "recall": 0.46853146853146854
+              },
+              "fracionamento_especie": {
+                "n": 65,
+                "detectados": 30,
+                "recall": 0.46153846153846156
+              },
+              "renda_incompativel": {
+                "n": 50,
+                "detectados": 20,
+                "recall": 0.4
+              },
+              "transferencia_isolada": {
+                "n": 342,
+                "detectados": 0,
+                "recall": 0.0
+              },
+              "valores_redondos": {
+                "n": 72,
+                "detectados": 28,
+                "recall": 0.3888888888888889
+              }
+            },
+            "inicio_da_tentativa": {
+              "iniciada_na_avaliacao": {
+                "n": 1032,
+                "detectados": 369,
+                "recall": 0.35755813953488375
+              },
+              "iniciada_no_treino": {
+                "n": 123,
+                "detectados": 57,
+                "recall": 0.4634146341463415
+              }
+            }
+          },
+          "ap_sem_continuacao_sem_isoladas": 0.5787836672631211,
+          "ap_so_isoladas": 0.00780730993634607
+        }
+      },
+      "31415": {
+        "mundo301": {
+          "ap_sem_continuacao": 0.4268675971426608,
+          "ap": 0.4951448286847212,
+          "limiar": 0.14241190112870494,
+          "no_limiar": {
+            "n": 96064,
+            "positivos": 1388,
+            "prevalencia": 0.014448700866089273,
+            "limiar": 0.14241190112870494,
+            "verdadeiros_positivos": 566,
+            "falsos_positivos": 167,
+            "falsos_negativos": 822,
+            "precisao": 0.772169167803547,
+            "recall": 0.40778097982708933,
+            "f1": 0.5337105139085336,
+            "falsos_alertas_por_10k": 17.384243837441705,
+            "average_precision": 0.4951448286847212,
+            "topk_media_dos_dias": {
+              "recall@50": 0.48920845416385733,
+              "precisao@50": 0.6390476190476191,
+              "recall@100": 0.6039202584759444,
+              "precisao@100": 0.4033333333333334,
+              "recall@500": 0.7718480037543772,
+              "precisao@500": 0.10342857142857144,
+              "recall@1000": 0.870568183187524,
+              "precisao@1000": 0.05804761904761903
+            }
+          },
+          "no_limiar_sem_continuacao": {
+            "n": 95782,
+            "positivos": 1106,
+            "prevalencia": 0.011547054770207345,
+            "limiar": 0.14241190112870494,
+            "verdadeiros_positivos": 404,
+            "falsos_positivos": 167,
+            "falsos_negativos": 702,
+            "precisao": 0.7075306479859895,
+            "recall": 0.36528028933092227,
+            "f1": 0.48181276088252845,
+            "falsos_alertas_por_10k": 17.435426280511997,
+            "average_precision": 0.4268675971426608
+          },
+          "recall_por_grupo": {
+            "formato": {
+              "Cartão": {
+                "n": 299,
+                "detectados": 113,
+                "recall": 0.3779264214046823
+              },
+              "Espécie": {
+                "n": 100,
+                "detectados": 76,
+                "recall": 0.76
+              },
+              "PIX": {
+                "n": 866,
+                "detectados": 321,
+                "recall": 0.37066974595842955
+              },
+              "TED": {
+                "n": 123,
+                "detectados": 56,
+                "recall": 0.45528455284552843
+              }
+            },
+            "tipologia": {
+              "camadas_entre_bancos": {
+                "n": 16,
+                "detectados": 14,
+                "recall": 0.875
+              },
+              "conta_de_passagem": {
+                "n": 106,
+                "detectados": 78,
+                "recall": 0.7358490566037735
+              },
+              "empresa_de_fachada": {
+                "n": 638,
+                "detectados": 315,
+                "recall": 0.493730407523511
+              },
+              "fracionamento_especie": {
+                "n": 121,
+                "detectados": 96,
+                "recall": 0.7933884297520661
+              },
+              "renda_incompativel": {
+                "n": 95,
+                "detectados": 34,
+                "recall": 0.35789473684210527
+              },
+              "transferencia_isolada": {
+                "n": 332,
+                "detectados": 1,
+                "recall": 0.0030120481927710845
+              },
+              "valores_redondos": {
+                "n": 80,
+                "detectados": 28,
+                "recall": 0.35
+              }
+            },
+            "inicio_da_tentativa": {
+              "iniciada_na_avaliacao": {
+                "n": 1106,
+                "detectados": 404,
+                "recall": 0.36528028933092227
+              },
+              "iniciada_no_treino": {
+                "n": 282,
+                "detectados": 162,
+                "recall": 0.574468085106383
+              }
+            }
+          },
+          "ap_sem_continuacao_sem_isoladas": 0.5843721980520415,
+          "ap_so_isoladas": 0.007516380780447739
+        },
+        "mundo302": {
+          "ap_sem_continuacao": 0.44295924090321437,
+          "ap": 0.4838543884387401,
+          "limiar": 0.14241190112870494,
+          "no_limiar": {
+            "n": 96696,
+            "positivos": 1155,
+            "prevalencia": 0.011944651278232812,
+            "limiar": 0.14241190112870494,
+            "verdadeiros_positivos": 483,
+            "falsos_positivos": 180,
+            "falsos_negativos": 672,
+            "precisao": 0.7285067873303167,
+            "recall": 0.41818181818181815,
+            "f1": 0.5313531353135313,
+            "falsos_alertas_por_10k": 18.615040953090098,
+            "average_precision": 0.4838543884387401,
+            "topk_media_dos_dias": {
+              "recall@50": 0.47243656734690004,
+              "precisao@50": 0.5419047619047619,
+              "recall@100": 0.5612732766124935,
+              "precisao@100": 0.32904761904761903,
+              "recall@500": 0.7182673799611289,
+              "precisao@500": 0.08266666666666665,
+              "recall@1000": 0.8227002753057012,
+              "precisao@1000": 0.04671428571428572
+            }
+          },
+          "no_limiar_sem_continuacao": {
+            "n": 96573,
+            "positivos": 1032,
+            "prevalencia": 0.010686216644403715,
+            "limiar": 0.14241190112870494,
+            "verdadeiros_positivos": 403,
+            "falsos_positivos": 180,
+            "falsos_negativos": 629,
+            "precisao": 0.6912521440823327,
+            "recall": 0.3905038759689923,
+            "f1": 0.4990712074303406,
+            "falsos_alertas_por_10k": 18.63874996116927,
+            "average_precision": 0.44295924090321437
+          },
+          "recall_por_grupo": {
+            "formato": {
+              "Cartão": {
+                "n": 203,
+                "detectados": 81,
+                "recall": 0.39901477832512317
+              },
+              "Espécie": {
+                "n": 54,
+                "detectados": 23,
+                "recall": 0.42592592592592593
+              },
+              "PIX": {
+                "n": 814,
+                "detectados": 335,
+                "recall": 0.41154791154791154
+              },
+              "TED": {
+                "n": 84,
+                "detectados": 44,
+                "recall": 0.5238095238095238
+              }
+            },
+            "tipologia": {
+              "camadas_entre_bancos": {
+                "n": 14,
+                "detectados": 13,
+                "recall": 0.9285714285714286
+              },
+              "conta_de_passagem": {
+                "n": 183,
+                "detectados": 143,
+                "recall": 0.7814207650273224
+              },
+              "empresa_de_fachada": {
+                "n": 429,
+                "detectados": 238,
+                "recall": 0.5547785547785548
+              },
+              "fracionamento_especie": {
+                "n": 65,
+                "detectados": 32,
+                "recall": 0.49230769230769234
+              },
+              "renda_incompativel": {
+                "n": 50,
+                "detectados": 22,
+                "recall": 0.44
+              },
+              "transferencia_isolada": {
+                "n": 342,
+                "detectados": 0,
+                "recall": 0.0
+              },
+              "valores_redondos": {
+                "n": 72,
+                "detectados": 35,
+                "recall": 0.4861111111111111
+              }
+            },
+            "inicio_da_tentativa": {
+              "iniciada_na_avaliacao": {
+                "n": 1032,
+                "detectados": 403,
+                "recall": 0.3905038759689923
+              },
+              "iniciada_no_treino": {
+                "n": 123,
+                "detectados": 80,
+                "recall": 0.6504065040650406
+              }
+            }
+          },
+          "ap_sem_continuacao_sem_isoladas": 0.6367013456107802,
+          "ap_so_isoladas": 0.007617256549422705
+        }
+      }
+    },
+    "IBM-G2": {
+      "42": {
+        "mundo301": {
+          "ap": 0.031367020887637556,
+          "ap_sem_continuacao": 0.027822745084533293,
+          "ap_sem_continuacao_sem_isoladas": 0.019791704648639767,
+          "ap_so_isoladas": 0.010209506806463129
+        },
+        "mundo302": {
+          "ap": 0.02726171971250514,
+          "ap_sem_continuacao": 0.02476994703439506,
+          "ap_sem_continuacao_sem_isoladas": 0.01732499699868709,
+          "ap_so_isoladas": 0.010085674659808102
+        }
+      },
+      "7": {
+        "mundo301": {
+          "ap": 0.025420429809757776,
+          "ap_sem_continuacao": 0.023657054464603672,
+          "ap_sem_continuacao_sem_isoladas": 0.015355355294841284,
+          "ap_so_isoladas": 0.011191737793167176
+        },
+        "mundo302": {
+          "ap": 0.022288524411344476,
+          "ap_sem_continuacao": 0.02059287158931565,
+          "ap_sem_continuacao_sem_isoladas": 0.01285734353197844,
+          "ap_so_isoladas": 0.010851547524941916
+        }
+      },
+      "1234": {
+        "mundo301": {
+          "ap": 0.031317263407049774,
+          "ap_sem_continuacao": 0.027103778950732987,
+          "ap_sem_continuacao_sem_isoladas": 0.019587546586619927,
+          "ap_so_isoladas": 0.009581670903578908
+        },
+        "mundo302": {
+          "ap": 0.026832460015049894,
+          "ap_sem_continuacao": 0.02483572346193088,
+          "ap_sem_continuacao_sem_isoladas": 0.018753432790657283,
+          "ap_so_isoladas": 0.008575878132165631
+        }
+      },
+      "2026": {
+        "mundo301": {
+          "ap": 0.027987767306687582,
+          "ap_sem_continuacao": 0.026186721877117226,
+          "ap_sem_continuacao_sem_isoladas": 0.018516602125297196,
+          "ap_so_isoladas": 0.010675536247260763
+        },
+        "mundo302": {
+          "ap": 0.024923149547007636,
+          "ap_sem_continuacao": 0.02316344624591444,
+          "ap_sem_continuacao_sem_isoladas": 0.016429768229164022,
+          "ap_so_isoladas": 0.009438979069535726
+        }
+      },
+      "31415": {
+        "mundo301": {
+          "ap": 0.03128423919860157,
+          "ap_sem_continuacao": 0.03000192145127075,
+          "ap_sem_continuacao_sem_isoladas": 0.02130695234791996,
+          "ap_so_isoladas": 0.012415409224797572
+        },
+        "mundo302": {
+          "ap": 0.025071428598526957,
+          "ap_sem_continuacao": 0.02279258143943389,
+          "ap_sem_continuacao_sem_isoladas": 0.01587862051838985,
+          "ap_so_isoladas": 0.009912240989435933
+        }
+      }
+    }
+  },
+  "baselines": {
+    "mundo301": {
+      "ap_sem_continuacao_taxa_da_categoria": 0.02034216977780482,
+      "prevalencia_sem_continuacao": 0.011547054770207345
+    },
+    "mundo302": {
+      "ap_sem_continuacao_taxa_da_categoria": 0.017139412830312856,
+      "prevalencia_sem_continuacao": 0.010686216644403715
+    }
+  },
+  "variacao_entre_sementes": {
+    "BR-G2": {
+      "mundo301": {
+        "ap_sem_continuacao": {
+          "media": 0.4185215361912139,
+          "minimo": 0.3892713593447098,
+          "maximo": 0.4450678733695093,
+          "amplitude": 0.055796514024799515,
+          "desvio_padrao": 0.022493842356630333
+        },
+        "ap_sem_continuacao_sem_isoladas": {
+          "media": 0.5724616784307036,
+          "minimo": 0.5300816103633286,
+          "maximo": 0.6110789052234911,
+          "amplitude": 0.0809972948601625,
+          "desvio_padrao": 0.032323952850736665
+        },
+        "ap_so_isoladas": {
+          "media": 0.007483411391542771,
+          "minimo": 0.007052819610033297,
+          "maximo": 0.00782959998208615,
+          "amplitude": 0.0007767803720528524,
+          "desvio_padrao": 0.0002958459389881044
+        },
+        "ap_sem_continuacao_ic95_da_media": {
+          "p2_5": 0.3355104939338624,
+          "mediana": 0.4285227533145184,
+          "p97_5": 0.5557247645598677
+        },
+        "ap_sem_continuacao_sem_isoladas_ic95_da_media": {
+          "p2_5": 0.5009277827854031,
+          "mediana": 0.5788653938325712,
+          "p97_5": 0.7253923639757996
+        },
+        "ap": {
+          "media": 0.4862093111509841,
+          "minimo": 0.45802926405065747,
+          "maximo": 0.5133513922671835,
+          "amplitude": 0.055322128216526045,
+          "desvio_padrao": 0.023306813723919104
+        },
+        "precisao_no_limiar": {
+          "media": 0.714650752779485,
+          "minimo": 0.6165347405452947,
+          "maximo": 0.7838235294117647,
+          "amplitude": 0.16728878886647003,
+          "desvio_padrao": 0.06859945882104013
+        },
+        "recall_no_limiar": {
+          "media": 0.4237752161383286,
+          "minimo": 0.3760806916426513,
+          "maximo": 0.5050432276657061,
+          "amplitude": 0.1289625360230548,
+          "desvio_padrao": 0.05293648874023324
+        },
+        "alertas_no_limiar": {
+          "media": 836.8,
+          "minimo": 680.0,
+          "maximo": 1137.0,
+          "amplitude": 457.0,
+          "desvio_padrao": 188.96216552527125
+        }
+      },
+      "mundo302": {
+        "ap_sem_continuacao": {
+          "media": 0.42706859517890994,
+          "minimo": 0.4046685022323489,
+          "maximo": 0.4487823466966107,
+          "amplitude": 0.04411384446426181,
+          "desvio_padrao": 0.02108698890175718
+        },
+        "ap_sem_continuacao_sem_isoladas": {
+          "media": 0.612490204173621,
+          "minimo": 0.5787836672631211,
+          "maximo": 0.6439909733806956,
+          "amplitude": 0.06520730611757442,
+          "desvio_padrao": 0.03145135073554521
+        },
+        "ap_so_isoladas": {
+          "media": 0.007596518611458475,
+          "minimo": 0.0074167859963699895,
+          "maximo": 0.00780730993634607,
+          "amplitude": 0.00039052393997608074,
+          "desvio_padrao": 0.00015979373358796477
+        },
+        "ap_sem_continuacao_ic95_da_media": {
+          "p2_5": 0.33638732684899997,
+          "mediana": 0.43600338095818986,
+          "p97_5": 0.5391608574904041
+        },
+        "ap_sem_continuacao_sem_isoladas_ic95_da_media": {
+          "p2_5": 0.5176034844024185,
+          "mediana": 0.6267505261839661,
+          "p97_5": 0.7371320667308355
+        },
+        "ap": {
+          "media": 0.4632872850004624,
+          "minimo": 0.43455180427969387,
+          "maximo": 0.48926672733926885,
+          "amplitude": 0.05471492305957498,
+          "desvio_padrao": 0.02658341234650345
+        },
+        "precisao_no_limiar": {
+          "media": 0.6620780185643,
+          "minimo": 0.5337711069418386,
+          "maximo": 0.7367458866544789,
+          "amplitude": 0.20297477971264033,
+          "desvio_padrao": 0.08163385103396464
+        },
+        "recall_no_limiar": {
+          "media": 0.4129870129870129,
+          "minimo": 0.3489177489177489,
+          "maximo": 0.49264069264069266,
+          "amplitude": 0.14372294372294375,
+          "desvio_padrao": 0.05694903505628471
+        },
+        "alertas_no_limiar": {
+          "media": 739.2,
+          "minimo": 547.0,
+          "maximo": 1066.0,
+          "amplitude": 519.0,
+          "desvio_padrao": 200.31150740783715
+        }
+      }
+    },
+    "IBM-G2": {
+      "mundo301": {
+        "ap_sem_continuacao": {
+          "media": 0.026954444365651586,
+          "minimo": 0.023657054464603672,
+          "maximo": 0.03000192145127075,
+          "amplitude": 0.006344866986667079,
+          "desvio_padrao": 0.002319781321753193
+        },
+        "ap_sem_continuacao_sem_isoladas": {
+          "media": 0.01891163220066363,
+          "minimo": 0.015355355294841284,
+          "maximo": 0.02130695234791996,
+          "amplitude": 0.005951597053078676,
+          "desvio_padrao": 0.002223291510914102
+        },
+        "ap_so_isoladas": {
+          "media": 0.01081477219505351,
+          "minimo": 0.009581670903578908,
+          "maximo": 0.012415409224797572,
+          "amplitude": 0.0028337383212186634,
+          "desvio_padrao": 0.0010735936845437182
+        },
+        "ap_sem_continuacao_ic95_da_media": {
+          "p2_5": 0.02227821681825228,
+          "mediana": 0.02762477699550786,
+          "p97_5": 0.03408193591192754
+        },
+        "ap_sem_continuacao_sem_isoladas_ic95_da_media": {
+          "p2_5": 0.014004988376710024,
+          "mediana": 0.019364238788385377,
+          "p97_5": 0.027851315343409372
+        },
+        "ap": {
+          "media": 0.02947534412194685,
+          "minimo": 0.025420429809757776,
+          "maximo": 0.031367020887637556,
+          "amplitude": 0.00594659107787978,
+          "desvio_padrao": 0.002687862714943162
+        }
+      },
+      "mundo302": {
+        "ap_sem_continuacao": {
+          "media": 0.02323091395419798,
+          "minimo": 0.02059287158931565,
+          "maximo": 0.02483572346193088,
+          "amplitude": 0.004242851872615229,
+          "desvio_padrao": 0.0017392520793523018
+        },
+        "ap_sem_continuacao_sem_isoladas": {
+          "media": 0.016248832413775338,
+          "minimo": 0.01285734353197844,
+          "maximo": 0.018753432790657283,
+          "amplitude": 0.005896089258678842,
+          "desvio_padrao": 0.0021853572198740597
+        },
+        "ap_so_isoladas": {
+          "media": 0.009772864075177462,
+          "minimo": 0.008575878132165631,
+          "maximo": 0.010851547524941916,
+          "amplitude": 0.0022756693927762847,
+          "desvio_padrao": 0.000840400040998515
+        },
+        "ap_sem_continuacao_ic95_da_media": {
+          "p2_5": 0.01874753239619321,
+          "mediana": 0.02356460016511656,
+          "p97_5": 0.02925316217440846
+        },
+        "ap_sem_continuacao_sem_isoladas_ic95_da_media": {
+          "p2_5": 0.012152761054341172,
+          "mediana": 0.016865504050295885,
+          "p97_5": 0.022443563006436622
+        },
+        "ap": {
+          "media": 0.025275456456886825,
+          "minimo": 0.022288524411344476,
+          "maximo": 0.02726171971250514,
+          "amplitude": 0.004973195301160662,
+          "desvio_padrao": 0.0019657703560675174
+        }
+      }
+    }
+  },
+  "leitura": {
+    "0_conferencia": {
+      "versao_gerador": "0.3.0",
+      "colunas_g2": 34,
+      "moeda_diferente_no_g2": true
+    },
+    "1_referencia": {
+      "ap_sem_continuacao": {
+        "media": 0.4185215361912139,
+        "minimo": 0.3892713593447098,
+        "maximo": 0.4450678733695093,
+        "amplitude": 0.055796514024799515,
+        "desvio_padrao": 0.022493842356630333
+      },
+      "ic95_da_media": {
+        "p2_5": 0.3355104939338624,
+        "mediana": 0.4285227533145184,
+        "p97_5": 0.5557247645598677
+      }
+    },
+    "2_facil_demais": {
+      "media_ap_sem_continuacao_sem_isoladas": 0.5724616784307036,
+      "limite": 0.9,
+      "facil_demais": false
+    },
+    "2b_isoladas_dificeis": {
+      "media_ap_so_isoladas": 0.007483411391542771,
+      "limite": 0.1,
+      "isoladas_faceis": false
+    },
+    "3_transferencia": {
+      "br_g2_ganha_de_ibm_g2": {
+        "diferenca_media": 0.3915670918255623,
+        "amplitude_referencia": 0.006344866986667079,
+        "intervalo_95": {
+          "p2_5": 0.3093310590487949,
+          "mediana": 0.4001909361313907,
+          "p97_5": 0.5286040287843594
+        },
+        "ganho": true
+      },
+      "ibm_nao_serve_ao_brasil": true
+    },
+    "4_outro_mundo": {
+      "media_mundo_treino": 0.4185215361912139,
+      "media_outro_mundo": 0.42706859517890994,
+      "queda_relativa": -0.020422029091929694
+    },
+    "5_consequencia": "referencia_brasileira_aceita"
+  },
+  "tempos": {
+    "atributos_s": 19.3,
+    "treino_e_medida_s": 198.7,
+    "bootstrap_s": 100.3,
+    "total_s": 333.9
+  }
+}

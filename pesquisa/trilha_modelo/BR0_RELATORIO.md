@@ -1,5 +1,9 @@
 # BR0, referência do modelo brasileiro no gerador 0.2.0: relatório
 
+**Nota de 09/12/2026, depois deste relatório:** a referência abaixo (0,556) foi substituída pela da
+[segunda rodada](BR0_03_RELATORIO.md), no gerador 0.3.0, que corrigiu as transferências isoladas: 0,419. O texto
+abaixo é o original.
+
 Resultado da BR0, que mede quanto vale e quanto varia um modelo treinado em dados brasileiros do gerador 0.2.0. A
 leitura segue a regra do [registro](BR0_REGISTRO.md), commitado em `75e54fb` antes do treino. Os números vêm de
 [`resultados/br0_referencia.json`](resultados/br0_referencia.json), menos os da seção 4, que é análise complementar.

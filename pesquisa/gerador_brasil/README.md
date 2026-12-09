@@ -169,7 +169,8 @@ primeira rodada da BR0, a 0.2.0 (commit `55f874c`).
 mediana de R$ 1.362, contra R$ 54 do PIX normal de pessoa física, e uma pessoa física quase nunca faz TED no movimento
 normal. Um modelo treinado no mundo 201 alertou de 0,56 a 0,69 delas, enquanto no IBM os positivos sem padrão têm
 recall de cerca de 0,03. Na 0.3.0, o valor e o formato da isolada vêm do movimento normal da própria conta de
-origem.
+origem. Na [segunda rodada da BR0](../trilha_modelo/BR0_03_RELATORIO.md), no mundo 301, o mesmo modelo alertou de
+0,003 a 0,006 delas.
 
 ## Regras
 

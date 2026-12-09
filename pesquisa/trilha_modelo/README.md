@@ -17,6 +17,8 @@ registro escrito e commitado antes de rodar, um script e um resultado em JSON. N
 | [`BR0_REGISTRO.md`](BR0_REGISTRO.md) | Registro da BR0, referência do modelo brasileiro no gerador 0.2.0: mundos, modelos, métricas e como ler, definidos antes de treinar |
 | [scripts/br0_referencia.py](scripts/br0_referencia.py) | Script da BR0: gera os dois mundos, treina o BR-G2 e o IBM-G2 e mede nos dois. Hoje roda a segunda rodada (gerador 0.3.0, mundos 301 e 302); a primeira (0.2.0, mundos 201 e 202) está no commit `55f874c` |
 | [`BR0_03_REGISTRO.md`](BR0_03_REGISTRO.md) | Registro da segunda rodada da BR0, no gerador 0.3.0: o que muda em relação ao registro da BR0, definido antes de treinar |
+| [`resultados/br0_03_referencia.json`](resultados/br0_03_referencia.json) | Resultado da segunda rodada da BR0, gerado pelo script em 09/12/2026 |
+| [`BR0_03_RELATORIO.md`](BR0_03_RELATORIO.md) | Relatório da segunda rodada da BR0: a referência do cenário brasileiro passa a ser 0,419, e as transferências isoladas ficaram difíceis, como os positivos sem padrão do IBM |
 | [`resultados/br0_referencia.json`](resultados/br0_referencia.json) | Resultado da BR0, gerado pelo script em 09/12/2026 |
 | [`BR0_RELATORIO.md`](BR0_RELATORIO.md) | Relatório da BR0: referência do cenário brasileiro (AP sem continuação de 0,556), o modelo do IBM continua sem servir, e as transferências isoladas do gerador ficaram fáceis demais |
 | [`M0_RELATORIO.md`](M0_RELATORIO.md) | Relatório da M0: variação entre sementes, modelo distribuído contra as sementes, separação por tentativa e o critério de ganho para as próximas etapas |
