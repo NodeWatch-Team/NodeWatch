@@ -159,6 +159,10 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
   cenário brasileiro do gerador. O modelo de cada cenário não serve ao outro, e o modelo treinado com os dois juntos
   perdeu no IBM. Tirar a identidade da moeda e trocar o formato por categoria não custou nada no IBM. O ROADMAP
   ganhou o item proposto R40 (um modelo por cenário, C). O painel e o modelo distribuído não mudaram.
+- BR0, referência do modelo brasileiro no gerador 0.2.0 (R40), com registro commitado antes do treino, script,
+  resultado e [relatório](pesquisa/trilha_modelo/BR0_RELATORIO.md). AP sem continuação de 0,556, com amplitude de
+  0,035 entre sementes; o modelo do IBM fica em 0,035 nos mesmos dados. As transferências isoladas do gerador ficaram
+  fáceis demais, e a correção fica para uma versão 0.3.0.
 
 ### Regras e decisões
 - [Decisão 0003](docs/decisoes/0003-protocolo-de-treino-e-avaliacao.md), de 09/12/2026: a RN-M08 e a RN-M09 foram

@@ -4,6 +4,13 @@ Plano para refazer o treino e a avaliação do modelo de lavagem com um protocol
 para aproximar o NodeWatch do que um banco vê de verdade. Junta numa lista só os problemas que hoje estão espalhados
 em vários relatórios, diz o efeito de cada um e propõe etapas em ordem, cada uma com critério de pronto.
 
+**Nota de 09/12/2026, fim do dia: BR0 feita.** A referência do cenário brasileiro foi medida no gerador 0.2.0
+([relatório](../../pesquisa/trilha_modelo/BR0_RELATORIO.md)): AP sem continuação de 0,556, com amplitude de 0,035
+entre sementes. O modelo do IBM continua sem servir ao Brasil (0,035), e o brasileiro cai só 4% em outro mundo. Pela
+regra registrada, a decisão do R40 pode ser escrita. A análise complementar achou um defeito do gerador: as
+transferências isoladas de pessoa física têm valor alto demais e são fáceis de achar, ao contrário dos positivos sem
+padrão do IBM. A correção fica para uma versão 0.3.0, que pede refazer a BR0.
+
 **Nota de 09/12/2026, mais tarde: gerador brasileiro 0.2.0.** Cada tentativa passou a ter duração própria, e o gerador
 ganhou transferências de lavagem isoladas, sem tipologia. No mundo de conferência, a continuação de tentativas caiu
 para 16% dos positivos da validação (na 0.1.0, de 73% a 88%), perto do LI-Small (21%)

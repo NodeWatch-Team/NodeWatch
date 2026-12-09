@@ -19,7 +19,8 @@ Em 09/12/2026, a decisão 0003 trouxe o protocolo de treino e avaliação, e o t
 `separar_por_tentativa` (linha "Treino (CLI)"). O painel e o modelo distribuído não mudaram.
 Ainda em 09/12/2026, o estudo dos dois cenários treinou modelos no IBM AML e nos dados do gerador brasileiro (linha
 "Pesquisa"). O modelo de cada cenário não serve ao outro. Depois, o gerador passou para a versão 0.2.0. Os arquivos
-dela passam na validação do painel (teste automatizado), mas ainda não foram analisados no painel.
+dela passam na validação do painel (teste automatizado), mas ainda não foram analisados no painel. Por fim, a BR0
+mediu a referência do modelo brasileiro na 0.2.0 (linha "Pesquisa").
 
 | status | significado |
 |---|---|
@@ -69,6 +70,7 @@ dela passam na validação do painel (teste automatizado), mas ainda não foram 
 | Modelo | Validade das métricas publicadas | Funciona com ressalva | Leitura dos relatórios | Teste do HI-Small consultado três vezes, sem separação por tentativa e com uma semente só; nunca medido num conjunto não consultado. Plano: [trilha do modelo](TRILHA_DO_MODELO.md). Na M0 (08/12/2026), só pela semente, a AP de validação vai de 0,472 a 0,498, e o distribuído (0,499) é o topo da faixa ([relatório](../../pesquisa/trilha_modelo/M0_RELATORIO.md)) |
 | Pesquisa | Gerador de dados brasileiros inventados, no painel | Funciona | Ambiente de teste, em 08/12/2026, com a versão 0.1.0 | 128.402 transações validadas e pontuadas. Com os formatos brasileiros, nenhum alerta e aviso de formatos fora do treino; com os formatos do IBM, 7.256 alertas e precisão de cerca de 2,2% ([gerador](../../pesquisa/gerador_brasil/README.md)) |
 | Pesquisa | Estudo dos dois cenários: modelos treinados no IBM AML e no gerador brasileiro, cada um medido nos dois | Funciona | Execução registrada, em 09/12/2026 (35 minutos) | O modelo de cada cenário não serve ao outro: AP sem continuação de 0,018 do modelo do IBM no mundo brasileiro, contra 0,575 do modelo brasileiro. Não muda o painel nem o modelo distribuído ([relatório](../../pesquisa/trilha_modelo/DOIS_CENARIOS_RELATORIO.md)) |
+| Pesquisa | BR0: referência do modelo brasileiro no gerador 0.2.0 | Funciona com ressalva | Execução registrada, em 09/12/2026 (6 minutos) | AP sem continuação de 0,556 (amplitude de 0,035). Ressalva: as transferências isoladas do gerador ficaram fáceis demais, e a referência tende a ser otimista ([relatório](../../pesquisa/trilha_modelo/BR0_RELATORIO.md)) |
 | Treino (CLI) | Ajuda, `tarefas`, `prever` | Funciona | Linha de comando | `tarefas`: "lavagem: treinada"; `prever` no exemplo IBM: 2 previsões |
 | Treino (CLI) | `auditar`, `treinar`, `avaliar` com o HI-Small | Não verificado | Precisa do HI-Small e do `ml_config.local.toml` | Cobertos por `test_treino_cli.py` com dados sintéticos |
 | Treino (CLI) | `separar_por_tentativa = true` (decisão 0003) | Não verificado com o HI-Small | Rodar no HI-Small consultaria o teste de novo com `avaliar` | Coberto por `test_protocolo.py` com dados sintéticos e arquivo de padrões; a mesma separação foi usada na M0, só na validação |

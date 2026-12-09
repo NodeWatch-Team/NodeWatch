@@ -93,8 +93,9 @@ termina antes dela.
 **Transferências isoladas** (`transferencia_isolada`, rótulo 1): uma transferência de valor e formato comuns (PIX ou
 TED, mediana de R$ 1.500), em qualquer dia, cada uma uma tentativa. Metade sai de uma conta que já participou de uma
 tentativa estruturada, e a outra metade, de qualquer cliente. Representam a lavagem que não segue uma tipologia
-conhecida, como os 37% dos positivos da validação do HI-Small que não estão no arquivo de padrões. Quase nada as
-distingue do movimento normal, e é de esperar que um modelo encontre poucas delas.
+conhecida, como os 37% dos positivos da validação do HI-Small que não estão no arquivo de padrões. A intenção era que
+quase nada as distinguisse do movimento normal. Na 0.2.0, isso vale para as que saem de empresa, mas não para as que
+saem de pessoa física, que têm valor alto demais e às vezes usam TED (veja [Versões](#versões)).
 
 ## O que o gerador não simula
 
@@ -160,6 +161,13 @@ um estudo que usou uma versão só se repete com ela: o estudo dos dois cenário
     73% a 88%, e sobravam 229 e 91. No HI-Small são 41%, e no LI-Small, 21%;
   - 318 dos 1.004 (32%) são transferências isoladas;
   - a duração mediana das tentativas vai de 6 horas (camadas entre bancos) a 15 dias (empresa de fachada).
+
+**Defeito conhecido da 0.2.0** (achado na [BR0](../trilha_modelo/BR0_RELATORIO.md#4-análise-complementar-as-transferências-isoladas-ficaram-fáceis),
+09/12/2026): as transferências isoladas que saem de pessoa física são fáceis de achar. O PIX isolado delas tem
+mediana de R$ 1.362, contra R$ 54 do PIX normal de pessoa física, e uma pessoa física quase nunca faz TED no movimento
+normal. Um modelo treinado no mundo 201 alertou de 0,56 a 0,69 delas, enquanto no IBM os positivos sem padrão têm
+recall de cerca de 0,03. A correção, para a 0.3.0, é tirar o valor e o formato da isolada do movimento normal da
+própria conta de origem.
 
 ## Regras
 

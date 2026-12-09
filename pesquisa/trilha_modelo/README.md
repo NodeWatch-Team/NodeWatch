@@ -16,6 +16,8 @@ registro escrito e commitado antes de rodar, um script e um resultado em JSON. N
 | [`DOIS_CENARIOS_RELATORIO.md`](DOIS_CENARIOS_RELATORIO.md) | Relatório do estudo dos dois cenários: o modelo de cada cenário não serve ao outro, o modelo com os dois juntos perde no IBM, e tirar a moeda não custa no IBM |
 | [`BR0_REGISTRO.md`](BR0_REGISTRO.md) | Registro da BR0, referência do modelo brasileiro no gerador 0.2.0: mundos, modelos, métricas e como ler, definidos antes de treinar |
 | [scripts/br0_referencia.py](scripts/br0_referencia.py) | Script da BR0: gera os mundos 201 e 202, treina o BR-G2 e o IBM-G2 e mede nos dois mundos |
+| [`resultados/br0_referencia.json`](resultados/br0_referencia.json) | Resultado da BR0, gerado pelo script em 09/12/2026 |
+| [`BR0_RELATORIO.md`](BR0_RELATORIO.md) | Relatório da BR0: referência do cenário brasileiro (AP sem continuação de 0,556), o modelo do IBM continua sem servir, e as transferências isoladas do gerador ficaram fáceis demais |
 | [`M0_RELATORIO.md`](M0_RELATORIO.md) | Relatório da M0: variação entre sementes, modelo distribuído contra as sementes, separação por tentativa e o critério de ganho para as próximas etapas |
 
 ## Como usar
