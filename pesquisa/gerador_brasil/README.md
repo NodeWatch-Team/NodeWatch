@@ -6,7 +6,7 @@ transferências de lavagem isoladas, sem tipologia. É a
 primeira parte da etapa M7 da [trilha de melhoria do modelo](../../docs/projeto/TRILHA_DO_MODELO.md) (item R38 do
 ROADMAP).
 
-**Versão 0.2.0, de 09/12/2026** ([o que mudou](#versões)). Tudo é inventado: bancos, contas, pessoas, empresas,
+**Versão 0.3.0, de 09/12/2026** ([o que mudou](#versões)). Tudo é inventado: bancos, contas, pessoas, empresas,
 valores e datas.
 
 ## Para que serve, e para que não serve
@@ -90,12 +90,12 @@ Brasília, gravados sem fuso; o painel os mostra sem conversão.
 Cada tentativa começa num dia qualquer do período. A que começa perto do fim é cortada nele, como num arquivo que
 termina antes dela.
 
-**Transferências isoladas** (`transferencia_isolada`, rótulo 1): uma transferência de valor e formato comuns (PIX ou
-TED, mediana de R$ 1.500), em qualquer dia, cada uma uma tentativa. Metade sai de uma conta que já participou de uma
-tentativa estruturada, e a outra metade, de qualquer cliente. Representam a lavagem que não segue uma tipologia
-conhecida, como os 37% dos positivos da validação do HI-Small que não estão no arquivo de padrões. A intenção era que
-quase nada as distinguisse do movimento normal. Na 0.2.0, isso vale para as que saem de empresa, mas não para as que
-saem de pessoa física, que têm valor alto demais e às vezes usam TED (veja [Versões](#versões)).
+**Transferências isoladas** (`transferencia_isolada`, rótulo 1): uma transferência por tentativa, num dia qualquer e
+para um cliente qualquer. Ela copia o formato e o valor (de 80% a 125% dele) de um PIX ou de uma TED normal da própria
+conta de origem. Metade sai de uma conta que já participou de uma tentativa estruturada, e a outra metade, de qualquer
+cliente que faz PIX ou TED. Representam a lavagem que não segue uma tipologia conhecida, como os 37% dos positivos da
+validação do HI-Small que não estão no arquivo de padrões. Pelo valor e pelo formato, não se distinguem do movimento
+normal da conta.
 
 ## O que o gerador não simula
 
@@ -146,10 +146,12 @@ banco tem a renda declarada, e usá-la seria um atributo novo do modelo.
 | versão | data | o que mudou |
 |---|---|---|
 | 0.1.0 | 08/12/2026 | Primeira versão |
-| 0.2.0 | 09/12/2026 | Cada tentativa tem duração própria (tabela das tipologias); na 0.1.0, o fracionamento, a renda incompatível, a empresa de fachada e os valores redondos se espalhavam pelo período inteiro. Transferências isoladas, sem tipologia (`--fracao-isolada`). O manifesto passa a trazer as transações e a duração das tentativas por tipologia |
+| 0.2.0 | 09/12/2026 | Cada tentativa tem duração própria (tabela das tipologias); na 0.1.0, o fracionamento, a renda incompatível, a empresa de fachada e os valores redondos se espalhavam pelo período inteiro. Transferências isoladas, sem tipologia (`--fracao-isolada`), com valor de mediana fixa de R$ 1.500 e TED em 30% dos casos. O manifesto passa a trazer as transações e a duração das tentativas por tipologia |
+| 0.3.0 | 09/12/2026 | A transferência isolada copia o formato e o valor de uma transferência normal da própria conta de origem (defeito da 0.2.0, abaixo). O resto não mudou |
 
 Uma versão nova gera outro mundo com a mesma semente. Cada par (versão, semente) é um conjunto diferente (RN-M12), e
-um estudo que usou uma versão só se repete com ela: o estudo dos dois cenários usou a 0.1.0 (commit `7e50fde`).
+um estudo que usou uma versão só se repete com ela: o estudo dos dois cenários usou a 0.1.0 (commit `7e50fde`), e a
+primeira rodada da BR0, a 0.2.0 (commit `55f874c`).
 
 **Conferência da 0.2.0** (09/12/2026, mundo 42, sem treinar nenhum modelo; consulta anotada no
 [registro de uso](../../docs/projeto/TRILHA_DO_MODELO.md#32-registro-de-uso)):
@@ -162,12 +164,12 @@ um estudo que usou uma versão só se repete com ela: o estudo dos dois cenário
   - 318 dos 1.004 (32%) são transferências isoladas;
   - a duração mediana das tentativas vai de 6 horas (camadas entre bancos) a 15 dias (empresa de fachada).
 
-**Defeito conhecido da 0.2.0** (achado na [BR0](../trilha_modelo/BR0_RELATORIO.md#4-análise-complementar-as-transferências-isoladas-ficaram-fáceis),
+**Defeito da 0.2.0, corrigido na 0.3.0** (achado na [BR0](../trilha_modelo/BR0_RELATORIO.md#4-análise-complementar-as-transferências-isoladas-ficaram-fáceis),
 09/12/2026): as transferências isoladas que saem de pessoa física são fáceis de achar. O PIX isolado delas tem
 mediana de R$ 1.362, contra R$ 54 do PIX normal de pessoa física, e uma pessoa física quase nunca faz TED no movimento
 normal. Um modelo treinado no mundo 201 alertou de 0,56 a 0,69 delas, enquanto no IBM os positivos sem padrão têm
-recall de cerca de 0,03. A correção, para a 0.3.0, é tirar o valor e o formato da isolada do movimento normal da
-própria conta de origem.
+recall de cerca de 0,03. Na 0.3.0, o valor e o formato da isolada vêm do movimento normal da própria conta de
+origem.
 
 ## Regras
 

@@ -98,6 +98,24 @@ def test_transferencias_isoladas_sao_uma_por_tentativa_na_fracao_pedida(mundo_lo
         g.gerar(g.Parametros(**{**PEQUENO.__dict__, "fracao_isolada": 1.0}))
 
 
+def test_transferencia_isolada_copia_o_movimento_normal_da_conta(mundo_longo):
+    # Versão 0.3.0: na 0.2.0, o PIX isolado de pessoa física tinha mediana de R$ 1.362, contra R$ 54 do PIX normal,
+    # e um modelo achava a maioria das isoladas (BR0).
+    t, pad, contas = mundo_longo["transacoes"], mundo_longo["padroes"], mundo_longo["contas"]
+    tipo = dict(zip(contas["banco"].astype(str) + "-" + contas["conta"], contas["tipo"]))
+    origem = t["banco_origem"].astype(str) + "-" + t["conta_origem"]
+    iso = t["id_transacao"].isin(pad.loc[pad["tipologia"] == g.ISOLADA, "id_transacao"]).to_numpy()
+    normal = (t["rotulo"] == 0).to_numpy()
+    assert set(t.loc[iso, "formato"]) <= {"PIX", "TED"}
+    # Cada isolada tem, na mesma conta, uma transferência normal do mesmo formato com valor parecido.
+    moldes = t[normal].assign(origem=origem[normal]).groupby(["origem", "formato"])["valor_pago"].apply(np.array)
+    for o, f, v in zip(origem[iso], t.loc[iso, "formato"], t.loc[iso, "valor_pago"]):
+        assert ((moldes[(o, f)] >= v / 1.25 - 0.01) & (moldes[(o, f)] <= v / 0.8 + 0.01)).any()
+    pf = origem.map(tipo).eq("PF").to_numpy() & (t["formato"] == "PIX").to_numpy()
+    razao = t.loc[iso & pf, "valor_pago"].median() / t.loc[normal & pf, "valor_pago"].median()
+    assert 0.5 < razao < 2
+
+
 def test_manifesto_descreve_tipologias_e_duracao(mundo, tmp_path):
     c = g.salvar(tmp_path, PEQUENO, mundo)["contagens"]
     assert sum(c["transacoes_por_tipologia"].values()) == c["lavagem"]

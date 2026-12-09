@@ -138,6 +138,9 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
   tipologia (`--fracao-isolada`, 30% das transações de lavagem), e o manifesto traz a duração das tentativas. A mesma
   semente gera outro mundo; o estudo dos dois cenários só se repete com a 0.1.0 (commit `7e50fde`), e o script dele
   para com outra versão.
+- Gerador brasileiro 0.3.0 (R38): a transferência isolada copia o formato e o valor de uma transferência normal da
+  própria conta de origem. Na 0.2.0, as isoladas de pessoa física tinham valor alto demais e usavam TED, e um modelo
+  achava a maioria delas (BR0). A primeira rodada da BR0 só se repete com a 0.2.0 (commit `55f874c`).
 
 ### Documentação e processo
 - Trilha de melhoria do modelo ([`docs/projeto/TRILHA_DO_MODELO.md`](docs/projeto/TRILHA_DO_MODELO.md)), ainda como

@@ -19,7 +19,8 @@ O que ele simula:
   incompatível, empresa de fachada, camadas entre bancos e valores redondos.
   Cada tentativa dura de algumas horas a três semanas (versão 0.2.0);
 * transferências isoladas: lavagem sem tipologia estruturada, uma transferência
-  de valor e formato comuns por tentativa (versão 0.2.0);
+  por tentativa, com o formato e o valor de uma transferência normal da própria
+  conta de origem (versão 0.2.0; valor e formato copiados desde a 0.3.0);
 * a visão de uma instituição: o arquivo opcional com só as transações em que um
   banco é origem ou destino, como esse banco veria.
 
@@ -54,7 +55,7 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 import numpy as np
 import pandas as pd
 
-VERSAO = "0.2.0"
+VERSAO = "0.3.0"
 MOEDA = "Brazil Real"  # nome usado pelo IBM AML: o modelo distribuído conhece o câmbio dela
 FORMATOS = ("PIX", "TED", "Boleto", "Cartão", "Espécie")
 FORMATOS_IBM = {"PIX": "ACH", "TED": "Wire", "Boleto": "Cheque", "Cartão": "Credit Card", "Espécie": "Cash"}
@@ -458,29 +459,43 @@ def _valores_redondos(w: Mundo, t: int) -> None:
 def _transferencias_isoladas(w: Mundo, primeira: int, n: int) -> None:
     """``n`` transferências de lavagem sem tipologia estruturada, cada uma uma tentativa.
 
-    Valor e formato comuns (PIX ou TED, mediana de R$ 1.500), em qualquer dia. Metade sai de uma conta que já
-    participou de uma tentativa estruturada; a outra metade, de qualquer cliente. Representa a lavagem que não segue
-    uma tipologia conhecida: no HI-Small, 37% dos positivos da validação não estão no arquivo de padrões.
+    Cada uma copia o formato e o valor (de 80% a 125% dele) de um PIX ou de uma TED normal da própria conta de
+    origem, num dia qualquer e para um cliente qualquer. Metade sai de uma conta que já participou de uma tentativa
+    estruturada; a outra metade, de qualquer cliente que faz PIX ou TED. Representa a lavagem que não segue uma
+    tipologia conhecida: no HI-Small, 37% dos positivos da validação não estão no arquivo de padrões, e um modelo
+    acha poucos deles.
+
+    Na 0.2.0, o valor tinha mediana fixa de R$ 1.500 e o formato era TED em 30% dos casos. Para uma pessoa física,
+    isso destoava do movimento normal, e um modelo achava a maioria delas (BR0, 09/12/2026).
     """
     if n <= 0:
         return
     rng = w.rng
-    tentativa = np.concatenate(w._livro["tentativa"])
-    envolvidas = np.concatenate([np.concatenate(w._livro["o"])[tentativa >= 0],
-                                 np.concatenate(w._livro["d"])[tentativa >= 0]]).astype(np.int64)
-    envolvidas = np.unique(envolvidas[w.papel[envolvidas] == "cliente"])
-    clientes = np.concatenate([w.pf, w.pj])
-    origem = rng.choice(clientes, n)
+    livro = {k: np.concatenate(w._livro[k]) for k in ("o", "d", "formato", "valor", "tentativa")}
+    o = livro["o"].astype(np.int64)
+    lavagem = livro["tentativa"] >= 0
+    envolvidas = np.concatenate([o[lavagem], livro["d"][lavagem].astype(np.int64)])
+    # Transferências normais que servem de molde: PIX ou TED de um cliente para outra conta, fora de qualquer
+    # tentativa (a transferência para a própria conta sai do arquivo no fim).
+    molde = np.flatnonzero(~lavagem & np.isin(livro["formato"], ("PIX", "TED")) & (w.papel[o] == "cliente")
+                           & (o != livro["d"].astype(np.int64)))
+    molde = molde[np.argsort(o[molde], kind="stable")]
+    contas, inicio, quantos = np.unique(o[molde], return_index=True, return_counts=True)
+    envolvidas = np.intersect1d(envolvidas, contas)
+    origem = rng.choice(contas, n)
     da_tentativa = rng.random(n) < 0.5
     if len(envolvidas) and da_tentativa.any():
         origem[da_tentativa] = rng.choice(envolvidas, int(da_tentativa.sum()))
+    k = np.searchsorted(contas, origem)
+    escolhido = molde[inicio[k] + (rng.random(n) * quantos[k]).astype(np.int64)]
+    formato = livro["formato"][escolhido].astype(str)
+    valores = _valor(livro["valor"][escolhido].astype(float) * rng.uniform(0.8, 1.25, n))
+    clientes = np.concatenate([w.pf, w.pj])
     destino = rng.choice(clientes, n)
     repetido = destino == origem
     destino[repetido] = rng.choice(clientes, int(repetido.sum()))
-    formato = np.where(rng.random(n) < 0.7, "PIX", "TED")
     minuto = np.where(formato == "TED", w.minutos("TED", n), w.minutos("PIX", n))
-    w.registrar(minuto, origem, destino, _valor(rng.lognormal(np.log(1_500), 0.9, n)), formato,
-                primeira + np.arange(n))
+    w.registrar(minuto, origem, destino, valores, formato, primeira + np.arange(n))
 
 
 GERADORES: Dict[str, Callable[[Mundo, int], None]] = {
