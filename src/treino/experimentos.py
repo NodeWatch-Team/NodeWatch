@@ -7,6 +7,10 @@ Protocolo:
 3. escolha da configuração e do limiar SÓ na validação;
 4. o artefato é salvo (procedimento congelado);
 5. ``avaliar_lavagem`` usa o teste uma vez, com o artefato salvo, sem reajustes.
+
+Com ``[financeiro].separar_por_tentativa = true`` (decisão 0003, RN-M08-v2), a validação e o teste também são
+medidos sem a continuação de tentativas iniciadas em período anterior, e a configuração é escolhida pela AP sem
+continuação. Desligada por padrão, para o modelo distribuído continuar reproduzível.
 """
 
 from __future__ import annotations
@@ -23,6 +27,7 @@ from sklearn.metrics import average_precision_score
 
 from src.treino import auditoria
 from src.treino.avaliacao import calibracao_binaria, limiar_max_f1, metricas_binarias, recall_por_grupo
+from src.treino.protocolo import continuacao_de_tentativa
 from src.ml.config import pasta_artefatos
 from src.ml.ingestao import ErroDados, casar_padroes, ler_contas, ler_hismall, ler_padroes
 from src.ml.modelos import CabecaClassificacao, ModeloUnificado, grade_financeira
@@ -32,6 +37,7 @@ from src.ml.preparacao import (
     amostrar_treino_financeiro,
     atribuir_split_financeiro,
     atributos_financeiros,
+    minuto_de,
     montar_pipeline_financeiro,
 )
 
@@ -103,6 +109,8 @@ def treinar_lavagem(cfg: Dict[str, Any]) -> Dict[str, Any]:
     Xtr, Xva = X.iloc[:cortes[0]], X.iloc[cortes[0]:cortes[1]]
     ytr, yva = y[idx_tr], y[idx["validacao"]]
     prep.registrar_quantis(Xtr)
+    separar = bool(fin.get("separar_por_tentativa", False))
+    manter_va, info_separacao = _separacao_validacao(t, idx["validacao"], yva, casados, fin) if separar else (None, None)
 
     cache = pasta / "cache"
     cache.mkdir(parents=True, exist_ok=True)
@@ -120,12 +128,14 @@ def treinar_lavagem(cfg: Dict[str, Any]) -> Dict[str, Any]:
     resultados: List[Dict[str, Any]] = []
     base_va = np.full(len(yva), prep.taxa_base)
     resultados.append({"nome": "prevalencia", "familia": "baseline", "params": {},
-                       "validacao": {"average_precision": float(average_precision_score(yva, base_va))}})
+                       "validacao": {"average_precision": float(average_precision_score(yva, base_va)),
+                                     **_ap_sem_continuacao(yva, base_va, manter_va)}})
     formato_va = t["formato"].astype(str).to_numpy()[idx["validacao"]]
     score_fmt = pd.Series(formato_va).map(prep.taxa_formato).fillna(prep.taxa_base).to_numpy()
     lim_fmt = limiar_max_f1(yva, score_fmt)
     resultados.append({"nome": "taxa_do_formato", "familia": "baseline", "params": {},
                        "validacao": {"average_precision": float(average_precision_score(yva, score_fmt)),
+                                     **_ap_sem_continuacao(yva, score_fmt, manter_va),
                                      **{f"{k}_no_limiar": v for k, v in lim_fmt.items()}}})
     melhor = None
     for cand in grade_financeira(fin["grade"], semente, n_jobs):
@@ -135,13 +145,20 @@ def treinar_lavagem(cfg: Dict[str, Any]) -> Dict[str, Any]:
         s_va = _proba(pipe, Xva, [0, 1], fin["tamanho_lote_previsao"])[:, 1]
         ap = float(average_precision_score(yva, s_va))
         lim = limiar_max_f1(yva, s_va)
-        m = {"average_precision": ap, **{f"{k}_no_limiar": v for k, v in lim.items()},
+        m = {"average_precision": ap, **_ap_sem_continuacao(yva, s_va, manter_va),
+             **{f"{k}_no_limiar": v for k, v in lim.items()},
              "segundos": round(time.perf_counter() - t0, 1)}
         resultados.append({"nome": cand.nome, "familia": cand.familia, "params": cand.params, "validacao": m})
-        _log(f"lavagem: {cand.nome} AP val={ap:.4f} ({m['segundos']} s)")
-        if melhor is None or ap > melhor[0]:
-            melhor = (ap, cand, pipe, s_va, lim)
-    ap, cand, pipe, s_va, lim = melhor
+        chave = m["average_precision_sem_continuacao"] if separar else ap
+        extra = f", sem continuação={chave:.4f}" if separar else ""
+        _log(f"lavagem: {cand.nome} AP val={ap:.4f}{extra} ({m['segundos']} s)")
+        if melhor is None or chave > melhor[0]:
+            melhor = (chave, ap, cand, pipe, s_va, lim)
+    chave, ap, cand, pipe, s_va, lim = melhor
+    protocolo: Dict[str, Any] = {}
+    if separar:
+        protocolo = {"separar_por_tentativa": True, "ap_validacao_sem_continuacao": chave,
+                     "continuacao_validacao": info_separacao}
 
     versao = f"lavagem-{_agora()}"
     cab = CabecaClassificacao(
@@ -152,7 +169,9 @@ def treinar_lavagem(cfg: Dict[str, Any]) -> Dict[str, Any]:
             "arquivo": dados.arquivo, "sha256": dados.sha256,
             "treinado_ate": fin["treino_ate"],
             "limites": {k: fin[k] for k in ("inicio", "treino_ate", "validacao_ate", "teste_ate", "inicio_cauda")},
-            "criterio_selecao": "maior average precision na validação (distribuição original)",
+            "criterio_selecao": ("maior average precision na validação sem a continuação de tentativas iniciadas "
+                                 "no treino (decisão 0003)") if separar
+                                else "maior average precision na validação (distribuição original)",
             "criterio_limiar": "maior F1 da classe lavagem na validação (sem custos fornecidos)",
             "limiar_validacao": lim, "ap_validacao": ap,
             "fracao_negativos_treino": fin["fracao_negativos_treino"],
@@ -162,6 +181,7 @@ def treinar_lavagem(cfg: Dict[str, Any]) -> Dict[str, Any]:
             "limiar_baseline_formato": lim_fmt["limiar"],
             "arquivos_pendentes": pendentes,
             "aviso": "Pontuação de lavagem; não é fraude confirmada nem probabilidade calibrada.",
+            **protocolo,
         },
     )
     modelo = ModeloUnificado.carregar_ou_novo(pasta)
@@ -175,9 +195,32 @@ def treinar_lavagem(cfg: Dict[str, Any]) -> Dict[str, Any]:
         "arquivos_pendentes": pendentes,
         "splits": aud["splits"],
     }
+    if separar:
+        rel["separacao_por_tentativa"] = info_separacao
     _salvar_json(rel, pasta / "resultados" / "treino_lavagem.json")
     _log(f"lavagem: escolhido {cand.nome}; limiar {lim['limiar']:.4f}")
     return rel
+
+
+def _separacao_validacao(t: pd.DataFrame, idx_va: np.ndarray, yva: np.ndarray, casados: Optional[pd.DataFrame],
+                         fin: Dict[str, Any]):
+    """Máscara das linhas da validação que ficam (as que não são continuação de tentativa do treino)."""
+    if casados is None:
+        raise ErroDados("separar_por_tentativa = true exige o arquivo de padrões em [financeiro].padroes.")
+    cont = continuacao_de_tentativa(t["id_transacao"].to_numpy()[idx_va], casados, minuto_de(fin["treino_ate"]))
+    manter = ~cont
+    if yva[manter].sum() == 0:
+        raise ErroDados("Sem positivos na validação depois de excluir a continuação de tentativas do treino.")
+    info = {"linhas_excluidas": int(cont.sum()), "positivos_excluidos": int(yva[cont].sum()),
+            "positivos_restantes": int(yva[manter].sum())}
+    _log(f"lavagem: separação por tentativa na validação: {info}")
+    return manter, info
+
+
+def _ap_sem_continuacao(y: np.ndarray, score: np.ndarray, manter: Optional[np.ndarray]) -> Dict[str, float]:
+    if manter is None:
+        return {}
+    return {"average_precision_sem_continuacao": float(average_precision_score(y[manter], score[manter]))}
 
 
 def avaliar_lavagem(cfg: Dict[str, Any]) -> Dict[str, Any]:
@@ -203,24 +246,45 @@ def avaliar_lavagem(cfg: Dict[str, Any]) -> Dict[str, Any]:
         s_fmt = pd.Series(bloco["_formato"]).map(prep.taxa_formato).fillna(prep.taxa_base).to_numpy()
         r["baseline_formato"] = metricas_binarias(y, s_fmt, cab.metadados["limiar_baseline_formato"], dia)
         if nome == "teste":
+            casados = _ler_casados(cfg)
             r["calibracao"] = calibracao_binaria(y, score)
-            r["padroes"] = _avaliar_por_padrao(cfg, bloco, score >= cab.limiar_alerta)
+            r["padroes"] = _avaliar_por_padrao(cfg, bloco, score >= cab.limiar_alerta, casados)
+            if cfg["financeiro"].get("separar_por_tentativa", False):
+                if casados is None:
+                    raise ErroDados("separar_por_tentativa = true exige o arquivo de padrões em [financeiro].padroes.")
+                cont = continuacao_de_tentativa(bloco["_id_transacao"].to_numpy(), casados,
+                                                minuto_de(cfg["financeiro"]["validacao_ate"]))
+                manter = ~cont
+                r["modelo_sem_continuacao"] = metricas_binarias(y[manter], score[manter], cab.limiar_alerta,
+                                                                dia[manter])
+                r["separacao_por_tentativa"] = {"linhas_excluidas": int(cont.sum()),
+                                                "positivos_excluidos": int(y[cont].sum()),
+                                                "positivos_restantes": int(y[manter].sum())}
         resultado[nome] = r
         _log(f"lavagem: {nome} AP={r['modelo']['average_precision']} F1={r['modelo']['f1']:.4f}")
     _salvar_json(resultado, pasta / "resultados" / "avaliacao_lavagem.json")
     return resultado
 
 
-def _avaliar_por_padrao(cfg: Dict[str, Any], bloco: pd.DataFrame, alerta: np.ndarray) -> Dict[str, Any]:
+def _ler_casados(cfg: Dict[str, Any]) -> Optional[pd.DataFrame]:
+    """Linhas do arquivo de padrões casadas com as transações, ou ``None`` sem o arquivo."""
     fin = cfg["financeiro"]
     p_padroes = _opcional(fin["padroes"])
     if p_padroes is None:
-        return {"status": "pendente", "motivo": "HI-Small_Patterns.txt não disponível"}
+        return None
     dados = ler_hismall(fin["transacoes"])
     casados = casar_padroes(dados, ler_padroes(p_padroes)).dropna(subset=["id_transacao"])
     casados["id_transacao"] = casados["id_transacao"].astype(np.int64)
+    return casados
+
+
+def _avaliar_por_padrao(cfg: Dict[str, Any], bloco: pd.DataFrame, alerta: np.ndarray,
+                        casados: Optional[pd.DataFrame]) -> Dict[str, Any]:
+    fin = cfg["financeiro"]
+    if casados is None:
+        return {"status": "pendente", "motivo": "HI-Small_Patterns.txt não disponível"}
+    casados = casados.copy()
     inicio = casados.groupby("tentativa")["minuto"].transform("min")
-    from src.ml.preparacao import minuto_de
     casados["ja_iniciada_antes_do_teste"] = inicio < minuto_de(fin["validacao_ate"])
     pos = bloco[bloco["_rotulo"] == 1][["_id_transacao"]].assign(alerta=alerta[bloco["_rotulo"].to_numpy() == 1])
     m = pos.merge(casados.drop_duplicates("id_transacao")[["id_transacao", "tipo_padrao", "ja_iniciada_antes_do_teste"]],
@@ -240,7 +304,6 @@ def _avaliar_por_padrao(cfg: Dict[str, Any], bloco: pd.DataFrame, alerta: np.nda
 
 def gerar_exemplo_lavagem(cfg: Dict[str, Any], dia: str = "2022-09-10") -> Path:
     """Transações de um dia do teste no formato HI-Small, sem ``Is Laundering``."""
-    from src.ml.preparacao import minuto_de
     dados = ler_hismall(cfg["financeiro"]["transacoes"])
     t = dados.trans
     ini = minuto_de(dia)

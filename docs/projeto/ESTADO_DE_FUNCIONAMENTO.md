@@ -15,6 +15,8 @@ Também em 08/12/2026, a validade das métricas do modelo entrou na matriz como 
 o plano na [trilha de melhoria do modelo](TRILHA_DO_MODELO.md).
 Ainda em 08/12/2026, a etapa M0 da trilha mediu a variação do modelo entre sementes (linha "Modelo"), e o gerador de
 dados brasileiros passou pelo painel no ambiente de teste (linha "Pesquisa").
+Em 09/12/2026, a decisão 0003 trouxe o protocolo de treino e avaliação, e o treino ganhou a opção
+`separar_por_tentativa` (linha "Treino (CLI)"). O painel e o modelo distribuído não mudaram.
 
 | status | significado |
 |---|---|
@@ -65,6 +67,7 @@ dados brasileiros passou pelo painel no ambiente de teste (linha "Pesquisa").
 | Pesquisa | Gerador de dados brasileiros inventados, no painel | Funciona | Ambiente de teste, em 08/12/2026 | 128.402 transações validadas e pontuadas. Com os formatos brasileiros, nenhum alerta e aviso de formatos fora do treino; com os formatos do IBM, 7.256 alertas e precisão de cerca de 2,2% ([gerador](../../pesquisa/gerador_brasil/README.md)) |
 | Treino (CLI) | Ajuda, `tarefas`, `prever` | Funciona | Linha de comando | `tarefas`: "lavagem: treinada"; `prever` no exemplo IBM: 2 previsões |
 | Treino (CLI) | `auditar`, `treinar`, `avaliar` com o HI-Small | Não verificado | Precisa do HI-Small e do `ml_config.local.toml` | Cobertos por `test_treino_cli.py` com dados sintéticos |
+| Treino (CLI) | `separar_por_tentativa = true` (decisão 0003) | Não verificado com o HI-Small | Rodar no HI-Small consultaria o teste de novo com `avaliar` | Coberto por `test_protocolo.py` com dados sintéticos e arquivo de padrões; a mesma separação foi usada na M0, só na validação |
 | Scripts | `scripts/gerar_exemplos.py` | Funciona | Execução | Arquivos idênticos aos versionados |
 | Scripts | `scripts/site/preparar_imagens.py` | Funciona (corrigido) | Execução + teste | Corrigido em `8e5741b`; `test_imagens_do_site.py` |
 | Scripts | `scripts/docs/gerar_pdf.py` | Funciona | Execução | Manual com 33 páginas e apresentação com 19, com todas as figuras |

@@ -45,7 +45,7 @@ O que mudou em cada versão: [`CHANGELOG.md`](../../CHANGELOG.md).
 | Execução | Pipeline em etapas medidas, sessão da aba, cancelamento, resultado parcial, histórico de análises |
 | Operação | Desempenho (CPU, RAM, latência, vazão), logs sem dados sensíveis, métricas oficiais do modelo |
 | Assistente | Modo local; Sentinel AI opcional, com autorização, contexto verificado e respostas que separam fatos de hipóteses |
-| ML offline | Auditoria, treino, avaliação e previsão em arquivo pela linha de comando, com o protocolo de RN-M08 |
+| ML offline | Auditoria, treino, avaliação e previsão em arquivo pela linha de comando, com o protocolo de RN-M08-v2 e RN-M12 |
 | Pesquisa | Estudos em `pesquisa/` que medem hipóteses sem mexer no modelo distribuído |
 | Divulgação | Site, manual, apresentação e documentação, com números de fonte versionada |
 
@@ -110,7 +110,7 @@ Responda, nesta ordem. A primeira resposta que leva a uma classe decide.
 | 1 | Ajuda o analista a decidir o que investigar primeiro ou a verificar um caso, ou mantém o sistema funcionando? | Continue. Se não: **classe D** (fora do escopo) |
 | 2 | Faz o sistema agir sobre a transação ou o cliente, afirmar fraude ou expor o servidor fora da máquina? | **Classe D**, salvo decisão que mude RN-P01, RN-P03 ou RN-O01 |
 | 3 | Usa o rótulo, as tipologias ou informação do futuro como entrada do modelo? | **Classe D** (RN-M02, RN-M03) |
-| 4 | Muda o modelo, os atributos, o limiar, a escala, as faixas ou os motivos? | **Classe C**, com o protocolo de RN-M08 e RN-M11 |
+| 4 | Muda o modelo, os atributos, o limiar, a escala, as faixas ou os motivos? | **Classe C**, com o protocolo de RN-M08-v2, RN-M11 e RN-M12 |
 | 5 | Envia dados para fora da máquina, acrescenta dependência no frontend ou muda alguma regra de negócio? | **Classe C** |
 | 6 | Acrescenta comportamento novo sem mudar nenhuma regra? | **Classe B** |
 | 7 | Corrige defeito, texto, documentação ou dependência, sem mudar comportamento acordado? | **Classe A** |

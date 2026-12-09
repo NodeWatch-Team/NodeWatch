@@ -148,7 +148,7 @@ item, está no [estado de funcionamento](ESTADO_DE_FUNCIONAMENTO.md).
   - se R16 trocar o modelo, R17 e R18 se fazem sobre o modelo novo.
 - **Pronto quando:**
   - a decisão está registrada;
-  - o protocolo de RN-M08 e RN-M11 foi seguido;
+  - o protocolo de RN-M08-v2, RN-M11 e RN-M12 foi seguido;
   - os arquivos de `modelos/` foram distribuídos de novo;
   - a nova versão MAIOR está no CHANGELOG.
 - **Riscos de desvio:**

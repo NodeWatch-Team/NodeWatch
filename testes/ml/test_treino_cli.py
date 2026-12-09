@@ -57,6 +57,9 @@ def test_treino_avaliacao_e_previsao_pela_cli(projeto: Path):
     assert modelo.tarefas_disponiveis() == {"lavagem": "treinada"} and list(modelo.codificadores) == ["financeiro"]
     cab = modelo.cabeca("lavagem")
     assert 0 < cab.limiar_alerta < 1 and len(cab.colunas_entrada) == len(modelo.codificadores["financeiro"].colunas)
+    # Sem separar_por_tentativa (padrão), o treino é o do modelo distribuído: nada da decisão 0003 nos metadados.
+    assert "separar_por_tentativa" not in cab.metadados
+    assert cab.metadados["criterio_selecao"] == "maior average precision na validação (distribuição original)"
     assert _cli(projeto, "avaliar") == 0
     aval = json.loads((projeto / "artefatos" / "resultados" / "avaliacao_lavagem.json").read_text(encoding="utf-8"))
     assert aval["tarefa"] == "lavagem" and "teste" in aval

@@ -54,8 +54,9 @@ treino offline. A arquitetura e os fluxos estão no
 |---|---|
 | `cli.py` | Linha de comando: `auditar`, `treinar`, `avaliar`, `prever`, `exemplos`, `tarefas`, `relatorio`, `documentar` |
 | `auditoria.py` | Auditoria dos dados do HI-Small, refeita a cada execução |
-| `experimentos.py` | Treino com escolha na validação e avaliação única no teste |
+| `experimentos.py` | Treino com escolha na validação e avaliação única no teste. Com `separar_por_tentativa`, escolhe pela AP sem continuação de tentativa e mede o teste também assim |
 | `avaliacao.py` | Métricas: precisão, recall, F1, average precision, recall@k |
+| `protocolo.py` | Protocolo da decisão 0003: continuação de tentativa, blocos de tempo, bootstrap pareado, resumo entre sementes e critério de ganho |
 | `relatorio.py` | Gera `docs/ml/RELATORIO_ML.md`, o dicionário de dados e os esquemas |
 
 ## Como usar

@@ -120,6 +120,12 @@ As amostras mostram o formato da saída, não uma seleção representativa.
 
 ## Protocolo, em resumo
 
+**Desde 09/12/2026, o protocolo é o da [decisão 0003](../decisoes/0003-protocolo-de-treino-e-avaliacao.md)**
+(RN-M08-v2, RN-M09-v2 e RN-M12), para qualquer conjunto. Ele exige: separação por tentativa, 5 sementes, critério de
+ganho, registro antes de treinar e registro de uso de cada conjunto. Para treinar um candidato novo, ponha
+`separar_por_tentativa = true` no `ml_config.local.toml`, com `padroes` configurado. O resumo abaixo descreve como o
+modelo distribuído foi treinado, antes da decisão.
+
 ### Lavagem
 - **Divisão temporal por dia:**
   - treino 01–06/09;
@@ -176,6 +182,7 @@ src/treino/        só offline (não roda no servidor)
   experimentos.py        treino/validação/teste
   auditoria.py           verificações de dados refeitas a cada execução
   avaliacao.py           métricas (precisão, recall, F1, AP, calibração, recall por grupo)
+  protocolo.py           protocolo da decisão 0003 (tentativa, sementes, bootstrap pareado, ganho)
   relatorio.py           relatório e dicionário gerados dos resultados
 ```
 

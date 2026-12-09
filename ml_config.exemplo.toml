@@ -20,5 +20,9 @@ validacao_ate = "2022-09-09"
 teste_ate = "2022-09-11"
 inicio_cauda = "2022-09-11"
 fracao_negativos_treino = 0.2
+# Decisão 0003 (RN-M08-v2): com `true`, a validação e o teste excluem a continuação de tentativas iniciadas em
+# período anterior, e a configuração é escolhida pela AP sem continuação. Exige `padroes`. Fica `false` para o
+# modelo distribuído continuar reproduzível; treino de candidato novo usa `true`.
+separar_por_tentativa = false
 grade = "completa"
 tamanho_lote_previsao = 250000

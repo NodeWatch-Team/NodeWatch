@@ -4,6 +4,15 @@ Plano para refazer o treino e a avaliação do modelo de lavagem com um protocol
 para aproximar o NodeWatch do que um banco vê de verdade. Junta numa lista só os problemas que hoje estão espalhados
 em vários relatórios, diz o efeito de cada um e propõe etapas em ordem, cada uma com critério de pronto.
 
+**Nota de 09/12/2026: M1 feita.** O protocolo virou regra pela
+[decisão 0003](../decisoes/0003-protocolo-de-treino-e-avaliacao.md): RN-M08-v2, RN-M09-v2 e a regra nova RN-M12. Ele
+vale para o cenário estrangeiro (IBM AML) e para o brasileiro (gerador e, um dia, dados de um banco). A métrica
+principal passa a ser a AP sem continuação. Um candidato só é melhor se a média dele superar a da referência por mais
+de 0,016 (a amplitude da M0) e se o intervalo de 95% do bootstrap pareado ficar acima de zero. Isso substitui o
+critério "0,026 ou 0,016" da nota de 08/12/2026. A separação por tentativa está em `src/treino/` (opção
+`separar_por_tentativa`, desligada por padrão), com teste automatizado. As etapas M2, M3 e M4 já podem começar,
+cada uma com registro antes.
+
 **Nota de 08/12/2026: M0 feita e M7 começada.** A M0 rodou no mesmo dia, como registrada
 ([relatório](../../pesquisa/trilha_modelo/M0_RELATORIO.md)). Só pela semente do treino, a AP de validação vai de
 0,472 a 0,498, e sem a continuação de tentativas, de 0,212 a 0,228. O modelo distribuído (0,499) é o topo dessa

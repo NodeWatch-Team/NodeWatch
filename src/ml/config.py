@@ -42,6 +42,10 @@ PADRAO: Dict[str, Any] = {
         # Fração de negativos do TREINO mantida no ajuste (com peso 1/fração).
         # Validação e teste nunca são subamostrados.
         "fracao_negativos_treino": 0.2,
+        # Decisão 0003 (RN-M08-v2): exclui da validação e do teste a continuação de tentativas iniciadas em
+        # período anterior e escolhe pela AP sem continuação. Exige ``padroes``. Desligada para o modelo
+        # distribuído continuar reproduzível.
+        "separar_por_tentativa": False,
         "grade": "completa",
         "tamanho_lote_previsao": 250_000,
     },

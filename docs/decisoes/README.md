@@ -8,6 +8,7 @@ datadas no topo, sem apagar o registro original.
 |---|---|---|
 | [0001](0001-grafos-e-ml.md) | Grafos e Machine Learning: o modelo fica com a estrutura de 1 salto; o grafo do painel é para investigação | 15/11/2026 |
 | [0002](0002-estrutura-do-repositorio.md) | Estrutura do repositório e da documentação: `docs/` por tipo de leitura, documento principal, pastas acadêmicas pelo nome da disciplina | 07/12/2026 |
+| [0003](0003-protocolo-de-treino-e-avaliacao.md) | Protocolo de treino e avaliação do modelo, para qualquer conjunto: separação por tentativa, 5 sementes, critério de ganho, registro antes de treinar e papel de cada conjunto (RN-M08-v2, RN-M09-v2, RN-M12) | 09/12/2026 |
 
 ## Como registrar uma decisão
 

@@ -22,7 +22,8 @@ sem o HI-Small, sem chave de API e sem rede: usa dados sintéticos e pastas temp
 | `ml/test_inferencia_deterministica.py` | `src/ml/modelos.py`, `previsao.py` | RN-M07 |
 | `ml/test_provisionamento.py` | `src/ml/provisionamento.py` e `modelos/` | RN-M06, RN-M11 |
 | `ml/test_formatos_e_resultados.py` | `src/ml/formatos.py`, `resultados_oficiais.py` | RN-D01, RN-D07, RN-E08 |
-| `ml/test_treino_cli.py` | `src/treino/` | RN-M01, RN-M08, RN-M09 |
+| `ml/test_treino_cli.py` | `src/treino/` | RN-M01, RN-M08-v2, RN-M09-v2 |
+| `ml/test_protocolo.py` | `src/treino/protocolo.py` e a opção `separar_por_tentativa` do treino | RN-M08-v2, RN-M09-v2 |
 | `ml/test_hi_large_avaliacao.py` | `pesquisa/hi_large/scripts/` | (pesquisa; não toca no modelo distribuído) |
 | `ml/test_gerador_brasil.py` | `pesquisa/gerador_brasil/gerar_dados.py` e as métricas da M0 (`pesquisa/trilha_modelo/scripts/`) | RN-C05; o arquivo gerado passa na validação do painel |
 | `painel/test_score.py` | `src/painel/score.py` | RN-S01 a RN-S04 |

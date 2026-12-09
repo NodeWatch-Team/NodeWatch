@@ -68,26 +68,26 @@ interface pedida pela equipe; também só entram se a equipe escolher.
 ## 3. Depois: exigem decisão registrada (classe C)
 
 Vêm dos trabalhos futuros já documentados no manual (13.7), no RFC (seção 12), na Sprint 4 (5.3) e na decisão 0001
-(4.7). Cada um precisa de uma decisão em `docs/decisoes/` antes do código, e os que mexem no modelo seguem RN-M08 e
-RN-M11.
+(4.7). Cada um precisa de uma decisão em `docs/decisoes/` antes do código, e os que mexem no modelo seguem RN-M08-v2,
+RN-M11 e RN-M12 (protocolo da [decisão 0003](../decisoes/0003-protocolo-de-treino-e-avaliacao.md)).
 
 | ID | Item | Regras afetadas | Pré-requisito | Valor esperado |
 |---|---|---|---|---|
 | R15 | **Histórico anterior ao arquivo** no painel (o estado incremental já tem carga inicial e a linha de comando já aceita `--historico`) | RN-M05 | Definir de onde vem o histórico e como o analista o escolhe sem rota que aceite caminho (RN-D08) | Alto: reduz o `historico_incompleto` (no LI-Small, 41% das transações; recall 0,084 contra 0,242) |
-| R16 | Medir candidatos congelados pela validação num **período novo** (ex.: HI-Medium), incluindo o XGBoost | RN-M08, RN-M11 | Dados do período novo; XGBoost como dependência só se vencer | Alto: única forma de trocar o modelo com evidência |
+| R16 | Medir candidatos congelados pela validação num **período novo** (ex.: HI-Medium), incluindo o XGBoost | RN-M08-v2, RN-M11, RN-M12 | Dados do período novo; XGBoost como dependência só se vencer | Alto: única forma de trocar o modelo com evidência |
 | R17 | Escolher o limiar por **custo de erro ou capacidade de investigação** em vez do máximo F1 | RN-S02 (o 701 continua sendo o limiar; o bruto muda) | Custos ou capacidade fornecidos por alguém da área | Médio |
 | R18 | **Calibrar** o valor bruto (isotônica ou Platt na validação), mantendo o corte em 701 | RN-S01, RN-S04 | Medir se a leitura das faixas melhora | Médio |
 | R19 | **Rever os limites dos motivos** dominados por poucas contas (19.667 e 14.230) | RN-S05 | Proposta de limites e medição de quantos alertas ganham motivo | Médio |
 | R20 | Atributos de grafo ainda não medidos (ciclo de 3 saltos com janela, grau distinto em janela), com várias sementes | RN-M03, RN-M04 | Experimento em `pesquisa/atributos_grafo/`; só vai para `src/` com ganho (D2) | Incerto: o último experimento não teve ganho |
-| R21 | Reduzir o **viés de ACH** (≈ 87% da lavagem do treino) e investigar os positivos sem padrão (recall 0,02) | RN-M08 | Pesquisa em `pesquisa/` | Alto, mas incerto |
+| R21 | Reduzir o **viés de ACH** (≈ 87% da lavagem do treino) e investigar os positivos sem padrão (recall 0,02) | RN-M08-v2 | Pesquisa em `pesquisa/` | Alto, mas incerto |
 | R22 | Manter scores **comparáveis entre versões** do modelo | RN-S04 | Definir a regra de comparação | Médio |
 | R23 | **Explicação por transação** (contribuição de atributos) | RN-S05, RN-A04, RN-O05 se trouxer biblioteca | Medir custo por bloco; deixar claro que é aproximação | Médio |
 | R24 | **Fonte ao vivo** de transações (fila ou streaming) em vez de arquivo | RN-P04, RN-E01, RN-E02 | Redesenho da sessão e da execução | Baixo para o objetivo acadêmico |
 | R25 | **Avaliação em dados reais** | RN-C01, RN-D11 | Acesso legal a dados, anonimização; preparação na [trilha do modelo](TRILHA_DO_MODELO.md), etapa M7 | Alto, fora do alcance atual |
-| R35 | **Protocolo de treino e avaliação registrado** (trilha, M1): separação por tentativa, sementes, registro de uso de cada conjunto, métricas por capacidade de investigação | RN-M08, RN-M09 | R34 feito, para justificar com números | Alto: toda medição seguinte passa a ser comparável |
+| R35 | ~~**Protocolo de treino e avaliação registrado** (trilha, M1): separação por tentativa, sementes, registro de uso de cada conjunto, métricas por capacidade de investigação~~ Feito em 09/12/2026: [decisão 0003](../decisoes/0003-protocolo-de-treino-e-avaliacao.md), com a opção `separar_por_tentativa` no treino | RN-M08, RN-M09 (agora RN-M08-v2, RN-M09-v2 e RN-M12) | R34 feito, para justificar com números | Alto: toda medição seguinte passa a ser comparável |
 | R36 | **Visão de uma instituição** (trilha, M3): atributos calculados só com as transações em que o banco é origem ou destino, como um banco real vê | RN-M03, RN-M04, RN-M11 se for para o modelo | Medição em `pesquisa/` com pelo menos 3 bancos do HI-Small | Alto: diz quanto o modelo depende de ver todos os bancos, o que nenhum banco vê |
 | R37 | **Mais anomalias, conta a conta** (trilha, M4): desvio da conta contra o próprio histórico, perfil do par, detector sem rótulo para os positivos sem padrão, cenários da Carta Circular BCB nº 4.001/2020 como motivos | RN-M03, RN-M04, RN-S05, RN-M11 | Medição em `pesquisa/`; cada sinal entra só com ganho maior que a variação entre sementes (R34) | Alto, mas incerto: hoje o recall nos positivos sem padrão é 0,019 |
-| R38 | **Segundo simulador ou gerador** (trilha, M4 e M7): treinar num gerador e testar em outro (SAML-D, AMLGentex) e, depois, um gerador com contexto brasileiro (PIX, TED, boleto, espécie). Começado em 08/12/2026: [gerador brasileiro 0.1.0](../../pesquisa/gerador_brasil/README.md) | RN-M08 se entrar na avaliação oficial; RN-C01 | Pesquisa em `pesquisa/`; licença de cada conjunto conferida | Médio: mostra se o modelo aprendeu lavagem ou o gerador |
+| R38 | **Segundo simulador ou gerador** (trilha, M4 e M7): treinar num gerador e testar em outro (SAML-D, AMLGentex) e, depois, um gerador com contexto brasileiro (PIX, TED, boleto, espécie). Começado em 08/12/2026: [gerador brasileiro 0.1.0](../../pesquisa/gerador_brasil/README.md) | RN-M08-v2 e RN-M12 se entrar na avaliação oficial; RN-C01 | Pesquisa em `pesquisa/`; licença de cada conjunto conferida | Médio: mostra se o modelo aprendeu lavagem ou o gerador |
 
 ## 4. Ordem sugerida
 

@@ -127,6 +127,9 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
   [`pesquisa/gerador_brasil/`](pesquisa/gerador_brasil/README.md) (R38, etapa M7 da trilha). Gera PIX, TED, boleto,
   cartão e espécie em real, cadastro de clientes, casos legítimos que parecem suspeitos e seis tipologias. Também
   gera a visão de um banco só. Não muda o painel nem o modelo.
+- Protocolo de treino e avaliação no código (R35, decisão 0003): `src/treino/protocolo.py` e a opção
+  `separar_por_tentativa` do treino. Ligada, ela escolhe a configuração pela AP de validação sem a continuação de
+  tentativas e mede o teste também assim. Fica desligada por padrão, e o treino do modelo distribuído não muda.
 
 ### Documentação e processo
 - Trilha de melhoria do modelo ([`docs/projeto/TRILHA_DO_MODELO.md`](docs/projeto/TRILHA_DO_MODELO.md)), ainda como
@@ -145,11 +148,16 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
   funcionamento passaram a citar essa faixa.
 
 ### Regras e decisões
-- Nenhuma regra mudou. É uma mudança de classe B: ao fechar, esta versão será a 1.1.0. A trilha só propõe; as
-  etapas de classe C (R35 a R38) ainda precisam de decisão.
+- [Decisão 0003](docs/decisoes/0003-protocolo-de-treino-e-avaliacao.md), de 09/12/2026: a RN-M08 e a RN-M09 foram
+  substituídas pela RN-M08-v2 e pela RN-M09-v2, e foi criada a RN-M12. É o protocolo de treino e avaliação (etapa
+  M1 da trilha), para o cenário estrangeiro e para o brasileiro. O modelo distribuído e o painel não mudaram.
+- Até a decisão 0003, tudo aqui era de classe B (versão 1.1.0). A decisão é de classe C, que sobe o número MAIOR
+  e, pela seção "Como atualizar", fecha uma versão própria. A equipe escolhe ao fechar: a 1.1.0 com as mudanças de
+  classe B e depois a 2.0.0 com a decisão, ou tudo junto na 2.0.0.
 
 ### Ao atualizar
-- Nada.
+- Quem treina: o `ml_config.local.toml` aceita `separar_por_tentativa` (padrão `false`). Treino de candidato novo
+  usa `true` e precisa de `padroes` configurado.
 
 ---
 

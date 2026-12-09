@@ -61,7 +61,9 @@ O catálogo completo é a seção 9 do documento principal. As principais:
   - nenhuma tela ou rota treina o modelo;
   - rótulo e tipologias nunca são atributos;
   - os atributos são *point-in-time*;
-  - as versões em lote e incremental dos atributos dão o mesmo resultado.
+  - as versões em lote e incremental dos atributos dão o mesmo resultado;
+  - treino e avaliação seguem o protocolo da decisão 0003: registro antes, separação por tentativa, 5 sementes e
+    ganho só acima da variação entre sementes.
 - **Score e alerta:**
   - alerta só quando score ≥ 701, ou seja, valor bruto ≥ limiar;
   - não existe score por conta.
