@@ -1,5 +1,15 @@
 # 0004 · Um modelo por cenário: estrangeiro e brasileiro
 
+**Nota de 09/12/2026, etapa 3 registrada:** o [registro da confirmação única](../../pesquisa/trilha_modelo/CONFIRMACAO_BR_REGISTRO.md) foi commitado antes de
+gerar os mundos 901 a 905. O critério do item 4 ("ganhar do modelo do IBM pelo critério de ganho") ficou assim:
+- a AP sem continuação do C1 congelado, nos cinco mundos juntos, passa da do modelo do IBM por mais de 0,056, a
+  maior amplitude entre sementes medida no cenário brasileiro;
+- o intervalo de 95% da diferença fica acima de zero;
+- o C1 ganha em cada um dos cinco mundos.
+
+A margem de 0,056 substitui a amplitude da referência porque os dois modelos medidos são artefatos congelados, cada
+um de uma semente só.
+
 **Nota de 09/12/2026, etapa 1 feita:** a [BR1](../../pesquisa/trilha_modelo/BR1_RELATORIO.md) rodou como registrada. O candidato brasileiro é o C1: a
 Random Forest da referência, treinada nos mundos 301, 303 e 304 do gerador 0.3.0. A AP sem continuação dele foi de
 0,485 no mundo 301, contra 0,415 da referência refeita, e de 0,480 no mundo 302. Ele passou nas quatro condições do

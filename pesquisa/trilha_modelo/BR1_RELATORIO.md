@@ -189,6 +189,9 @@ modelo que for medido.
 - **Quatro candidatos.** Com mais candidatos, fica mais fácil um ganhar por acaso. As quatro condições e o tamanho do
   ganho do C1 deixam pouca margem para isso. Quem decide a troca é a confirmação única da etapa 3.
 - **O rótulo é a verdade do gerador,** inclusive nas tentativas que um banco não descobriria.
+- **O registro de uso atrasou.** A linha da BR1 na tabela de uso da trilha entrou junto com este relatório, depois
+  da leitura do resultado. A RN-M12 pede que ela entre antes. A consulta foi uma só, como registrada. A confirmação
+  já põe a linha dela no commit do registro.
 
 ## 7. O que muda para as próximas etapas
 
