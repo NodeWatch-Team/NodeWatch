@@ -172,3 +172,16 @@ def test_com_um_modelo_so_a_validacao_nao_mostra_o_modelo_previsto(tmp_path, mod
             break
         time.sleep(0.05)
     assert reg["status"] == "valido" and "modelo_previsto" not in reg
+
+
+def test_aviso_de_moeda_sem_taxa_diz_a_moeda_base_do_modelo(tmp_path, modelo_minimo, modelo_minimo_g2):  # noqa: F811
+    """O modelo brasileiro converte para reais: o aviso de moeda sem taxa não fala em USD para ele."""
+    import copy
+    br = copy.deepcopy(modelo_minimo_g2)
+    prep = br.codificadores["financeiro"]
+    prep.cambio, prep.info_cambio = {"Brazil Real": 1.0}, {**(prep.info_cambio or {}), "moeda_base": "Brazil Real"}
+    amb = Ambiente(tmp_path, cn.CatalogoModelos.de_modelos({"estrangeiro": modelo_minimo, "brasil": br}))
+    fim = amb.analisar(_arquivo(tmp_path / "br.csv", ["PIX", "TED"]))  # valores em US Dollar
+    assert fim["status"] == "concluida" and fim["modelo"]["cenario"] == "brasil"
+    avisos = [e["mensagem"] for e in amb.registro.listar("ml") if e["evento"] == "sem_taxa_de_cambio"]
+    assert avisos == ["Transações em moeda sem taxa de câmbio aprendida (valor em reais ausente)"]

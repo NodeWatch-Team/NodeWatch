@@ -696,7 +696,9 @@ def _base_no_treino(m: Dict[str, Any]) -> Dict[str, Any]:
     """
     modelo = m.get("modelo") or {}
     do_dataset, do_treino = (m.get("dataset") or {}).get("sha256"), modelo.get("sha256_treino")
-    return {"base_no_treino": "confirmado" if do_dataset and do_treino and do_dataset == do_treino else "nao_confirmado",
+    # o modelo brasileiro pode vir de vários mundos do gerador: vale o SHA-256 de qualquer um deles
+    do_treino_todos = {do_treino, *(modelo.get("sha256_treino_mundos") or [])} - {None}
+    return {"base_no_treino": "confirmado" if do_dataset and do_dataset in do_treino_todos else "nao_confirmado",
             "treino": {"fonte": modelo.get("fonte"), "limites": modelo.get("limites_treino"),
                        "sha256": do_treino, "versao_modelo": modelo.get("versao")}}
 
@@ -774,7 +776,14 @@ def _historicas(c: Dict[str, Any], cenario: Optional[str] = None) -> Dict[str, A
         lav = (modelo_resumo(c["raiz"], cenario).get("cabecas") or {}).get("lavagem") or {}
         limites = lav.get("limites") or {}
         conjuntos = []
+        mundos = (oficial.get("teste") or {}).get("mundos")  # modelo brasileiro: outros mundos do gerador
         for nome, rotulo, periodo in (
+            ("teste", "Mundos de avaliação do gerador (não entraram no treino)",
+             ("mundo " if len(mundos) == 1 else "mundos ") + ", ".join(str(x.get("semente")) for x in mundos)
+             + " do gerador "
+             + ", ".join(sorted({str(x.get("versao_gerador")) for x in mundos}))
+             + ", a partir de " + ", ".join(sorted({str(x.get("avaliacao_a_partir_de")) for x in mundos})))
+            if mundos else
             ("teste", "Teste (período posterior ao treino e à validação)",
              f"de {limites.get('validacao_ate', '?')} até antes de {limites.get('teste_ate', '?')}"),
             ("cauda", "Cauda (transações após o fim do período regular)",

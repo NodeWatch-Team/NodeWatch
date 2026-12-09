@@ -84,8 +84,20 @@ def _montar(familia: str, linear: bool, fabrica_de: Callable[..., Callable[[], A
     return Candidato(f"{familia}[{rotulo}]", familia, linear, params, fabrica_de(*args, **params))
 
 
+# A Random Forest do modelo distribuído do IBM, que é também a da referência do cenário brasileiro (BR0).
+PARAMS_RF_REFERENCIA: Dict[str, Any] = {"n_estimators": 100, "min_samples_leaf": 50, "max_samples": 0.5}
+GRADES = ("completa", "rapida", "referencia")
+
+
 def grade_financeira(tipo: str, semente: int, n_jobs: int) -> List[Candidato]:
-    """Busca pequena (treino subamostrado com pesos → AP na validação)."""
+    """Busca pequena (treino subamostrado com pesos → AP na validação).
+
+    ``referencia`` é só a Random Forest de :data:`PARAMS_RF_REFERENCIA`: um candidato fixado num registro é treinado
+    assim, sem escolher entre famílias na validação."""
+    if tipo not in GRADES:
+        raise ValueError(f"Grade desconhecida: {tipo}. Use uma de {GRADES}.")
+    if tipo == "referencia":
+        return [_montar("random_forest", False, _rf, dict(PARAMS_RF_REFERENCIA), semente, n_jobs)]
     if tipo == "rapida":
         return [
             _montar("logistica", True, _lr, {"C": 1.0}, semente),
@@ -94,9 +106,7 @@ def grade_financeira(tipo: str, semente: int, n_jobs: int) -> List[Candidato]:
     c: List[Candidato] = []
     for C in (0.1, 1.0):
         c.append(_montar("logistica", True, _lr, {"C": C}, semente))
-    c.append(_montar("random_forest", False, _rf, {
-        "n_estimators": 100, "min_samples_leaf": 50, "max_samples": 0.5,
-    }, semente, n_jobs))
+    c.append(_montar("random_forest", False, _rf, dict(PARAMS_RF_REFERENCIA), semente, n_jobs))
     for folhas in (31, 63):
         c.append(_montar("hist_gradient_boosting", False, _hgb, {
             "max_iter": 300, "learning_rate": 0.1, "max_leaf_nodes": folhas, "l2_regularization": 1.0,

@@ -546,7 +546,8 @@ class GerenciadorAnalises:
                             "fonte": md.get("fonte"), "aviso": md.get("aviso")})
         # só exibição: arquivo e período de treino (marcação "base usada no treino" na tela); sem eles, a tela
         # trata como "não confirmado", igual a um manifesto antigo
-        for chave, origem in (("sha256_treino", "sha256"), ("limites_treino", "limites")):
+        for chave, origem in (("sha256_treino", "sha256"), ("limites_treino", "limites"),
+                              ("sha256_treino_mundos", "sha256_mundos")):
             if md.get(origem):
                 m["modelo"][chave] = md[origem]
         m["conversao_score"] = sc.descricao_conversao(limiar)
@@ -561,12 +562,14 @@ class GerenciadorAnalises:
         fora_m, fora_f = sorted(moedas - set(prep.moedas)), sorted(formatos - set(prep.formatos_vistos))
         linhas_fora_f = sum(contagem[f] for f in fora_f)
         sem_taxa = int((~df["moeda_pagamento"].isin(list(prep.cambio))).sum())
+        base = (prep.info_cambio or {}).get("moeda_base", "US Dollar")  # o modelo brasileiro usa o real
+        base = {"US Dollar": "USD", "Brazil Real": "reais"}.get(base, base)
         sem_formato = int((df["formato"] == "").sum())
         for cond, evento, texto, ctx in (
             (fora_m, "moedas_fora_do_treino", "Moedas de pagamento que o modelo não viu no treino", {"valores": fora_m}),
             (fora_f, "formatos_fora_do_treino", "Formatos de pagamento que o modelo não viu no treino",
              {"valores": fora_f, "transacoes": linhas_fora_f}),
-            (sem_taxa, "sem_taxa_de_cambio", "Transações em moeda sem taxa de câmbio aprendida (valor em USD ausente)",
+            (sem_taxa, "sem_taxa_de_cambio", f"Transações em moeda sem taxa de câmbio aprendida (valor em {base} ausente)",
              {"transacoes": sem_taxa}),
             (sem_formato, "formato_nao_informado", "Transações sem formato de pagamento", {"transacoes": sem_formato}),
         ):

@@ -5,6 +5,8 @@ Exemplos (a partir da raiz do projeto, com o .venv ativo)::
     python -m src.treino.cli auditar
     python -m src.treino.cli treinar --tarefa lavagem
     python -m src.treino.cli avaliar --tarefa lavagem
+    python -m src.treino.cli treinar --cenario brasil     (mundos do gerador brasileiro; decisão 0004)
+    python -m src.treino.cli avaliar --cenario brasil
     python -m src.treino.cli prever --tarefa lavagem --entrada trans.csv --historico HI-Small_Trans.zip --saida p.csv
     python -m src.treino.cli exemplos
     python -m src.treino.cli tarefas
@@ -21,11 +23,14 @@ from pathlib import Path
 from typing import List, Optional
 
 from src.treino import auditoria, experimentos
+from src.ml import cenarios as cn
 from src.ml.config import carregar_config, pasta_artefatos
+from src.ml.ingestao import ErroDados
 from src.ml.modelos import ModeloUnificado
 
 # --fonte e --tarefa ficam por compatibilidade com os comandos documentados; só há a tarefa lavagem.
 TAREFAS = ("lavagem",)
+CENARIOS = (cn.ESTRANGEIRO, cn.BRASIL)
 
 
 def _cmd_auditar(cfg, args) -> int:
@@ -38,12 +43,20 @@ def _cmd_auditar(cfg, args) -> int:
 
 
 def _cmd_treinar(cfg, args) -> int:
-    experimentos.treinar_lavagem(cfg)
+    if args.cenario == cn.BRASIL:
+        from src.treino import brasil
+        brasil.treinar_brasil(cfg)
+    else:
+        experimentos.treinar_lavagem(cfg)
     return 0
 
 
 def _cmd_avaliar(cfg, args) -> int:
-    experimentos.avaliar_lavagem(cfg)
+    if args.cenario == cn.BRASIL:
+        from src.treino import brasil
+        brasil.avaliar_brasil(cfg)
+    else:
+        experimentos.avaliar_lavagem(cfg)
     return 0
 
 
@@ -72,10 +85,11 @@ def _cmd_exemplos(cfg, args) -> int:
 
 
 def _cmd_tarefas(cfg, args) -> int:
-    modelo = ModeloUnificado.carregar_ou_novo(pasta_artefatos(cfg))
+    pasta = pasta_artefatos(cfg) / cn.CENARIOS[args.cenario].subpasta
+    modelo = ModeloUnificado.carregar_ou_novo(pasta)
     tarefas = modelo.tarefas_disponiveis()
     if not tarefas:
-        print("nenhuma tarefa treinada em", pasta_artefatos(cfg))
+        print("nenhuma tarefa treinada em", pasta)
     for nome, status in tarefas.items():
         print(f"{nome}: {status}")
     return 0
@@ -102,11 +116,15 @@ def construir_parser() -> argparse.ArgumentParser:
     a = sub.add_parser("auditar", help="audita os dados e grava JSON/MD em artefatos_ml/auditoria")
     a.add_argument("--fonte", choices=("financeiro",), default="financeiro")
     a.set_defaults(func=_cmd_auditar)
+    ajuda_cenario = ("estrangeiro: IBM AML HI-Small ([financeiro]); brasil: mundos do gerador brasileiro ([brasil]), "
+                     "com o modelo em artefatos_ml/brasil/")
     t = sub.add_parser("treinar", help="ajusta no treino e escolhe na validação")
     t.add_argument("--tarefa", choices=TAREFAS, default="lavagem")
+    t.add_argument("--cenario", choices=CENARIOS, default=cn.ESTRANGEIRO, help=ajuda_cenario)
     t.set_defaults(func=_cmd_treinar)
     v = sub.add_parser("avaliar", help="avaliação final no teste com o artefato congelado")
     v.add_argument("--tarefa", choices=TAREFAS, default="lavagem")
+    v.add_argument("--cenario", choices=CENARIOS, default=cn.ESTRANGEIRO, help=ajuda_cenario)
     v.set_defaults(func=_cmd_avaliar)
     pr = sub.add_parser("prever", help="inferência em arquivos novos (sem reajuste)")
     pr.add_argument("--tarefa", choices=TAREFAS, default="lavagem")
@@ -117,6 +135,7 @@ def construir_parser() -> argparse.ArgumentParser:
     e = sub.add_parser("exemplos", help="gera uma entrada derivada sem rótulo e as previsões dela")
     e.set_defaults(func=_cmd_exemplos)
     ta = sub.add_parser("tarefas", help="lista as cabeças do modelo e seu status")
+    ta.add_argument("--cenario", choices=CENARIOS, default=cn.ESTRANGEIRO)
     ta.set_defaults(func=_cmd_tarefas)
     r = sub.add_parser("relatorio", help="gera docs/ml/RELATORIO_ML.md a partir dos resultados salvos")
     r.set_defaults(func=_cmd_relatorio)
@@ -130,10 +149,18 @@ def main(argv: Optional[List[str]] = None) -> int:
     cfg = carregar_config(args.config)
     try:
         return args.func(cfg, args)
+    except ErroDados as exc:
+        print(f"[ERRO] {exc}", file=sys.stderr)
+        return 2
     except FileNotFoundError as exc:
         # Dados de treino ausentes (máquina nova): o modelo distribuído continua instalado e intacto.
         print(f"[ERRO] {exc}", file=sys.stderr)
-        if args.comando in ("auditar", "treinar", "avaliar"):
+        if getattr(args, "cenario", cn.ESTRANGEIRO) == cn.BRASIL:
+            print("       Gere cada mundo com python pesquisa/gerador_brasil/gerar_dados.py --saida <pasta> --semente <n>\n"
+                  "       e aponte [brasil].mundos_treino (ou mundos_avaliacao) no ml_config.local.toml para as pastas.\n"
+                  "       Os mundos 901 a 905 do gerador 0.3.0 são de confirmação: só depois do registro (RN-M12).",
+                  file=sys.stderr)
+        elif args.comando in ("auditar", "treinar", "avaliar"):
             print("       Para usar o painel não é preciso treinar: o modelo vem em modelos/ e é instalado com\n"
                   "       python -m src.ml.provisionamento.\n"
                   "       Para treinar de novo: baixe o IBM AML (HI-Small_Trans.csv, HI-Small_Patterns.txt e\n"

@@ -64,8 +64,10 @@
       ': score ' + conv.ancoras[1].score + ' (original ' + f.numero(conv.limiar_bruto, 4) + ').';
   }
   const situacaoTreino = m => {
-    const a = (m.dataset || {}).sha256, b = (m.modelo || {}).sha256_treino;
-    return a && b && a === b ? 'confirmado' : 'nao_confirmado';
+    const a = (m.dataset || {}).sha256, mo = m.modelo || {};
+    /* o modelo brasileiro pode vir de vários mundos do gerador (sha256_treino_mundos) */
+    const b = [mo.sha256_treino].concat(mo.sha256_treino_mundos || []).filter(Boolean);
+    return a && b.indexOf(a) >= 0 ? 'confirmado' : 'nao_confirmado';
   };
   const treinoDoManifesto = m => { const mo = m.modelo || {}; return { fonte: mo.fonte, limites: mo.limites_treino, sha256: mo.sha256_treino }; };
   function AvisoBaseTreino({ situacao, treino }) {

@@ -26,3 +26,16 @@ fracao_negativos_treino = 0.2
 separar_por_tentativa = false
 grade = "completa"
 tamanho_lote_previsao = 250000
+
+[brasil]
+# Cenário brasileiro (decisão 0004): `treinar --cenario brasil` e `avaliar --cenario brasil`.
+# Cada mundo é uma pasta gravada por pesquisa/gerador_brasil/gerar_dados.py --saida <pasta>, com transacoes.csv,
+# padroes.csv e manifesto.json. Os mundos de confirmação (901 a 905 do gerador 0.3.0) não entram no treino e só são
+# gerados e medidos depois do registro commitado (RN-M12).
+mundos_treino = []         # ex.: ["../artefatos_ml/mundos/br_301"]
+mundos_avaliacao = []      # mundos que não entraram no treino
+dias_treino = 35           # dias do início de cada mundo no treino; o resto é a validação (ou a avaliação)
+moeda_base = "Brazil Real"
+fracao_negativos_treino = 0.2
+grade = "referencia"       # só a Random Forest da referência; "completa" e "rapida" também valem
+tamanho_lote_previsao = 250000

@@ -99,6 +99,8 @@ def avaliacao_oficial(raiz: Path, cenario: str = cn.PADRAO) -> Dict[str, Any]:
                 bloco[parte]["padroes"] = p["padroes"]
             if "calibracao" in p:
                 bloco[parte]["calibracao"] = {k: v for k, v in p["calibracao"].items() if k != "caixas"}
+            if "mundos" in p:  # cenário brasileiro: a avaliação é em outros mundos do gerador
+                bloco[parte]["mundos"] = p["mundos"]
         saida[tarefa] = bloco
     if cenario == cn.ESTRANGEIRO:  # vale para o teste do HI-Small, não para os mundos do gerador
         saida["reuso_do_teste"] = (

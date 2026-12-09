@@ -49,6 +49,17 @@ PADRAO: Dict[str, Any] = {
         "grade": "completa",
         "tamanho_lote_previsao": 250_000,
     },
+    # Cenário brasileiro (decisão 0004): treino a partir dos mundos do gerador brasileiro. Cada mundo é uma pasta
+    # gravada por pesquisa/gerador_brasil/gerar_dados.py (transacoes.csv, padroes.csv e manifesto.json).
+    "brasil": {
+        "mundos_treino": [],       # treino e validação, divididos no tempo dentro de cada mundo
+        "mundos_avaliacao": [],    # outros mundos, medidos uma vez com o modelo congelado
+        "dias_treino": 35,         # dias do início de cada mundo no treino; o resto é a validação (ou a avaliação)
+        "moeda_base": "Brazil Real",  # os mundos só têm real: com o dólar como base, o real ficaria sem taxa
+        "fracao_negativos_treino": 0.2,
+        "grade": "referencia",     # o candidato vem fixado no registro (RN-M12); não se escolhe família aqui
+        "tamanho_lote_previsao": 250_000,
+    },
 }
 
 
@@ -97,6 +108,8 @@ def carregar_config(caminho: Optional[Union[str, Path]] = None) -> Dict[str, Any
     cfg["geral"]["pasta_docs"] = resolver(cfg["geral"]["pasta_docs"])
     for chave in ("transacoes", "contas", "padroes"):
         cfg["financeiro"][chave] = resolver(cfg["financeiro"][chave])
+    for chave in ("mundos_treino", "mundos_avaliacao"):
+        cfg["brasil"][chave] = [resolver(str(p)) for p in cfg["brasil"][chave]]
     return cfg
 
 
