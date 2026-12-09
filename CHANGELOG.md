@@ -195,6 +195,10 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
   três mundos do gerador ganhou da referência, com AP sem continuação de 0,485 contra 0,415. Ele foi congelado pelo
   `src/treino/` para a confirmação nos mundos 901 a 905, fora do painel e de `modelos/`. O modelo distribuído não
   mudou.
+- Confirmação única do modelo brasileiro (R40, etapa 3 da decisão 0004), com registro e script commitados antes de
+  gerar os mundos 901 a 905, resultado e [relatório](pesquisa/trilha_modelo/CONFIRMACAO_BR_RELATORIO.md). O
+  candidato congelado na BR1 passou, com AP sem continuação de 0,447 contra 0,018 do modelo do IBM, que não deu
+  nenhum alerta nesses mundos. A distribuição é a etapa 4. O modelo distribuído não mudou.
 
 ### Regras e decisões
 - [Decisão 0003](docs/decisoes/0003-protocolo-de-treino-e-avaliacao.md), de 09/12/2026: a RN-M08 e a RN-M09 foram

@@ -4,6 +4,13 @@ Plano para refazer o treino e a avaliação do modelo de lavagem com um protocol
 para aproximar o NodeWatch do que um banco vê de verdade. Junta numa lista só os problemas que hoje estão espalhados
 em vários relatórios, diz o efeito de cada um e propõe etapas em ordem, cada uma com critério de pronto.
 
+**Nota de 09/12/2026, noite: confirmação feita.** A confirmação única rodou como registrada
+([relatório](../../pesquisa/trilha_modelo/CONFIRMACAO_BR_RELATORIO.md)). Nos mundos 901 a 905, a AP sem continuação do C1 congelado foi de 0,447, com intervalo de 95%
+de 0,407 a 0,502 e faixa das 5 sementes de 0,420 a 0,447. A do modelo do IBM foi de 0,018, sem nenhum alerta. O C1
+passou nas três condições, e a etapa 4 (distribuição) pode seguir. O número caiu 0,042 em relação ao mundo 302 da
+BR1, e a variação entre mundos (0,078) ficou maior que a variação entre sementes (0,027). Os mundos 901 a 905 agora
+estão consultados.
+
 **Nota de 09/12/2026, noite: confirmação registrada.** O [registro da confirmação única](../../pesquisa/trilha_modelo/CONFIRMACAO_BR_REGISTRO.md) do modelo
 brasileiro (etapa 3 da decisão 0004) foi commitado antes de gerar os mundos 901 a 905. O C1 congelado é medido uma
 vez nesses mundos, junto com o modelo do IBM distribuído. A confirmação passa se o C1 ganhar do modelo do IBM por

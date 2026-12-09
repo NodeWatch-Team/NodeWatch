@@ -1,5 +1,14 @@
 # 0004 · Um modelo por cenário: estrangeiro e brasileiro
 
+**Nota de 09/12/2026, etapa 3 feita:** a [confirmação única](../../pesquisa/trilha_modelo/CONFIRMACAO_BR_RELATORIO.md) rodou como registrada. O C1 congelado passou
+nas três condições:
+- nos mundos 901 a 905 juntos, AP sem continuação de 0,447, contra 0,018 do modelo do IBM;
+- intervalo de 95% da diferença de +0,388 a +0,483;
+- o C1 ganhou nos cinco mundos.
+
+O modelo do IBM não deu nenhum alerta nesses mundos. O número do modelo brasileiro é 0,447, com intervalo de 0,407 a
+0,502 e faixa das 5 sementes de 0,420 a 0,447. A etapa 4 pode seguir. Nada mudou em `modelos/`.
+
 **Nota de 09/12/2026, etapa 3 registrada:** o [registro da confirmação única](../../pesquisa/trilha_modelo/CONFIRMACAO_BR_REGISTRO.md) foi commitado antes de
 gerar os mundos 901 a 905. O critério do item 4 ("ganhar do modelo do IBM pelo critério de ganho") ficou assim:
 - a AP sem continuação do C1 congelado, nos cinco mundos juntos, passa da do modelo do IBM por mais de 0,056, a
