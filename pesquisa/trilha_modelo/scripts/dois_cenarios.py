@@ -248,13 +248,15 @@ def preparador_comum(hi: Conjunto) -> PreparadorFinanceiro:
 
 
 def atributos(conj: Conjunto, idx: np.ndarray, prep: PreparadorFinanceiro) -> pd.DataFrame:
-    """Representação G1 (com moedas). G2 é G1 sem as colunas ``moeda_``."""
+    """Representação G1 (com as moedas). G2 é G1 sem as colunas de identidade da moeda."""
     t = conj.trans.assign(formato=categorizar(conj.trans["formato"]))
     return atributos_financeiros(t, idx, prep)
 
 
-def colunas_g2(colunas: Sequence[str]) -> List[str]:
-    return [c for c in colunas if not c.startswith("moeda_")]
+def colunas_g2(colunas: Sequence[str], moedas: Sequence[str]) -> List[str]:
+    """Tira só as colunas ``moeda_<nome>`` das moedas do treino; ``moeda_diferente`` fica (Emenda 1)."""
+    fora = {f"moeda_{m}" for m in moedas}
+    return [c for c in colunas if c not in fora]
 
 
 # ---------------------------------------------------------------------------
@@ -369,7 +371,7 @@ def executar(hi: Conjunto, li: Conjunto, br_treino: Conjunto, br_outro: Conjunto
     prep = preparador_comum(hi)
     X_hi_tr = atributos(hi, hi.idx_treino, prep)
     g1 = list(X_hi_tr.columns)
-    g2 = colunas_g2(g1)
+    g2 = colunas_g2(g1, prep.moedas)
     X_br_tr = atributos(br_treino, br_treino.idx_treino, prep)[g1]
     avaliacoes = {c.nome: (preparar_avaliacao(c), atributos(c, c.idx_avaliacao, prep)[g1])
                   for c in (hi, li, br_treino, br_outro)}

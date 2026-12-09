@@ -169,4 +169,28 @@ correção, antes de rodar de novo.
 
 ## 9. Emendas e correções
 
-Nenhuma até agora.
+### Emenda 1 (09/12/2026): correção de código antes de rodar de novo
+
+**O que aconteceu.** A primeira execução usou o commit `8f839b2`, começou às 15:42 UTC e rodou até o fim. O log
+mostrou o G2 com 33 colunas, e não com as 34 da seção 3. A função `colunas_g2` tirava toda coluna que começa com
+`moeda_`. Com isso, tirava também `moeda_diferente`, um dos 27 atributos numéricos, que a seção 3 manda manter.
+
+**Efeito.**
+- O IBM-G1 não é afetado, porque usa o G1.
+- O BR-G2 também não: no mundo brasileiro, `moeda_diferente` é sempre 0, e o pipeline já descarta colunas constantes.
+- Ficam afetados o IBM-G2 e o JUNTOS-G2, e por isso as leituras 1, 2 e 3.
+
+**O que já foi visto.** Os números da primeira execução foram lidos antes da correção, e ficam registrados aqui:
+- conferência: média da AP de validação do IBM-G1 de 0,4902, dentro da faixa da M0;
+- custo da moeda: o IBM-G1 não ganhou do IBM-G2 (diferença de −0,004);
+- transferência: o modelo de cada cenário ganhou do outro no próprio cenário. No mundo 101, BR-G2 0,575 contra
+  IBM-G2 0,020; no HI-Small, IBM-G2 0,226 contra BR-G2 0,0015;
+- modelo único: o IBM-G2 ganhou do JUNTOS-G2 no HI-Small (0,226 contra 0,049). No mundo 101, o JUNTOS-G2 ficou acima
+  do BR-G2 (0,681 contra 0,575).
+
+**Correção.** `colunas_g2` passa a tirar só as 15 colunas `moeda_<nome>` das moedas do treino do HI-Small. Um teste
+confere que `moeda_diferente` fica no G2. A correção está no commit desta emenda.
+
+**O que não muda.** Dados, modelos, sementes, métricas e regra de leitura continuam os deste registro. O estudo roda de
+novo, inteiro, e o resultado válido é o da segunda execução. A primeira fica em
+`artefatos_ml/trilha_modelo/dois_cenarios/execucao_1/`, fora do Git, com o JSON e o log.

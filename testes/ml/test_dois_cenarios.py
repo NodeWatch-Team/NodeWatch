@@ -35,6 +35,11 @@ def test_cada_formato_dos_dois_cenarios_tem_uma_categoria_propria():
         dc.categorizar(pd.Series(["ACH", "Pix por aproximação"]))
 
 
+def test_g2_tira_so_a_identidade_da_moeda():
+    g1 = ["log_valor_usd", "moeda_diferente", "formato_cartao", "moeda_Euro", "moeda_US Dollar"]
+    assert dc.colunas_g2(g1, ["Euro", "US Dollar"]) == ["log_valor_usd", "moeda_diferente", "formato_cartao"]
+
+
 def _conjunto_ibm(nome: str, semente: int) -> dc.Conjunto:
     t = gerar_transacoes(n=6_000, n_contas=150, semente=semente)
     t["moeda_pagamento"] = t["moeda_pagamento"].cat.rename_categories({"Yen": "Brazil Real"})
@@ -83,7 +88,9 @@ def test_estudo_roda_de_ponta_a_ponta_em_dados_pequenos():
     br1, br2 = _mundo(101, "br101"), _mundo(102, "br102")
     r, scores = dc.executar(hi, li, br1, br2, sementes=(42, 7), reamostras=20, faixa_m0=(0.0, 1.0))
     g1, g2 = r["colunas"]["G1"], r["colunas"]["G2"]
-    assert not any(c.startswith("moeda_") for c in g2) and set(g1) - set(g2) == {c for c in g1 if c.startswith("moeda_")}
+    moedas = sorted(set(hi.trans["moeda_pagamento"].astype(str).to_numpy()[hi.idx_treino]))
+    assert set(g1) - set(g2) == {f"moeda_{m}" for m in moedas}
+    assert "moeda_diferente" in g2  # atributo numérico, existe nos dois cenários (Emenda 1 do registro)
     assert sum(c.startswith("formato_") for c in g1) == 7
     assert r["cambio"]["real_para_dolar"] > 0
     assert set(r["medidas"]) == set(dc.MODELOS)
