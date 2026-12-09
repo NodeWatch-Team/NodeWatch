@@ -131,6 +131,14 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
   `separar_por_tentativa` do treino. Ligada, ela escolhe a configuração pela AP de validação sem a continuação de
   tentativas e mede o teste também assim. Fica desligada por padrão, e o treino do modelo distribuído não muda.
 
+### Alterado
+- Gerador brasileiro 0.2.0 (R38). Cada tentativa de lavagem tem duração própria, de horas a três semanas: na 0.1.0,
+  quatro tipologias se espalhavam pelo período inteiro, e de 73% a 88% dos positivos da validação eram continuação
+  de tentativas. Agora são 16% no mundo de conferência. Também gera transferências de lavagem isoladas, sem
+  tipologia (`--fracao-isolada`, 30% das transações de lavagem), e o manifesto traz a duração das tentativas. A mesma
+  semente gera outro mundo; o estudo dos dois cenários só se repete com a 0.1.0 (commit `7e50fde`), e o script dele
+  para com outra versão.
+
 ### Documentação e processo
 - Trilha de melhoria do modelo ([`docs/projeto/TRILHA_DO_MODELO.md`](docs/projeto/TRILHA_DO_MODELO.md)), ainda como
   proposta: os dez problemas conhecidos no treino e na avaliação (P1 a P10), os princípios para medir daqui em

@@ -1,5 +1,13 @@
 # 0003 · Protocolo de treino e avaliação do modelo
 
+**Nota de 09/12/2026, depois da decisão:**
+- O item "Atributos que não dependem do nome do formato e da moeda", em "O que fica para depois", diz que a mudança
+  altera a RN-M03. As regras certas são a RN-M04 (as duas implementações dos atributos mudam juntas) e a RN-M11
+  (troca do modelo distribuído). A medição desse item já foi feita no
+  [estudo dos dois cenários](../../pesquisa/trilha_modelo/DOIS_CENARIOS_RELATORIO.md).
+- O gerador brasileiro passou para a versão 0.2.0. O mundo 42 da 0.1.0, citado no item 5 dos papéis, continua
+  consultado; os mundos da 0.2.0 são conjuntos novos.
+
 Data: 09/12/2026. Status: aceita. Aprovada por: Guilherme Lombardi, em 09/12/2026, ao pedir o início da etapa M1
 depois de ver os resultados da M0. O protocolo vale para os dois cenários em que o NodeWatch pode ser usado: o
 estrangeiro (IBM AML) e o brasileiro (gerador próprio e, um dia, dados de um banco). Branch: `Modelagem-RN`. Item

@@ -87,6 +87,7 @@ SHA256 = {
     "LI-Small/Rotulos/LI-Small_Patterns.txt": "734c15b7ff4be1a04a3529bd1524b92c1e8b62289d3ce4881423596ee47a208f",
 }
 MUNDOS_BR = {"br101": 101, "br102": 102}
+VERSAO_GERADOR = "0.1.0"  # a do registro; a 0.2.0 gera outros mundos (repita no commit 7e50fde)
 PARAMETROS_MUNDO = {"dias": 56, "tentativas": 80}
 DIAS_TREINO_BR = 35
 FAIXA_M0_AP_VALIDACAO = (0.4719, 0.4983)
@@ -508,6 +509,10 @@ def main() -> int:
     ap.add_argument("--dados", required=True, help="pasta com HI-Small/ e LI-Small/, cada uma com Dataset/ e Rotulos/")
     args = ap.parse_args()
     pasta = Path(args.dados)
+    if gerador.VERSAO != VERSAO_GERADOR:
+        _log(f"PARADA: o registro usa o gerador {VERSAO_GERADOR}, e o instalado é o {gerador.VERSAO}. "
+             "Para repetir o estudo, use o commit 7e50fde.")
+        return 2
     inicio_execucao = datetime.now(timezone.utc)
     t0 = time.perf_counter()
     TRABALHO.mkdir(parents=True, exist_ok=True)

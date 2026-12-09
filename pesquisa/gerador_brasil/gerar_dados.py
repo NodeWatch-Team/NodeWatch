@@ -16,7 +16,10 @@ O que ele simula:
   recebe em espécie), para que o modelo não aprenda que todo valor alto é lavagem;
 * seis tipologias de lavagem, inspiradas nas situações da Carta Circular BCB
   nº 4.001/2020: fracionamento em espécie, conta de passagem, renda
-  incompatível, empresa de fachada, camadas entre bancos e valores redondos;
+  incompatível, empresa de fachada, camadas entre bancos e valores redondos.
+  Cada tentativa dura de algumas horas a três semanas (versão 0.2.0);
+* transferências isoladas: lavagem sem tipologia estruturada, uma transferência
+  de valor e formato comuns por tentativa (versão 0.2.0);
 * a visão de uma instituição: o arquivo opcional com só as transações em que um
   banco é origem ou destino, como esse banco veria.
 
@@ -46,17 +49,22 @@ import json
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Dict, List, Optional, Sequence
+from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
 
-VERSAO = "0.1.0"
+VERSAO = "0.2.0"
 MOEDA = "Brazil Real"  # nome usado pelo IBM AML: o modelo distribuído conhece o câmbio dela
 FORMATOS = ("PIX", "TED", "Boleto", "Cartão", "Espécie")
 FORMATOS_IBM = {"PIX": "ACH", "TED": "Wire", "Boleto": "Cheque", "Cartão": "Credit Card", "Espécie": "Cash"}
 TIPOLOGIAS = ("fracionamento_especie", "conta_de_passagem", "renda_incompativel", "empresa_de_fachada",
               "camadas_entre_bancos", "valores_redondos")
+ISOLADA = "transferencia_isolada"  # lavagem sem tipologia estruturada (versão 0.2.0)
+# Duração de uma tentativa, em dias corridos (mínimo, máximo). A conta de passagem e as camadas entre bancos já
+# duram horas ou poucos dias. Na versão 0.1.0, estas quatro se espalhavam pelo período inteiro.
+DURACAO_DIAS = {"fracionamento_especie": (7, 21), "renda_incompativel": (5, 15), "empresa_de_fachada": (7, 21),
+                "valores_redondos": (3, 14)}
 ATIVIDADES_PJ = ("comercio_varejo", "alimentacao", "servicos", "industria", "construcao", "transporte")
 CAMPOS = ("id_transacao", "timestamp", "banco_origem", "conta_origem", "banco_destino", "conta_destino",
           "valor_pago", "moeda_pagamento", "valor_recebido", "moeda_recebimento", "formato", "rotulo")
@@ -74,6 +82,7 @@ class Parametros:
     tentativas: int = 40
     valor_referencia_especie: float = 10_000.0  # parâmetro do fracionamento, não um valor da norma
     fracao_nao_descoberta: float = 0.25
+    fracao_isolada: float = 0.3  # fração das transações de lavagem que são transferências isoladas
     semente: int = 42
 
 
@@ -185,6 +194,24 @@ class Mundo:
             dias = self.rng.choice(base, size=k)
         return np.asarray(dias, dtype=np.int64) * 1440 + self.rng.choice(1440, size=k,
                                                                           p=HORARIOS[FORMATO_HORARIO[formato]])
+
+    def janela(self, tipologia: str) -> Tuple[int, int]:
+        """Dias ``[início, fim)`` de uma tentativa: começa em qualquer dia e dura o que a tipologia permite.
+
+        A tentativa que começa perto do fim do período é cortada nele, como num arquivo que termina antes dela.
+        """
+        menor, maior = DURACAO_DIAS[tipologia]
+        duracao = int(self.rng.integers(menor, maior + 1))
+        inicio = int(self.rng.integers(0, max(1, self.p.dias - menor)))
+        return inicio, min(self.p.dias, inicio + duracao)
+
+    def minutos_na_janela(self, formato: str, k: int, inicio: int, fim: int) -> np.ndarray:
+        """``k`` instantes de um formato entre os dias ``inicio`` e ``fim`` (sem incluir ``fim``)."""
+        base = self.dias_uteis if formato in SO_DIA_UTIL else np.arange(self.p.dias)
+        dentro = base[(base >= inicio) & (base < fim)]
+        if not len(dentro):
+            dentro = np.array([self.proximo_dia_util(inicio)])
+        return self.minutos(formato, k, self.rng.choice(dentro, size=k))
 
     def proximo_dia_util(self, dia: int) -> int:
         futuros = self.dias_uteis[self.dias_uteis >= dia]
@@ -327,10 +354,10 @@ def gerar_legitimos_suspeitos(w: Mundo) -> None:
 def _fracionamento_especie(w: Mundo, t: int) -> None:
     rng, ref = w.rng, w.p.valor_referencia_especie
     titular = int(rng.choice(np.concatenate([w.pf, w.pj])))
+    inicio, fim = w.janela("fracionamento_especie")
     k = int(rng.integers(6, 16))
-    dias = np.sort(rng.choice(w.dias_uteis[w.dias_uteis < w.p.dias - 3], k))
     valores = _valor(np.round(rng.uniform(0.80, 0.98, k) * ref, -1))
-    minutos = w.minutos("Espécie", k, dias)
+    minutos = w.minutos_na_janela("Espécie", k, inicio, fim)
     w.registrar(minutos, w.caixa[int(w.banco[titular])], titular, valores, "Espécie", t)
     destino = w.outra_conta(np.concatenate([w.pf, w.pj]), titular, mesmo_banco=False)
     partes = int(rng.integers(1, 4))
@@ -368,11 +395,12 @@ def _renda_incompativel(w: Mundo, t: int) -> None:
     pessoa = int(rng.choice(w.pf[w.renda[w.pf] < np.nanpercentile(w.renda[w.pf], 40)]))
     pagadora = w.outra_conta(w.pj, w.empregador[pessoa] if w.empregador[pessoa] >= 0 else -1)
     total = w.renda[pessoa] * rng.uniform(10, 40)
+    inicio, fim = w.janela("renda_incompativel")
     k = int(rng.integers(3, 9))
-    entradas = np.sort(w.minutos("TED", k))
+    entradas = np.sort(w.minutos_na_janela("TED", k, inicio, inicio + max(1, (fim - inicio) // 2)))
     w.registrar(entradas, pagadora, pessoa, _valor(rng.dirichlet(np.ones(k)) * total), "TED", t)
     j = int(rng.integers(5, 16))
-    saidas = np.sort(rng.integers(int(entradas.min()) + 60, w.p.dias * 1440, j))
+    saidas = np.sort(rng.integers(int(entradas.min()) + 60, max(int(entradas.min()) + 61, fim * 1440), j))
     destinos = rng.choice(np.concatenate([w.pf, w.pj]), j)
     w.registrar(saidas, pessoa, destinos, _valor(rng.dirichlet(np.ones(j)) * total * 0.95),
                 "PIX", t)
@@ -382,10 +410,12 @@ def _empresa_de_fachada(w: Mundo, t: int) -> None:
     rng = w.rng
     servicos = w.pj[(w.atividade[w.pj] == "servicos") & (w.renda[w.pj] < np.nanmedian(w.renda[w.pj]))]
     empresa = int(rng.choice(servicos if len(servicos) else w.pj))
+    inicio, fim = w.janela("empresa_de_fachada")
     k = int(rng.integers(30, 121))
     valores = _valor(rng.choice([100, 150, 200, 250, 300, 500, 800, 1000, 1500, 2000], k))
     fmt = np.where(rng.random(k) < 0.5, "Cartão", "PIX")
-    minutos = np.where(fmt == "Cartão", w.minutos("Cartão", k), w.minutos("PIX", k))
+    minutos = np.where(fmt == "Cartão", w.minutos_na_janela("Cartão", k, inicio, fim),
+                       w.minutos_na_janela("PIX", k, inicio, fim))
     w.registrar(minutos, rng.choice(w.pf, k), empresa, valores, fmt, t)
     total = valores.sum() * rng.uniform(0.85, 0.95)
     destinos = [int(w.socio[empresa])] + [w.outra_conta(w.pf, empresa) for _ in range(int(rng.integers(0, 3)))]
@@ -413,14 +443,44 @@ def _valores_redondos(w: Mundo, t: int) -> None:
     rng = w.rng
     titular = int(rng.choice(np.concatenate([w.pf, w.pj])))
     parceiros = [w.outra_conta(np.concatenate([w.pf, w.pj]), titular) for _ in range(int(rng.integers(3, 9)))]
+    inicio, fim = w.janela("valores_redondos")
     k = int(rng.integers(6, 21))
     entra = rng.random(k) < 0.5
     contraparte = rng.choice(parceiros, k)
     o = np.where(entra, contraparte, titular)
     d = np.where(entra, titular, contraparte)
     fmt = np.where(rng.random(k) < 0.6, "PIX", "TED")
-    minutos = np.where(fmt == "TED", w.minutos("TED", k), w.minutos("PIX", k))
+    minutos = np.where(fmt == "TED", w.minutos_na_janela("TED", k, inicio, fim),
+                       w.minutos_na_janela("PIX", k, inicio, fim))
     w.registrar(minutos, o, d, _valor(rng.choice([1_000, 2_000, 3_000, 5_000, 10_000], k)), fmt, t)
+
+
+def _transferencias_isoladas(w: Mundo, primeira: int, n: int) -> None:
+    """``n`` transferências de lavagem sem tipologia estruturada, cada uma uma tentativa.
+
+    Valor e formato comuns (PIX ou TED, mediana de R$ 1.500), em qualquer dia. Metade sai de uma conta que já
+    participou de uma tentativa estruturada; a outra metade, de qualquer cliente. Representa a lavagem que não segue
+    uma tipologia conhecida: no HI-Small, 37% dos positivos da validação não estão no arquivo de padrões.
+    """
+    if n <= 0:
+        return
+    rng = w.rng
+    tentativa = np.concatenate(w._livro["tentativa"])
+    envolvidas = np.concatenate([np.concatenate(w._livro["o"])[tentativa >= 0],
+                                 np.concatenate(w._livro["d"])[tentativa >= 0]]).astype(np.int64)
+    envolvidas = np.unique(envolvidas[w.papel[envolvidas] == "cliente"])
+    clientes = np.concatenate([w.pf, w.pj])
+    origem = rng.choice(clientes, n)
+    da_tentativa = rng.random(n) < 0.5
+    if len(envolvidas) and da_tentativa.any():
+        origem[da_tentativa] = rng.choice(envolvidas, int(da_tentativa.sum()))
+    destino = rng.choice(clientes, n)
+    repetido = destino == origem
+    destino[repetido] = rng.choice(clientes, int(repetido.sum()))
+    formato = np.where(rng.random(n) < 0.7, "PIX", "TED")
+    minuto = np.where(formato == "TED", w.minutos("TED", n), w.minutos("PIX", n))
+    w.registrar(minuto, origem, destino, _valor(rng.lognormal(np.log(1_500), 0.9, n)), formato,
+                primeira + np.arange(n))
 
 
 GERADORES: Dict[str, Callable[[Mundo, int], None]] = {
@@ -440,12 +500,19 @@ def gerar(p: Parametros) -> Dict[str, pd.DataFrame]:
     """Gera um mundo. A mesma semente dá exatamente os mesmos dados."""
     if p.dias < 7 or p.clientes < 200:
         raise ValueError("Use pelo menos 7 dias e 200 clientes.")
+    if not 0 <= p.fracao_isolada < 1:
+        raise ValueError("fracao_isolada fica entre 0 e 1 (sem incluir o 1).")
     w = Mundo(p)
     gerar_normal(w)
     gerar_legitimos_suspeitos(w)
     tipologia_de = [TIPOLOGIAS[i % len(TIPOLOGIAS)] for i in range(p.tentativas)]
     for t, nome in enumerate(tipologia_de):
         GERADORES[nome](w, t)
+    estruturadas = int((np.concatenate(w._livro["tentativa"]) >= 0).sum())
+    isoladas = int(round(estruturadas * p.fracao_isolada / (1 - p.fracao_isolada)))
+    _transferencias_isoladas(w, p.tentativas, isoladas)
+    tipologia_de += [ISOLADA] * isoladas
+    total_tentativas = len(tipologia_de)
 
     livro = {k: np.concatenate(v) for k, v in w._livro.items()}
     livro["minuto"] = np.clip(livro["minuto"], 0, p.dias * 1440 - 1)
@@ -469,9 +536,9 @@ def gerar(p: Parametros) -> Dict[str, pd.DataFrame]:
     })
     tent = livro["tentativa"].astype(int)
     lav = np.flatnonzero(tent >= 0)
-    descoberta = w.rng.random(p.tentativas) >= p.fracao_nao_descoberta
+    descoberta = w.rng.random(total_tentativas) >= p.fracao_nao_descoberta
     fim_tentativa = pd.Series(livro["minuto"][lav]).groupby(tent[lav]).max()
-    atraso = w.rng.integers(20, 121, p.tentativas)
+    atraso = w.rng.integers(20, 121, total_tentativas)
     conhecimento = {t: (w.inicio + pd.Timedelta(minutes=int(fim_tentativa[t])) + pd.Timedelta(days=int(atraso[t])))
                     .strftime("%Y-%m-%d") for t in fim_tentativa.index}
     padroes = pd.DataFrame({
@@ -513,6 +580,11 @@ def salvar(saida: Path, p: Parametros, dados: Dict[str, pd.DataFrame], banco_vis
         trans.assign(formato=trans["formato"].map(FORMATOS_IBM)).to_csv(arquivos["transacoes_formatos_ibm"],
                                                                         index=False, lineterminator="\n")
     pad = dados["padroes"]
+    instante = pd.Series(pd.to_datetime(trans["timestamp"], format="%Y/%m/%d %H:%M").to_numpy(),
+                         index=trans["id_transacao"].to_numpy()).reindex(pad["id_transacao"].to_numpy()).to_numpy()
+    duracao = (pd.DataFrame({"tentativa": pad["tentativa"].to_numpy(), "tipologia": pad["tipologia"].to_numpy(),
+                             "instante": instante})
+               .groupby(["tipologia", "tentativa"])["instante"].agg(lambda s: (s.max() - s.min()) / pd.Timedelta(days=1)))
     manifesto = {
         "gerador": "pesquisa/gerador_brasil/gerar_dados.py", "versao": VERSAO, "aviso": AVISO,
         "parametros": dataclasses.asdict(p),
@@ -524,6 +596,10 @@ def salvar(saida: Path, p: Parametros, dados: Dict[str, pd.DataFrame], banco_vis
             "tentativas_por_tipologia": {k: int(v) for k, v in
                                          pad.drop_duplicates("tentativa")["tipologia"].value_counts().items()},
             "tentativas_descobertas": int(pad.drop_duplicates("tentativa")["descoberta"].sum()),
+            "transacoes_por_tipologia": {k: int(v) for k, v in pad["tipologia"].value_counts().items()},
+            "duracao_das_tentativas_dias": {
+                k: {"mediana": round(float(v.median()), 2), "maximo": round(float(v.max()), 2)}
+                for k, v in duracao.groupby(level="tipologia")},
         },
         "periodo": {"inicio": str(trans["timestamp"].min()), "fim": str(trans["timestamp"].max()),
                     "fuso": "horário de Brasília, gravado sem fuso"},

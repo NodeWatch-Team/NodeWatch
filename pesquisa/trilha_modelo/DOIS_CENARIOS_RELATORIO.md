@@ -214,3 +214,7 @@ que é movimento comum.
 ```
 
 As sementes do treino, do gerador e do bootstrap são fixas. No mesmo ambiente, o script dá os mesmos números.
+
+**Nota de 09/12/2026, depois do relatório:** o gerador passou para a versão 0.2.0, que gera mundos diferentes com a
+mesma semente. Para repetir este estudo, use o commit `7e50fde`. Com outra versão do gerador, o script para sem
+treinar.

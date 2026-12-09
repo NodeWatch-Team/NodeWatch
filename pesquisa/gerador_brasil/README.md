@@ -1,11 +1,13 @@
 # gerador_brasil: dados sintéticos com contexto brasileiro
 
 Gera transações inventadas parecidas com as de um banco brasileiro: PIX, TED, boleto, cartão e espécie, clientes
-pessoa física e jurídica com cadastro, casos legítimos que parecem suspeitos e seis tipologias de lavagem. É a
+pessoa física e jurídica com cadastro, casos legítimos que parecem suspeitos, seis tipologias de lavagem e
+transferências de lavagem isoladas, sem tipologia. É a
 primeira parte da etapa M7 da [trilha de melhoria do modelo](../../docs/projeto/TRILHA_DO_MODELO.md) (item R38 do
 ROADMAP).
 
-**Versão 0.1.0, de 08/12/2026.** Tudo é inventado: bancos, contas, pessoas, empresas, valores e datas.
+**Versão 0.2.0, de 09/12/2026** ([o que mudou](#versões)). Tudo é inventado: bancos, contas, pessoas, empresas,
+valores e datas.
 
 ## Para que serve, e para que não serve
 
@@ -30,15 +32,17 @@ Os testes ficam em [`testes/ml/test_gerador_brasil.py`](../../testes/ml/test_ger
 .venv\Scripts\python.exe pesquisa/gerador_brasil/gerar_dados.py --saida artefatos_ml/gerador_brasil/mundo_42 --semente 42 --banco-visao 9001
 ```
 
-Com os valores padrão (4.000 clientes, 28 dias, 40 tentativas), gera cerca de 128 mil transações em poucos segundos.
-A mesma semente gera exatamente os mesmos dados. Grave a saída em `artefatos_ml/`, que o Git ignora.
+Com os valores padrão (4.000 clientes, 28 dias, 40 tentativas), gera cerca de 129 mil transações em poucos segundos.
+A mesma versão com a mesma semente gera exatamente os mesmos dados; outra versão gera outro mundo. Grave a saída em
+`artefatos_ml/`, que o Git ignora.
 
 | opção | padrão | o que muda |
 |---|---|---|
 | `--clientes` | 4000 | Número de clientes; 15% são pessoa jurídica (`--fracao-pj`) |
 | `--bancos` | 8 | Bancos, com códigos inventados de 9001 em diante |
 | `--inicio`, `--dias` | 2025-06-02, 28 | Período |
-| `--tentativas` | 40 | Tentativas de lavagem, divididas igualmente entre as seis tipologias |
+| `--tentativas` | 40 | Tentativas de lavagem estruturadas, divididas igualmente entre as seis tipologias |
+| `--fracao-isolada` | 0,3 | Fração das transações de lavagem que são transferências isoladas, sem tipologia. Vêm além das tentativas estruturadas; 0 desliga |
 | `--valor-referencia-especie` | 10000 | Valor abaixo do qual o fracionamento em espécie se mantém. É um parâmetro do gerador, não um valor tirado da norma |
 | `--fracao-nao-descoberta` | 0,25 | Fração das tentativas que o banco nunca descobriria |
 | `--semente` | 42 | Semente de tudo |
@@ -52,7 +56,7 @@ A mesma semente gera exatamente os mesmos dados. Grave a saída em `artefatos_ml
 | `transacoes.csv` | Formato em português que o painel aceita (`id_transacao,timestamp,banco_origem,...,formato,rotulo`), moeda `Brazil Real` |
 | `contas.csv` | Cadastro inventado: banco, conta, tipo (PF ou PJ), papel, atividade, renda ou faturamento mensal declarado, data de abertura |
 | `padroes.csv` | Cada transação de lavagem: tentativa, tipologia, se o banco descobriria o caso e a data em que saberia |
-| `manifesto.json` | Parâmetros, contagens e SHA-256 de cada arquivo |
+| `manifesto.json` | Parâmetros, contagens (transações e tentativas por tipologia, duração das tentativas) e SHA-256 de cada arquivo |
 
 ## O que o gerador simula
 
@@ -74,14 +78,23 @@ Brasília, gravados sem fuso; o painel os mostra sem conversão.
 **Tipologias de lavagem** (rótulo 1), inspiradas nas situações da
 [Carta Circular BCB nº 4.001/2020](https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50911/C_Circ_4001_v4_P.pdf):
 
-| tipologia | o que acontece |
-|---|---|
-| `fracionamento_especie` | De 6 a 15 depósitos em espécie entre 80% e 98% do valor de referência, em dias diferentes, seguidos de TED para uma conta de outro banco |
-| `conta_de_passagem` | Conta aberta há pouco recebe de 10 a 40 PIX de origens diferentes em até 2 dias e repassa quase tudo em poucas horas, às vezes com saque em espécie |
-| `renda_incompativel` | Pessoa de renda baixa recebe por TED de 10 a 40 vezes a renda declarada e espalha o dinheiro por PIX |
-| `empresa_de_fachada` | Empresa de serviços pequena recebe de 30 a 120 vendas em valores redondos e repassa ao sócio e a outras pessoas |
-| `camadas_entre_bancos` | O valor passa por 3 a 6 contas em poucas horas, cada passo para um banco diferente do anterior, perdendo um pouco a cada passo |
-| `valores_redondos` | Uma conta troca de 6 a 20 transferências de valores redondos (1 mil a 10 mil) com poucas contrapartes |
+| tipologia | o que acontece | duração |
+|---|---|---|
+| `fracionamento_especie` | De 6 a 15 depósitos em espécie entre 80% e 98% do valor de referência, em dias úteis, seguidos de TED para uma conta de outro banco | De 7 a 21 dias |
+| `conta_de_passagem` | Conta aberta há pouco recebe de 10 a 40 PIX de origens diferentes em até 2 dias e repassa quase tudo em poucas horas, às vezes com saque em espécie | Até 2 dias, mais o fim de semana se o saque cair nele |
+| `renda_incompativel` | Pessoa de renda baixa recebe por TED de 10 a 40 vezes a renda declarada, na primeira metade da janela, e espalha o dinheiro por PIX até o fim dela | De 5 a 15 dias |
+| `empresa_de_fachada` | Empresa de serviços pequena recebe de 30 a 120 vendas em valores redondos e repassa ao sócio e a outras pessoas | De 7 a 21 dias, mais o repasse |
+| `camadas_entre_bancos` | O valor passa por 3 a 6 contas em poucas horas, cada passo para um banco diferente do anterior, perdendo um pouco a cada passo | Horas, ou o fim de semana se a TED esperar por ele |
+| `valores_redondos` | Uma conta troca de 6 a 20 transferências de valores redondos (1 mil a 10 mil) com poucas contrapartes | De 3 a 14 dias |
+
+Cada tentativa começa num dia qualquer do período. A que começa perto do fim é cortada nele, como num arquivo que
+termina antes dela.
+
+**Transferências isoladas** (`transferencia_isolada`, rótulo 1): uma transferência de valor e formato comuns (PIX ou
+TED, mediana de R$ 1.500), em qualquer dia, cada uma uma tentativa. Metade sai de uma conta que já participou de uma
+tentativa estruturada, e a outra metade, de qualquer cliente. Representam a lavagem que não segue uma tipologia
+conhecida, como os 37% dos positivos da validação do HI-Small que não estão no arquivo de padrões. Quase nada as
+distingue do movimento normal, e é de esperar que um modelo encontre poucas delas.
 
 ## O que o gerador não simula
 
@@ -92,7 +105,7 @@ Brasília, gravados sem fuso; o painel os mostra sem conversão.
 - A investigação: o rótulo é a verdade do gerador. `padroes.csv` diz quais casos o banco descobriria e quando, para
   quem quiser treinar só com o que seria conhecido.
 
-## Primeiro uso no painel (08/12/2026)
+## Primeiro uso no painel (08/12/2026, versão 0.1.0)
 
 Mundo da semente 42, com as opções padrão: 128.402 transações, 1.116 de lavagem (0,87%) e 4.015 contas, geradas em
 cerca de 5 segundos. Os arquivos passaram pela validação do painel sem erro e foram analisados no ambiente de teste
@@ -110,7 +123,7 @@ sobre dados reais (RN-C01).
 
 A visão do banco 9001 tem 44.756 transações (35% do total) e 495 das 1.116 de lavagem (44%).
 
-## Treino com os dados do gerador (09/12/2026)
+## Treino com os dados do gerador (09/12/2026, versão 0.1.0)
 
 O [estudo dos dois cenários](../trilha_modelo/DOIS_CENARIOS_RELATORIO.md) treinou um modelo nos 35 primeiros dias do
 mundo 101 e o mediu nos 21 seguintes, no mundo 102 e no IBM AML.
@@ -124,6 +137,30 @@ mundo 101 e o mediu nos 21 seguintes, no mundo 102 e no IBM AML.
   - a renda incompatível depende da renda do cadastro, que não é atributo do modelo, e teve o menor recall (de 0,25 a
     0,32).
 
+A versão 0.2.0 trata os dois primeiros itens (seção [Versões](#versões)). O terceiro não é defeito do gerador: um
+banco tem a renda declarada, e usá-la seria um atributo novo do modelo.
+
+## Versões
+
+| versão | data | o que mudou |
+|---|---|---|
+| 0.1.0 | 08/12/2026 | Primeira versão |
+| 0.2.0 | 09/12/2026 | Cada tentativa tem duração própria (tabela das tipologias); na 0.1.0, o fracionamento, a renda incompatível, a empresa de fachada e os valores redondos se espalhavam pelo período inteiro. Transferências isoladas, sem tipologia (`--fracao-isolada`). O manifesto passa a trazer as transações e a duração das tentativas por tipologia |
+
+Uma versão nova gera outro mundo com a mesma semente. Cada par (versão, semente) é um conjunto diferente (RN-M12), e
+um estudo que usou uma versão só se repete com ela: o estudo dos dois cenários usou a 0.1.0 (commit `7e50fde`).
+
+**Conferência da 0.2.0** (09/12/2026, mundo 42, sem treinar nenhum modelo; consulta anotada no
+[registro de uso](../../docs/projeto/TRILHA_DO_MODELO.md#32-registro-de-uso)):
+- **Com os valores padrão:** 128.813 transações, 1.527 de lavagem (1,19%) e 4.015 contas, em cerca de 2 segundos. Na
+  0.1.0 eram 1.116 de lavagem (0,87%): a diferença vem das transferências isoladas (458).
+- **Com 56 dias, 80 tentativas e divisão no dia 35**, como no estudo dos dois cenários:
+  - a validação (dias 36 a 56) tem 1.004 positivos;
+  - 162 (16%) são continuação de tentativas começadas antes, e sobram 842. Na 0.1.0, nos mundos 101 e 102, eram de
+    73% a 88%, e sobravam 229 e 91. No HI-Small são 41%, e no LI-Small, 21%;
+  - 318 dos 1.004 (32%) são transferências isoladas;
+  - a duração mediana das tentativas vai de 6 horas (camadas entre bancos) a 15 dias (empresa de fachada).
+
 ## Regras
 
 - Os dados gerados são inventados e ditos como inventados (RN-C05). Não use nomes, códigos ou marcas de bancos
@@ -131,8 +168,10 @@ mundo 101 e o mediu nos 21 seguintes, no mundo 102 e no IBM AML.
 - Os arquivos gerados não entram no repositório: grave em `artefatos_ml/`.
 - Um modelo treinado com estes dados é pesquisa. Ele só vira modelo distribuído com decisão registrada e medição
   num conjunto não consultado (RN-M11).
-- A prevalência padrão (cerca de 0,9%) é mais alta que a do HI-Small (0,11%), para que haja casos suficientes num
-  arquivo pequeno. Ajuste com `--tentativas` e `--clientes`.
+- A prevalência padrão (cerca de 1,2%) é mais alta que a do HI-Small (0,11%), para que haja casos suficientes num
+  arquivo pequeno. Ajuste com `--tentativas`, `--fracao-isolada` e `--clientes`.
+- Nos estudos da trilha, os mundos 901 a 905 de cada versão ficam reservados para confirmação e não são gerados
+  antes da consulta (RN-M12).
 
 ## Veja também
 

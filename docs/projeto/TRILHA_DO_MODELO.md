@@ -4,6 +4,11 @@ Plano para refazer o treino e a avaliação do modelo de lavagem com um protocol
 para aproximar o NodeWatch do que um banco vê de verdade. Junta numa lista só os problemas que hoje estão espalhados
 em vários relatórios, diz o efeito de cada um e propõe etapas em ordem, cada uma com critério de pronto.
 
+**Nota de 09/12/2026, mais tarde: gerador brasileiro 0.2.0.** Cada tentativa passou a ter duração própria, e o gerador
+ganhou transferências de lavagem isoladas, sem tipologia. No mundo de conferência, a continuação de tentativas caiu
+para 16% dos positivos da validação (na 0.1.0, de 73% a 88%), perto do LI-Small (21%)
+([gerador](../../pesquisa/gerador_brasil/README.md#versões)). Nenhum modelo foi treinado na 0.2.0 ainda.
+
 **Nota de 09/12/2026, à tarde: estudo dos dois cenários feito.** Fora das etapas M2 a M6, o estudo perguntou se
 um mesmo modelo serve ao IBM AML e ao cenário brasileiro do gerador
 ([relatório](../../pesquisa/trilha_modelo/DOIS_CENARIOS_RELATORIO.md)). Pela regra registrada antes:
@@ -143,6 +148,7 @@ Atualize esta tabela a cada consulta com rótulo, antes de ler o resultado.
 | 09/12/2026 | HI-Small, 07 e 08/09/2022 (validação) | Estudo dos dois cenários: 4 modelos com 5 sementes | Pesquisa, com registro antes | [DOIS_CENARIOS_REGISTRO](../../pesquisa/trilha_modelo/DOIS_CENARIOS_REGISTRO.md) |
 | 09/12/2026 | LI-Small, 07 e 08/09/2022 | Estudo dos dois cenários | Pesquisa, com registro antes | [DOIS_CENARIOS_REGISTRO](../../pesquisa/trilha_modelo/DOIS_CENARIOS_REGISTRO.md) |
 | 09/12/2026 | Gerador 0.1.0, mundos 101 e 102 (56 dias, 80 tentativas) | Estudo dos dois cenários | Pesquisa, com registro antes | [DOIS_CENARIOS_REGISTRO](../../pesquisa/trilha_modelo/DOIS_CENARIOS_REGISTRO.md) |
+| 09/12/2026 | Gerador 0.2.0, mundo 42 (padrão; e com 56 dias e 80 tentativas) | Nenhum modelo: contagens, duração das tentativas e continuação com divisão no dia 35 | Conferir a versão 0.2.0 | [gerador](../../pesquisa/gerador_brasil/README.md) |
 
 ## 4. Etapas
 

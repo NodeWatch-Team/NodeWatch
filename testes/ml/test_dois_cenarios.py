@@ -83,6 +83,12 @@ def test_juntos_da_o_mesmo_peso_total_a_cada_cenario():
     assert len(X) == len(y) == len(w)
 
 
+def test_estudo_para_sem_ler_dados_com_outra_versao_do_gerador(monkeypatch, tmp_path):
+    monkeypatch.setattr(dc.gerador, "VERSAO", "9.9.9")
+    monkeypatch.setattr(sys, "argv", ["dois_cenarios.py", "--dados", str(tmp_path / "nao_existe")])
+    assert dc.main() == 2
+
+
 def test_estudo_roda_de_ponta_a_ponta_em_dados_pequenos():
     hi, li = _conjunto_ibm("hi", 11), _conjunto_ibm("li", 12)
     br1, br2 = _mundo(101, "br101"), _mundo(102, "br102")

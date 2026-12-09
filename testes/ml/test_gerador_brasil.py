@@ -54,10 +54,55 @@ def test_arquivo_gerado_passa_na_validacao_do_painel(mundo, tmp_path):
 def test_rotulo_coincide_com_os_padroes_e_todas_as_tipologias_aparecem(mundo):
     t, pad = mundo["transacoes"], mundo["padroes"]
     assert set(t.loc[t["rotulo"] == 1, "id_transacao"]) == set(pad["id_transacao"])
-    assert set(pad["tipologia"]) == set(g.TIPOLOGIAS)
+    assert set(pad["tipologia"]) == set(g.TIPOLOGIAS) | {g.ISOLADA}
     descobertas = pad.drop_duplicates("tentativa")
     assert (descobertas.loc[~descobertas["descoberta"], "data_conhecimento"] == "").all()
     assert (descobertas.loc[descobertas["descoberta"], "data_conhecimento"] != "").all()
+
+
+@pytest.fixture(scope="module")
+def mundo_longo():
+    return g.gerar(g.Parametros(clientes=600, dias=56, tentativas=60, semente=3))
+
+
+def _duracao_em_dias(mundo) -> pd.DataFrame:
+    t, pad = mundo["transacoes"], mundo["padroes"]
+    instante = pd.to_datetime(t.set_index("id_transacao").loc[pad["id_transacao"], "timestamp"],
+                              format="%Y/%m/%d %H:%M").to_numpy()
+    return (pad.assign(instante=instante).groupby(["tipologia", "tentativa"])["instante"]
+            .agg(lambda s: (s.max() - s.min()) / pd.Timedelta(days=1)).rename("dias").reset_index())
+
+
+def test_cada_tentativa_dura_o_que_a_tipologia_permite(mundo_longo):
+    # Versão 0.2.0: na 0.1.0, quatro tipologias se espalhavam pelos 56 dias e quase toda tentativa atravessava a
+    # divisão entre treino e validação.
+    d = _duracao_em_dias(mundo_longo)
+    for tipologia, (_, maximo) in g.DURACAO_DIAS.items():
+        # Até 3 dias de folga para a saída do dinheiro depois da última entrada (TED em dia útil, repasse).
+        assert d.loc[d["tipologia"] == tipologia, "dias"].max() <= maximo + 3, tipologia
+    # Horas, ou poucos dias quando a TED espera o fim de semana passar.
+    assert d.loc[d["tipologia"] == "camadas_entre_bancos", "dias"].max() < 4
+    assert d.loc[d["tipologia"] == "conta_de_passagem", "dias"].max() < 5
+    assert d["dias"].median() < 10
+
+
+def test_transferencias_isoladas_sao_uma_por_tentativa_na_fracao_pedida(mundo_longo):
+    pad = mundo_longo["padroes"]
+    iso = pad[pad["tipologia"] == g.ISOLADA]
+    assert iso["tentativa"].is_unique and len(iso) > 0
+    assert len(iso) / len(pad) == pytest.approx(g.Parametros().fracao_isolada, abs=0.02)
+    # Sem transferências isoladas, só as seis tipologias estruturadas.
+    sem = g.gerar(g.Parametros(**{**PEQUENO.__dict__, "fracao_isolada": 0.0}))["padroes"]
+    assert set(sem["tipologia"]) == set(g.TIPOLOGIAS)
+    with pytest.raises(ValueError, match="fracao_isolada"):
+        g.gerar(g.Parametros(**{**PEQUENO.__dict__, "fracao_isolada": 1.0}))
+
+
+def test_manifesto_descreve_tipologias_e_duracao(mundo, tmp_path):
+    c = g.salvar(tmp_path, PEQUENO, mundo)["contagens"]
+    assert sum(c["transacoes_por_tipologia"].values()) == c["lavagem"]
+    assert set(c["duracao_das_tentativas_dias"]) == set(g.TIPOLOGIAS) | {g.ISOLADA}
+    assert c["duracao_das_tentativas_dias"][g.ISOLADA]["maximo"] == 0
 
 
 def test_ted_e_especie_respeitam_dia_util_e_horario(mundo):
