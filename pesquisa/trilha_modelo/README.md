@@ -19,6 +19,7 @@ registro escrito e commitado antes de rodar, um script e um resultado em JSON. N
 | [`BR0_03_REGISTRO.md`](BR0_03_REGISTRO.md) | Registro da segunda rodada da BR0, no gerador 0.3.0: o que muda em relação ao registro da BR0, definido antes de treinar |
 | [`resultados/br0_03_referencia.json`](resultados/br0_03_referencia.json) | Resultado da segunda rodada da BR0, gerado pelo script em 09/12/2026 |
 | [`BR1_REGISTRO.md`](BR1_REGISTRO.md) | Registro da BR1, etapa 1 da decisão 0004: a referência refeita pelo código do treino, quatro candidatos brasileiros, o critério de ganho e como o modelo da confirmação é congelado, tudo definido antes de treinar |
+| [scripts/br1_candidatos.py](scripts/br1_candidatos.py) | Script da BR1: gera os mundos 301 a 304, treina a referência e os quatro candidatos com as funções do `src/treino/`, mede nos mundos 301 e 302 e, com `--congelar`, treina o candidato brasileiro pelo `src/treino/` |
 | [`BR0_03_RELATORIO.md`](BR0_03_RELATORIO.md) | Relatório da segunda rodada da BR0: a referência do cenário brasileiro passa a ser 0,419, e as transferências isoladas ficaram difíceis, como os positivos sem padrão do IBM |
 | [`resultados/br0_referencia.json`](resultados/br0_referencia.json) | Resultado da BR0, gerado pelo script em 09/12/2026 |
 | [`BR0_RELATORIO.md`](BR0_RELATORIO.md) | Relatório da BR0: referência do cenário brasileiro (AP sem continuação de 0,556), o modelo do IBM continua sem servir, e as transferências isoladas do gerador ficaram fáceis demais |
@@ -47,6 +48,14 @@ gerador 0.3.0 (a primeira rodada, com o 0.2.0, está no commit `55f874c`):
 
 ```powershell
 .venv\Scripts\python.exe pesquisa/trilha_modelo/scripts/br0_referencia.py --dados D:/RepositorioND/Datasets
+```
+
+A BR1 gera os próprios mundos e não lê nenhum dado do IBM. Depois do relatório, `--congelar` treina o candidato
+brasileiro pelo `src/treino/` e confere que ele é o modelo medido:
+
+```powershell
+.venv\Scripts\python.exe pesquisa/trilha_modelo/scripts/br1_candidatos.py
+.venv\Scripts\python.exe pesquisa/trilha_modelo/scripts/br1_candidatos.py --congelar
 ```
 
 ## Regras
