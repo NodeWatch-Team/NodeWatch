@@ -1,5 +1,11 @@
 # 0004 · Um modelo por cenário: estrangeiro e brasileiro
 
+**Nota de 09/12/2026, etapa 1 registrada:** o registro da etapa 1 da seção "Ordem" é a
+[BR1](../../pesquisa/trilha_modelo/BR1_REGISTRO.md), commitada antes de qualquer treino. Além das condições da etapa 1
+(média acima de 0,474 e intervalo da diferença acima de zero), ela pede o critério de ganho da RN-M08-v2 contra a
+referência refeita pelo `src/treino/` e que o candidato não perca no mundo 302. O modelo da confirmação é congelado
+pelo `src/treino/`, com a semente 42.
+
 **Nota de 09/12/2026, treino pelo gerador:** o item `src/treino/` do "Impacto" foi feito. O treino lê os mundos do
 gerador (`treinar --cenario brasil`), confere o SHA-256 de cada um com o manifesto e recusa os mundos 901 a 905. A
 avaliação (`avaliar --cenario brasil`) só aceita mundos que não entraram no treino. Os testes usam mundos pequenos

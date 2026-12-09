@@ -4,6 +4,17 @@ Plano para refazer o treino e a avaliação do modelo de lavagem com um protocol
 para aproximar o NodeWatch do que um banco vê de verdade. Junta numa lista só os problemas que hoje estão espalhados
 em vários relatórios, diz o efeito de cada um e propõe etapas em ordem, cada uma com critério de pronto.
 
+**Nota de 09/12/2026, noite: BR1 registrada.** O [registro da BR1](../../pesquisa/trilha_modelo/BR1_REGISTRO.md),
+etapa 1 da decisão 0004, foi commitado antes de qualquer treino. Ele refaz a referência brasileira pelo código do
+`src/treino/` e compara com ela quatro candidatos, cada um com uma mudança só:
+- três mundos no treino;
+- folha menor na Random Forest;
+- boosting;
+- todos os negativos.
+
+O vencedor, ou a referência se nenhum ganhar, é congelado com a semente 42 para a confirmação nos mundos 901 a 905.
+Nenhum modelo foi treinado ainda.
+
 **Nota de 09/12/2026, noite: treino pelo gerador.** O `src/treino/` treina e avalia o modelo brasileiro a partir
 dos mundos do gerador (`treinar --cenario brasil` e `avaliar --cenario brasil`), com o protocolo da decisão 0003. O
 treino recusa os mundos de confirmação 901 a 905. Foi testado só em mundos pequenos com sementes de teste. O próximo
