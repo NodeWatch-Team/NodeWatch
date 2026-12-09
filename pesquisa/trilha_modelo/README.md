@@ -10,6 +10,8 @@ registro escrito e commitado antes de rodar, um script e um resultado em JSON. N
 | [`M0_REGISTRO.md`](M0_REGISTRO.md) | Registro da M0, retreino de referência no HI-Small: pergunta, dados com SHA-256, sementes, métricas e como ler, tudo definido antes de treinar |
 | [scripts/m0_referencia.py](scripts/m0_referencia.py) | Script da M0: lê o HI-Small sem o teste e a cauda, treina 5 sementes e mede na validação |
 | [`resultados/m0_referencia.json`](resultados/m0_referencia.json) | Resultado da M0, gerado pelo script em 08/12/2026 |
+| [`DOIS_CENARIOS_REGISTRO.md`](DOIS_CENARIOS_REGISTRO.md) | Registro do estudo dos dois cenários: um mesmo modelo serve ao IBM AML e ao cenário brasileiro? Dados, representação por categoria, 4 modelos com 5 sementes e como ler, definidos antes de treinar |
+| [scripts/dois_cenarios.py](scripts/dois_cenarios.py) | Script do estudo dos dois cenários: HI-Small, LI-Small e dois mundos do gerador brasileiro |
 | [`M0_RELATORIO.md`](M0_RELATORIO.md) | Relatório da M0: variação entre sementes, modelo distribuído contra as sementes, separação por tentativa e o critério de ganho para as próximas etapas |
 
 ## Como usar
@@ -23,11 +25,18 @@ Os dados ficam fora do repositório. Com o HI-Small numa pasta com `Dataset/`, `
 Leva alguns minutos e precisa de cerca de 8 GB de memória livre. O modelo distribuído precisa estar instalado em
 `artefatos_ml/` (`python -m src.ml.provisionamento`), porque a M0 o mede na mesma validação.
 
+O estudo dos dois cenários lê o HI-Small e o LI-Small de uma pasta que tenha os dois, e gera os mundos brasileiros
+sozinho:
+
+```powershell
+.venv\Scripts\python.exe pesquisa/trilha_modelo/scripts/dois_cenarios.py --dados D:/RepositorioND/Datasets
+```
+
 ## Regras
 
 - O registro de cada etapa é commitado antes de rodar. Mudança depois disso é emenda datada no próprio registro.
-- Nenhum script desta pasta lê o teste (09 e 10/09/2022) ou a cauda do HI-Small, nem o HI-Medium e o LI-Medium,
-  que a trilha reserva para uma consulta única de confirmação (etapa M6).
+- Nenhum script desta pasta lê o teste (09 e 10/09/2022) ou a cauda do HI-Small e do LI-Small. Também não lê o
+  HI-Medium e o LI-Medium, que a trilha reserva para uma consulta única de confirmação (etapa M6).
 - Intermediários grandes vão para `artefatos_ml/trilha_modelo/`, que o Git ignora.
 
 ## Veja também

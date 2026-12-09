@@ -126,6 +126,10 @@ Atualize esta tabela a cada consulta com rótulo, antes de ler o resultado.
 | 09/11/2026 | HI-Small, 09 e 10/09/2022 | Modelos da pesquisa S+L | Descrever | [RELATORIO_HI_LARGE](../../pesquisa/hi_large/RELATORIO_HI_LARGE.md), seções 5.4 e 6.4 |
 | 15/11/2026 | LI-Small, inteiro | Modelo distribuído, no painel | Descrever | [Sprint 3](../academico/linguagens_formais_e_automatos/Grupo1_Sprint3.md) |
 | 08/12/2026 | HI-Small, 07 e 08/09/2022 (validação) | M0: 5 sementes e o modelo distribuído | Medir a referência e a variação | [M0_RELATORIO](../../pesquisa/trilha_modelo/M0_RELATORIO.md) |
+| 08/12/2026 | Gerador 0.1.0, mundo 42 | Modelo distribuído, no painel | Descrever | [gerador](../../pesquisa/gerador_brasil/README.md) |
+| 09/12/2026 | HI-Small, 07 e 08/09/2022 (validação) | Estudo dos dois cenários: 4 modelos com 5 sementes | Pesquisa, com registro antes | [DOIS_CENARIOS_REGISTRO](../../pesquisa/trilha_modelo/DOIS_CENARIOS_REGISTRO.md) |
+| 09/12/2026 | LI-Small, 07 e 08/09/2022 | Estudo dos dois cenários | Pesquisa, com registro antes | [DOIS_CENARIOS_REGISTRO](../../pesquisa/trilha_modelo/DOIS_CENARIOS_REGISTRO.md) |
+| 09/12/2026 | Gerador 0.1.0, mundos 101 e 102 (56 dias, 80 tentativas) | Estudo dos dois cenários | Pesquisa, com registro antes | [DOIS_CENARIOS_REGISTRO](../../pesquisa/trilha_modelo/DOIS_CENARIOS_REGISTRO.md) |
 
 ## 4. Etapas
 
