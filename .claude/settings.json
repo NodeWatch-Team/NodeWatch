@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "nodewatch-skills": {
+      "source": {
+        "source": "github",
+        "repo": "NodeWatch-Team/nodewatch-skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "nodewatch@nodewatch-skills": true
+  }
+}

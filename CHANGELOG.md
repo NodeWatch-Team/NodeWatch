@@ -217,6 +217,12 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
   e o lembrete 6. O site ganhou, no Bloco 2, o modelo brasileiro com os números da confirmação, e cita os dois
   modelos no resumo, no escopo, no pipeline, no score e nas limitações. Os dois PDFs foram gerados de novo. O
   `.gitattributes` protege o fim de linha dos arquivos de `modelos/brasil/`.
+- Skills da equipe para o Claude Code, no plugin `nodewatch` do repositório privado `NodeWatch-Team/nodewatch-skills`
+  ([`CONTRIBUTING.md`](CONTRIBUTING.md), seção 10). São seis: avaliar o escopo, validar antes do commit (com um
+  conferidor de arquivos proibidos, fim de linha, registros, termos e selo de testes), estudo registrado,
+  distribuir modelo, PDFs e site, e fechar versão. O `.claude/settings.json` declara o marketplace e liga o plugin;
+  as skills não ficam neste repositório, que é público. O `.gitignore` passa a ignorar o
+  `.claude/settings.local.json`.
 
 ### Regras e decisões
 - [Decisão 0003](docs/decisoes/0003-protocolo-de-treino-e-avaliacao.md), de 09/12/2026: a RN-M08 e a RN-M09 foram
@@ -242,6 +248,9 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
   Sem o arquivo, ele é baixado de `NODEWATCH_MODELO_URL_BRASIL` ou do endereço do manifesto. Um modelo brasileiro
   treinado na própria máquina em `artefatos_ml/brasil/` não é sobrescrito. As análises gravadas antes abrem
   normalmente, e as de arquivos do IBM AML dão os mesmos scores.
+- Quem desenvolve com o Claude Code: ao abrir o repositório e confiar na pasta, o Claude Code oferece o plugin
+  `nodewatch`. Para instalar, o Git precisa clonar `NodeWatch-Team/nodewatch-skills` sem pedir senha (seção 10 do
+  `CONTRIBUTING.md`). Quem não tem acesso ao repositório privado continua trabalhando normalmente, sem as skills.
 
 ---
 

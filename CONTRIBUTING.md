@@ -3,7 +3,7 @@
 Padrões do repositório: onde cada coisa entra, como nomear, como escrever um README ou um documento, como fazer
 commits e o que conferir antes de cada um. Vale para a equipe, para quem chegar depois e para assistentes de IA.
 
-**Atualizado em 08/12/2026.** Decisão que definiu esta estrutura:
+**Atualizado em 09/12/2026.** Decisão que definiu esta estrutura:
 [`0002-estrutura-do-repositorio.md`](docs/decisoes/0002-estrutura-do-repositorio.md).
 
 ## 1. Antes de começar
@@ -203,3 +203,30 @@ documentação, confira também:
       site e termos proibidos.
 - [ ] Teste novo ou removido: o selo e o comando de testes do README mostram a contagem nova (a suíte inteira
       confere).
+
+## 10. Skills da equipe (Claude Code)
+
+O processo deste documento também existe como skills do Claude Code, no plugin `nodewatch`. Elas ficam no
+repositório **privado** `NodeWatch-Team/nodewatch-skills`, e não aqui: este repositório é público, porque o GitHub
+Pages publica o site a partir dele. Só quem tem acesso ao repositório privado consegue instalar o plugin.
+
+| skill | para quê |
+|---|---|
+| `/nodewatch:avaliar-escopo` | Classificar a mudança em A, B, C ou D (seção 4.1 do `ESCOPO_E_DIRETRIZES.md`) antes de começar |
+| `/nodewatch:validar-mudanca` | Percorrer o mapa de impacto, rodar a suíte e o conferidor automático e propor o commit |
+| `/nodewatch:estudo-registrado` | Conduzir um estudo com registro antes, execução única, relatório e notas |
+| `/nodewatch:distribuir-modelo` | Levar um modelo congelado e confirmado para `modelos/` (RN-M11-v2) |
+| `/nodewatch:pdfs-e-site` | Gerar os PDFs, regenerar as imagens do site e conferir o site |
+| `/nodewatch:fechar-versao` | Fechar a versão no CHANGELOG, só quando a equipe pedir |
+
+**Instalar:**
+1. O Git da sua máquina precisa clonar o repositório privado sem pedir senha: SSH com a chave no `ssh-agent`, ou
+   HTTPS com a credencial salva (Git Credential Manager, ou `gh auth login` e `gh auth setup-git`).
+2. Abra este repositório no Claude Code e confie na pasta. O [`.claude/settings.json`](.claude/settings.json)
+   declara o marketplace `nodewatch-skills` e liga o plugin, e o Claude Code oferece a instalação. À mão:
+   `claude plugin marketplace add NodeWatch-Team/nodewatch-skills` e
+   `claude plugin install nodewatch@nodewatch-skills`.
+3. Para receber versões novas: `claude plugin marketplace update nodewatch-skills`.
+
+As skills orientam; as regras continuam neste repositório. Quando uma decisão mudar uma regra, mude o documento
+daqui, e a skill passa a seguir o texto novo. Quem não instalar o plugin segue as seções 1 a 9 à mão.

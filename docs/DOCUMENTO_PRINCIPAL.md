@@ -607,6 +607,7 @@ NodeWatch/
 ├── conftest.py                configuração do pytest na raiz
 ├── index.html, site-assets/, .nojekyll   site de apresentação (GitHub Pages publica a raiz da main)
 ├── .github/workflows/         CI: testes no Windows e no Ubuntu, Python 3.14 e 3.15
+├── .claude/settings.json      oferece o plugin de skills da equipe (repositório privado nodewatch-skills)
 ├── src/                       código do sistema (servidor, painel, ML, treino)
 ├── interface/                 painel do analista (HTML, JS, CSS, React vendorizado)
 ├── modelos/                   modelo distribuído de cada cenário (o do IBM na raiz; o brasileiro em brasil/),

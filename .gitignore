@@ -86,8 +86,9 @@ ml_config.local.toml
 # Ambiente de teste local (scripts/ambiente_teste.py): pasta isolada do painel, com modelo e datasets sintéticos.
 artefatos_teste/
 
-# Configurações locais do Claude Code (caminhos de cada máquina)
+# Configurações locais do Claude Code (caminhos de cada máquina). O .claude/settings.json é da equipe e vai no Git.
 .claude/launch.json
+.claude/settings.local.json
 
 # Bancos e logs de execução gerados fora de artefatos_ml/ (por exemplo, ao rodar o painel com outra raiz)
 *.sqlite

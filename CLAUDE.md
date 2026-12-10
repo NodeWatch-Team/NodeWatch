@@ -40,7 +40,7 @@ não aprova e não confirma crime**.
 | `scripts/` | Inicializador do Windows, ambiente de teste, exemplos, PDF (`scripts/docs/`) e imagens do site (`scripts/site/`) |
 | `pesquisa/` | Estudos que não mudam o modelo distribuído |
 | `docs/` | Documentação do sistema; `docs/academico/` fica separado (Grafos, LFA, TCC) |
-| raiz | `index.html` e `site-assets/` são o site do GitHub Pages; `CHANGELOG.md` é o histórico de versões |
+| raiz | `index.html` e `site-assets/` são o site do GitHub Pages; `CHANGELOG.md` é o histórico de versões; `.claude/settings.json` oferece o plugin privado de skills da equipe |
 
 ## Regras do repositório
 
@@ -60,6 +60,9 @@ não aprova e não confirma crime**.
 - Branch de trabalho: `Modelagem-RN`. Não abra PR para a `main` nem faça push sem pedido explícito.
 
 ## Antes de mudar algo
+
+Com o plugin `nodewatch` instalado (seção 10 do `CONTRIBUTING.md`), use `/nodewatch:avaliar-escopo` no começo de
+cada mudança e `/nodewatch:validar-mudanca` antes de cada commit. Sem ele, siga os passos abaixo.
 
 1. Passe a mudança pelo filtro de escopo de `docs/projeto/ESCOPO_E_DIRETRIZES.md` (seção 4.1):
    - A é manutenção;
