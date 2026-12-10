@@ -194,8 +194,8 @@
       faz: "Ordena por minuto e, no empate, pela ordem da linha. É o que transforma o arquivo numa simulação de tempo real: as transações passam a chegar na ordem em que aconteceram.",
       itens: ["A janela de cada transação é [t − w, t): o próprio minuto fica de fora.", "Duas transações no mesmo minuto não enxergam uma à outra.", "Cada transação recebe um ID de exibição (TX-n)."],
       mede: "concluída de uma vez" },
-    { id: "pontuacao", rotulo: "Features + inferência", curto: "49 atributos · RF",
-      faz: "Em blocos de cerca de 20 mil transações: calcula os 49 atributos com o estado incremental de cada conta (NumPy), aplica o Random Forest e converte o predict_proba em score de 0 a 1000.",
+    { id: "pontuacao", rotulo: "Features + inferência", curto: "atributos · RF",
+      faz: "Em blocos de cerca de 20 mil transações: calcula os atributos com o estado incremental de cada conta (NumPy), aplica o Random Forest do cenário do arquivo e converte o predict_proba em score de 0 a 1000. São 49 atributos no modelo do IBM e 34 no brasileiro.",
       itens: ["Score ≥ 701 vira alerta, com motivos verificáveis (par novo, repasse em menos de 60 min…).", "O estado das contas avança; o modelo não muda e não é retreinado.", "Nenhuma tipologia é lida ou exigida.", "Cancelar para no próximo bloco; o que já foi pontuado fica gravado."],
       mede: "transações pontuadas" },
     { id: "sqlite", rotulo: "Persistência local", curto: "SQLite",
@@ -810,7 +810,7 @@
       ["fato", "A conta tem menos de 72 h observadas antes da transação: as janelas de 72 h ainda não estão cheias."],
       ["inferencia", "O score dessas transações tende a ser menos informativo; confira o contexto antes de decidir."]] },
     { chaves: ["tipolog", "padr", "fan", "ciclo", "cycle"], pergunta: "As tipologias entram no modelo?", partes: [
-      ["fato", "Não. O modelo recebe só os 49 atributos calculados com o passado. As tipologias do simulador serviram apenas para avaliar o recall por esquema."],
+      ["fato", "Não. O modelo recebe só os atributos calculados com o passado (49 no modelo do IBM). As tipologias do simulador serviram apenas para avaliar o recall por esquema."],
       ["limitacao", "Por isso o painel não pede arquivo de tipologias nem as mostra como resposta."]] }
   ];
   var TAG = { fato: "Fato", inferencia: "Inferência", limitacao: "Limitação" };

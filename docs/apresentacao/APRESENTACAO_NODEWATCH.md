@@ -4,9 +4,9 @@ titulo: NodeWatch: como explicar o projeto com segurança
 sub: Resumo de estudo, perguntas prováveis da professora, roteiro de cinco minutos e lembretes para o ensaio.
 Projeto: NodeWatch, Grupo 4
 Integrantes: Caio Winkler Marangoni, Guilherme Lombardi, Ryan dos Santos Veloso e Guilherme Liborio Camargo
-Versão descrita: main de 17/11/2026 (depois da reorganização do repositório)
-Modelo: lavagem-20261102T083253Z (não foi retreinado para este material)
-Data: 17/11/2026
+Versão descrita: main de 17/11/2026 (depois da reorganização do repositório), com a nota de 09/12/2026 sobre o modelo brasileiro
+Modelo: lavagem-20261102T083253Z, do cenário estrangeiro (não foi retreinado para este material); desde 09/12/2026, também lavagem-brasil-20261209T220530Z, do cenário brasileiro
+Data: 17/11/2026, atualizado em 09/12/2026
 -->
 
 # NodeWatch: como explicar o projeto com segurança
@@ -16,6 +16,8 @@ Data: 17/11/2026
 **Duas gerações de números.** Os resultados oficiais vêm do modelo atual, reavaliado em 02/11/2026 (*Average Precision* 0,464). A comparação com XGBoost e com regras explícitas foi feita antes de uma correção, com a floresta da época (0,461). Compare números apenas dentro da mesma geração.
 
 **O que mudou em 17/11/2026.** O repositório foi reorganizado: saíram a interface antiga (`/legado`), a CLI de grafos (DFS, SCC e centralidade), o processamento de eventos e o módulo didático de telemetria de rede (`estado_rede`). O NodeWatch hoje é **um modelo de lavagem e o painel do analista**. Se a professora perguntar pelo que saiu, a resposta está na pergunta 11.
+
+**O que mudou em 09/12/2026.** Agora há **um modelo por cenário**. Tudo o que este material diz sobre o modelo do IBM continua valendo: o arquivo, os 49 atributos, o limiar e os números não mudaram, e o exemplo inventado continua usando esse modelo. Arquivos brasileiros, com PIX, TED, boleto, cartão e espécie, passam a usar um segundo modelo, treinado em dados gerados pela própria equipe. O roteiro de cinco minutos não fala dele; se a professora perguntar, a resposta está na pergunta 19.
 
 # 1 Resumo de estudo
 
@@ -34,7 +36,7 @@ O NodeWatch é um protótipo acadêmico que ajuda uma pessoa analista a decidir 
 
 ## O que o sistema faz
 
-- **Transações (ML).** Dá uma nota a cada transação a partir de 49 atributos, que são números calculados só com o passado de cada conta: contagens e somas em janelas de 6, 24 e 72 h, par de contas novo, valor atípico, tempo desde o último recebimento, contrapartes distintas, formato de pagamento e moeda.
+- **Transações (ML).** Dá uma nota a cada transação a partir de 49 atributos, que são números calculados só com o passado de cada conta: contagens e somas em janelas de 6, 24 e 72 h, par de contas novo, valor atípico, tempo desde o último recebimento, contrapartes distintas, formato de pagamento e moeda. Arquivos brasileiros usam outro modelo, com 34 atributos (pergunta 19).
 - **Grafo (investigação).** Contas são vértices e transações são arestas. O modelo usa medidas de 1 salto (contrapartes distintas, par novo); o painel desenha a rede da conta em foco, salto a salto, e mostra quais repasses têm horários compatíveis.
 - **Painel do analista.** Envio e validação do arquivo, acompanhamento da análise em cinco etapas medidas, visão geral, contas prioritárias, grafo, tabela com filtros, desempenho e logs. O Assistente de dúvidas (tecnologia Sentinel AI) explica a análise aberta.
 
@@ -87,7 +89,7 @@ Teste: 09 e 10/09/2022, 862.792 transações, 956 positivas.
 
 | Situação | Componentes |
 |---|---|
-| **Disponível** | Painel do analista (análise de arquivo, investigação, desempenho e logs); treino e avaliação pela CLI; modelo distribuído com SHA-256 conferido; Assistente de dúvidas no modo local |
+| **Disponível** | Painel do analista (análise de arquivo, investigação, desempenho e logs); treino e avaliação pela CLI; modelos distribuídos com SHA-256 conferido, um por cenário (desde 09/12/2026); Assistente de dúvidas no modo local |
 | **Não verificado** | Sentinel AI com chave real (as respostas não foram testadas depois da revisão do prompt de 17/11) |
 | **Ausente** | XGBoost no código; fonte de dados ao vivo; autenticação; explicação por transação do modelo |
 
@@ -253,7 +255,7 @@ As perguntas estão em ordem de importância. Cada resposta foi escrita para dur
 
 **Pergunta:** "O sistema funciona com qualquer dataset?"
 
-**Resposta sugerida:** Não com qualquer um: com os que cumprem um contrato de colunas. São dois formatos de transações, o do IBM e o equivalente em português. Nome, período e contas podem ser outros, e não há limite de tamanho. Linhas ruins são recusadas com a coluna, um exemplo e como corrigir; nada é inventado. Compatibilidade de formato não garante desempenho, porque o modelo aprendeu com dados sintéticos.
+**Resposta sugerida:** Não com qualquer um: com os que cumprem um contrato de colunas. São dois formatos de transações, o do IBM e o equivalente em português. Nome, período e contas podem ser outros, e não há limite de tamanho. Linhas ruins são recusadas com a coluna, um exemplo e como corrigir; nada é inventado. Os formatos de pagamento escolhem o modelo: PIX, TED e boleto vão para o modelo brasileiro, e os formatos do IBM para o do IBM (pergunta 19). Compatibilidade de formato não garante desempenho, porque os modelos aprenderam com dados sintéticos.
 
 **Conceito essencial:** aceitar o formato é diferente de ser válido para aquela população. Sem rótulos, não há precisão nem recall. Uma análise por vez.
 
@@ -272,6 +274,14 @@ As perguntas estão em ordem de importância. Cada resposta foi escrita para dur
 **Resposta sugerida:** Não. Abrir a página só cria uma sessão, uma autorização temporária daquela aba, renovada por um pulso a cada 15 segundos. Validar confere o arquivo, sem gerar previsão. A análise só começa no clique em Analisar e roda no servidor local. Se a aba fechar, sem pulso por 150 segundos a sessão expira e a análise para no próximo ponto seguro, fica parcial e não é retomada sozinha. Sessão não é autenticação, e a linha de comando não passa por ela.
 
 **Conceito essencial:** aba em segundo plano não é sessão encerrada. Pedido de outra origem é recusado com HTTP 403.
+
+## 19. Dados brasileiros
+
+**Pergunta:** "O sistema serve para transações brasileiras, com PIX e boleto?"
+
+**Resposta sugerida:** Em dados sintéticos, sim, com um segundo modelo. O modelo do IBM não deu nenhum alerta nos dados brasileiros que geramos. Por isso, treinamos a mesma Random Forest em três mundos do nosso gerador brasileiro, com 34 atributos: os formatos viram categorias comuns, e a identidade da moeda sai. O painel escolhe o modelo pelos formatos de pagamento do arquivo. Medimos uma vez, com o plano registrado antes, em cinco mundos que nunca tínhamos consultado: average precision de 0,447, contra 0,018 do modelo do IBM. No limiar, 78% dos alertas estavam certos, e 43% da lavagem foi encontrada.
+
+**Conceito essencial:** o treino e a medição vêm do mesmo gerador, escrito por nós. O número mostra o quanto as regras do gerador são aprendíveis, não o desempenho num banco. Ele também não se compara com o 0,464 do IBM, que é outra base. Nas transferências isoladas, sem esquema, o modelo quase não acha nada (recall de 0,004).
 
 # 3 Roteiro de cinco minutos
 
@@ -367,6 +377,7 @@ A ação usa só 15 linhas inventadas: validar e analisar levam menos de um segu
 3. **XGBoost foi medido, não implementado.** Saibam dizer como compará-lo de forma justa. Nunca digam que a troca está decidida.
 4. **Sintético e teste reutilizado.** Digam sempre "nos dados sintéticos" e "teste já consultado".
 5. **Grafos foram testados no modelo e ficaram na investigação.** Saibam citar o experimento (AP 0,4657 → 0,4691, precisão −2,5 p.p.) e por que o código antigo saiu.
+6. **Dois modelos, duas bases.** O 0,447 do modelo brasileiro vem de dados gerados pela equipe. Não o comparem com o 0,464 do IBM nem o apresentem como desempenho num banco.
 
 # 5 Apoio: evidências e pontos a confirmar
 
@@ -383,6 +394,8 @@ Esta seção não faz parte das falas. **Repositório de pesquisa** é o clone `
 
 **Não refeito:** treino, avaliação no teste e comparação com XGBoost. Esses números são evidência salva, com as datas indicadas nos arquivos.
 
+**Conferido em 09/12/2026, para a nota do modelo brasileiro:** 513 testes aprovados; o exemplo inventado continua no modelo do IBM (as 15 linhas têm formatos do IBM); no ambiente de teste, um arquivo do gerador brasileiro usou o modelo brasileiro (67.747 transações, 681 alertas), e o arquivo do IBM de 5 mil transações manteve o modelo do IBM e os mesmos 143 alertas.
+
 ## 5.2 Onde está cada resultado
 
 | Assunto | Arquivo |
@@ -395,6 +408,7 @@ Esta seção não faz parte das falas. **Repositório de pesquisa** é o clone `
 | Score 0–1000 e faixas | `src/painel/score.py` |
 | Grafos no modelo: experimento e decisão | `docs/decisoes/0001-grafos-e-ml.md`; `pesquisa/atributos_grafo/` |
 | HI-Large (XGBoost e mais dados) | `pesquisa/hi_large/RELATORIO_HI_LARGE.md` |
+| Modelo brasileiro: medição única e números | `pesquisa/trilha_modelo/CONFIRMACAO_BR_RELATORIO.md`; `modelos/brasil/resultados/avaliacao_lavagem.json`; `docs/decisoes/0004-um-modelo-por-cenario.md` |
 | Auditoria: XGBoost, regras, métricas próprias | Repositório de pesquisa: `auditoria/ml_feedback_professora/` |
 | Sessão e expiração | `src/painel/sessoes.py`; `docs/guias/PAINEL_ANALISTA.md` |
 | Exemplo inventado | `dados/exemplos/transacoes_inventadas.csv` |

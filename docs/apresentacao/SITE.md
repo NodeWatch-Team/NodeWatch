@@ -48,7 +48,7 @@ Sete blocos, na ordem do menu (`index.html`):
 |---|---|---|
 | 0 | Início | Título, a ideia em três frases (a máquina prioriza, a rede mostra, o analista decide) e o vídeo pitch |
 | 1 | Problema & Arquitetura | Por que cada transação parece normal; tipologias em grafo; evolução da versão legada para a arquitetura atual (decisão 0001) |
-| 2 | Criação do ML | Aprendizado supervisionado, base sintética IBM AML, 49 atributos causais, divisão temporal e por que as tipologias ficam fora da entrada |
+| 2 | Criação do ML | Aprendizado supervisionado, base sintética IBM AML, 49 atributos causais, divisão temporal, por que as tipologias ficam fora da entrada e o segundo modelo, do cenário brasileiro |
 | 3 | Métricas & Score | O que cada métrica significa para a fila e a conversão de `predict_proba` para 0–1000 (demonstração em React) |
 | 4 | Produção & Eficiência | As cinco etapas do pipeline (demonstração em React), eficiência medida e observabilidade |
 | 5 | Painel & Grafos | Demonstração do painel em 4 abas (React) e capturas |
@@ -64,6 +64,7 @@ Sete blocos, na ordem do menu (`index.html`):
 | LI-Small: precisão 0,275, recall 0,200, AP 0,175 (análise de 15/11/2026) | `docs/academico/linguagens_formais_e_automatos/Grupo1_Sprint3.md`, tabela de resultados |
 | 49 atributos (27 de comportamento, 7 de formato, 15 de moeda) | `modelos/metadados_modelo.json`; `docs/guias/COMO_FUNCIONA_O_NODEWATCH.md`, seção 6.3 |
 | Faixas 0–300 / 301–700 / 701–1000 e conversão ancorada no limiar 0,0910 | `src/painel/score.py` |
+| Modelo brasileiro: 34 atributos, limiar 0,2444, AP sem continuação 0,447 (0,407 a 0,502), precisão 0,780, recall 0,435, AP do modelo do IBM 0,018, 481.320 transações | `pesquisa/trilha_modelo/CONFIRMACAO_BR_RELATORIO.md`; `modelos/brasil/metadados_modelo.json` |
 
 ## Imagens
 

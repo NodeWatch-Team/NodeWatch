@@ -213,7 +213,9 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
   nenhum alerta nesses mundos. A distribuição é a etapa 4. O modelo distribuído não mudou.
 - Com a distribuição do modelo brasileiro, o README, o documento principal, o CONTEXTO, o estado de funcionamento, o
   manual (1.3, passo 6, 8.3, 8.6 e a nova 13.8), o guia do painel, o README de ML, o de `modelos/` e o `CLAUDE.md`
-  passaram a citar os dois modelos. A apresentação, o site e os PDFs ainda descrevem um modelo só. O
+  passaram a citar os dois modelos. A apresentação ganhou a nota de 09/12/2026, a pergunta 19 (dados brasileiros)
+  e o lembrete 6. O site ganhou, no Bloco 2, o modelo brasileiro com os números da confirmação, e cita os dois
+  modelos no resumo, no escopo, no pipeline, no score e nas limitações. Os dois PDFs foram gerados de novo. O
   `.gitattributes` protege o fim de linha dos arquivos de `modelos/brasil/`.
 
 ### Regras e decisões

@@ -111,7 +111,8 @@
               Um <strong>Random Forest</strong> lê cada transação com 49 atributos calculados só com o passado da conta e devolve um
               <strong>índice de prioridade de 0 a 1000</strong>. O analista começa pelo topo da fila e investiga a rede da conta num
               <strong>grafo interativo</strong>, desenhado depois da inferência. No teste do HI-Small, a fila tem 620 alertas com
-              62,7% de precisão; no LI-Small, outro mundo simulado, a precisão cai para 27,5%.
+              62,7% de precisão; no LI-Small, outro mundo simulado, a precisão cai para 27,5%. Arquivos brasileiros (PIX, TED,
+              boleto) usam um segundo modelo, treinado em dados gerados pela própria equipe.
             </p>
           </div>
 
@@ -140,7 +141,7 @@
             Escopo declarado
           </p>
           <ul>
-            <li><strong>Dados 100% sintéticos:</strong> base IBM AML HI-Small, gerada por simulador. Nenhum dado real de banco.</li>
+            <li><strong>Dados 100% sintéticos:</strong> base IBM AML HI-Small, gerada por simulador, e, no cenário brasileiro, dados gerados pela própria equipe. Nenhum dado real de banco.</li>
             <li><strong>Simulação local de tempo real:</strong> o arquivo é processado em ordem cronológica, sem conexão ao vivo com sistema bancário.</li>
             <li><strong>Apoio à triagem humana:</strong> nenhum bloqueio automático, nenhum veredito. Quem decide é o analista.</li>
           </ul>
@@ -333,6 +334,19 @@
           </dl>
           <p class="nota-ref">AP na validação: Random Forest 0,499 · HistGradientBoosting 0,445 · regressão logística 0,19. scikit-learn 1.9.1; semente 42; versão <code>lavagem-20261102T083253Z</code>. Fonte: <a href="https://github.com/NodeWatch-Team/NodeWatch/blob/main/docs/ml/RELATORIO_ML.md" target="_blank" rel="noopener">docs/ml/RELATORIO_ML.md</a>.</p>
         </div>
+
+        <h3 class="sub-bloco">Um segundo modelo para o cenário brasileiro</h3>
+        <p class="texto-bloco">Nos dados brasileiros gerados pela equipe (PIX, TED, boleto, cartão e espécie), o modelo do IBM AML <strong>não deu nenhum alerta</strong>. Por isso há um modelo por cenário: a mesma Random Forest, treinada em três mundos do gerador brasileiro, com <strong>34 atributos</strong>. Ela agrupa os formatos de pagamento em categorias comuns e não usa a identidade da moeda. Cada análise usa o modelo cujo treino viu os formatos de mais linhas do arquivo.</p>
+        <div class="rf-ficha">
+          <p class="rotulo">Modelo brasileiro · medido uma vez, com registro antes, em 5 mundos nunca consultados</p>
+          <dl class="fatos">
+            <div><dt>AP sem continuação</dt><dd>0,447</dd></div>
+            <div><dt>Precisão no limiar</dt><dd>0,780</dd></div>
+            <div><dt>Recall no limiar</dt><dd>0,435</dd></div>
+            <div><dt>AP do modelo do IBM</dt><dd>0,018</dd></div>
+          </dl>
+          <p class="nota-ref">481.320 transações dos mundos 901 a 905 do gerador 0.3.0; intervalo de 95% da AP de 0,407 a 0,502; limiar 0,2444 (= 701); versão <code>lavagem-brasil-20261209T220530Z</code>. Os mundos vêm do mesmo gerador do treino: os números mostram o quanto as regras do gerador são aprendíveis, <strong>não o desempenho num banco</strong>. Fonte: <a href="https://github.com/NodeWatch-Team/NodeWatch/blob/main/pesquisa/trilha_modelo/CONFIRMACAO_BR_RELATORIO.md" target="_blank" rel="noopener">relatório da confirmação</a>.</p>
+        </div>
       </div>
     </section>
 
@@ -424,7 +438,7 @@
             <article class="faixa-item faixa-alta"><p class="mono">701–1000</p><h4>Alta (alerta)</h4><p>Passou do limiar: topo da fila.</p></article>
           </div>
         </div>
-        <p class="nota-ref">Fórmula: abaixo do limiar <code>score = ⌊p / 0,0910 × 701⌋</code> (no máximo 700); a partir dele <code>score = 701 + ⌊(p − 0,0910) / (1 − 0,0910) × 299⌋</code>. Implementação: <code>src/painel/score.py</code>. Métricas: <a href="https://github.com/NodeWatch-Team/NodeWatch/blob/main/docs/ml/RELATORIO_ML.md" target="_blank" rel="noopener">docs/ml/RELATORIO_ML.md</a> e <code>modelos/resultados/avaliacao_lavagem.json</code>. O período de teste já foi consultado mais de uma vez; os números não são uma avaliação inédita.</p>
+        <p class="nota-ref">Fórmula: abaixo do limiar <code>score = ⌊p / 0,0910 × 701⌋</code> (no máximo 700); a partir dele <code>score = 701 + ⌊(p − 0,0910) / (1 − 0,0910) × 299⌋</code>. O modelo brasileiro tem o próprio limiar, 0,2444, também convertido em 701: scores de modelos diferentes não se comparam. Implementação: <code>src/painel/score.py</code>. Métricas: <a href="https://github.com/NodeWatch-Team/NodeWatch/blob/main/docs/ml/RELATORIO_ML.md" target="_blank" rel="noopener">docs/ml/RELATORIO_ML.md</a> e <code>modelos/resultados/avaliacao_lavagem.json</code>. O período de teste já foi consultado mais de uma vez; os números não são uma avaliação inédita.</p>
       </div>
     </section>
 
@@ -438,7 +452,7 @@
         <ol class="fluxograma" aria-label="Etapas do pipeline em produção">
           <li><span class="fx-num">1</span><strong>Ingestão e validação de esquema</strong><small><code>.csv</code> / <code>.zip</code></small></li>
           <li><span class="fx-num">2</span><strong>Ordenação cronológica</strong><small>minuto a minuto</small></li>
-          <li class="fx-nucleo"><span class="fx-num">3</span><strong>49 features incrementais + inferência RF</strong><small>em blocos</small></li>
+          <li class="fx-nucleo"><span class="fx-num">3</span><strong>Features incrementais + inferência RF</strong><small>49 ou 34 atributos, em blocos</small></li>
           <li><span class="fx-num">4</span><strong>Persistência local</strong><small>SQLite</small></li>
           <li><span class="fx-num">5</span><strong>Manifesto e telemetria</strong><small>painel liberado</small></li>
         </ol>
@@ -453,7 +467,7 @@
           <ol class="pipeline">
             <li class="etapa-pipe"><span class="etapa-num">1</span><div><h3>Ingestão e validação de esquema</h3><p>Lê o <code>.csv</code> ou <code>.zip</code> em blocos de 200 mil linhas e confere o contrato de colunas.</p></div></li>
             <li class="etapa-pipe"><span class="etapa-num">2</span><div><h3>Ordenação cronológica</h3><p>Ordena por data e hora para construir as janelas sem olhar o futuro.</p></div></li>
-            <li class="etapa-pipe"><span class="etapa-num">3</span><div><h3>Features incrementais + inferência</h3><p>49 atributos e Random Forest em blocos de cerca de 20 mil transações: score 0–1000 e motivos.</p></div></li>
+            <li class="etapa-pipe"><span class="etapa-num">3</span><div><h3>Features incrementais + inferência</h3><p>Atributos (49 no modelo do IBM, 34 no brasileiro) e Random Forest em blocos de cerca de 20 mil transações: score 0–1000 e motivos.</p></div></li>
             <li class="etapa-pipe"><span class="etapa-num">4</span><div><h3>Persistência local SQLite</h3><p>Resultados indexados localmente para filtrar e paginar sem refazer cálculo.</p></div></li>
             <li class="etapa-pipe"><span class="etapa-num">5</span><div><h3>Manifesto e telemetria</h3><p>Registra status, tempos, modelo e avisos; o painel abre os resultados.</p></div></li>
           </ol>
@@ -559,7 +573,7 @@
         <div class="cartoes cartoes-4">
           <article class="cartao limite">
             <h4>Dados sintéticos</h4>
-            <p>Treinado e medido só no IBM AML HI-Small, gerado por simulador. O desempenho em transações reais de um banco é desconhecido.</p>
+            <p>Treinado e medido só em dados sintéticos: o IBM AML HI-Small, gerado por simulador, e, no cenário brasileiro, dados gerados pela própria equipe. O desempenho em transações reais de um banco é desconhecido.</p>
           </article>
           <article class="cartao limite">
             <h4>Simulação local de tempo real</h4>

@@ -1,5 +1,8 @@
 # 0004 · Um modelo por cenário: estrangeiro e brasileiro
 
+**Nota de 09/12/2026, etapa 4 completa:** a apresentação, o site e os PDFs também passaram a descrever os dois
+modelos, com o número da confirmação e a ressalva do gerador.
+
 **Nota de 09/12/2026, etapa 4 feita:** o C1 congelado foi distribuído em `modelos/brasil/`, sem novo treino, com
 os três arquivos gerados por `--preparar-distribuicao --cenario brasil` e a avaliação da confirmação em
 `resultados/` (RN-M11-v2). A versão é `lavagem-brasil-20261209T220530Z`. O arquivo regravado tem outro SHA-256, mas
