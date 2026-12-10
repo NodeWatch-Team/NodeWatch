@@ -1,0 +1,176 @@
+{
+  "tarefa": "lavagem",
+  "cenario": "brasil",
+  "versao": "lavagem-brasil-20261209T220530Z",
+  "escolhido": {
+    "nome": "random_forest[n_estimators=100,min_samples_leaf=50,max_samples=0.5]",
+    "familia": "random_forest",
+    "params": {
+      "n_estimators": 100,
+      "min_samples_leaf": 50,
+      "max_samples": 0.5
+    }
+  },
+  "limiar": {
+    "limiar": 0.2444042540816969,
+    "f1": 0.6074240719910011,
+    "precisao": 0.8253275109170306,
+    "recall": 0.4805491990846682
+  },
+  "grade_validacao": [
+    {
+      "nome": "prevalencia",
+      "familia": "baseline",
+      "params": {},
+      "validacao": {
+        "average_precision": 0.013572412079550279,
+        "average_precision_sem_continuacao": 0.011009313976500547
+      }
+    },
+    {
+      "nome": "taxa_do_formato",
+      "familia": "baseline",
+      "params": {},
+      "validacao": {
+        "average_precision": 0.022949579281591238,
+        "average_precision_sem_continuacao": 0.018919749918511652,
+        "limiar_no_limiar": 0.017969533886709844,
+        "f1_no_limiar": 0.06620674902401198,
+        "precisao_no_limiar": 0.04192062847081132,
+        "recall_no_limiar": 0.1573862191711162
+      }
+    },
+    {
+      "nome": "random_forest[n_estimators=100,min_samples_leaf=50,max_samples=0.5]",
+      "familia": "random_forest",
+      "params": {
+        "n_estimators": 100,
+        "min_samples_leaf": 50,
+        "max_samples": 0.5
+      },
+      "validacao": {
+        "average_precision": 0.5639804595745832,
+        "average_precision_sem_continuacao": 0.5062468129531614,
+        "limiar_no_limiar": 0.2444042540816969,
+        "f1_no_limiar": 0.6074240719910011,
+        "precisao_no_limiar": 0.8253275109170306,
+        "recall_no_limiar": 0.4805491990846682,
+        "segundos": 6.5
+      }
+    }
+  ],
+  "atributos": [
+    "log_valor_usd",
+    "sem_taxa_cambio",
+    "moeda_diferente",
+    "mesmo_banco",
+    "auto_transferencia",
+    "n_env_origem_6h",
+    "n_env_origem_24h",
+    "soma_env_origem_usd_24h",
+    "n_env_origem_72h",
+    "n_env_origem_total",
+    "z_valor_origem",
+    "min_desde_env_origem",
+    "n_env_destino_24h",
+    "n_rec_origem_24h",
+    "soma_rec_origem_usd_24h",
+    "razao_saida_entrada_24h",
+    "min_desde_rec_origem",
+    "n_rec_destino_24h",
+    "n_rec_destino_72h",
+    "min_desde_rec_destino",
+    "par_novo",
+    "n_par_previas",
+    "dest_distintos_origem",
+    "orig_distintas_destino",
+    "sem_historico_env_origem",
+    "sem_historico_rec_origem",
+    "sem_historico_rec_destino",
+    "formato_cartao",
+    "formato_cripto",
+    "formato_documento_de_pagamento",
+    "formato_especie",
+    "formato_reinvestimento",
+    "formato_transferencia_alto_valor",
+    "formato_transferencia_varejo"
+  ],
+  "representacao": "G2",
+  "cambio": {
+    "Brazil Real": 1.0
+  },
+  "info_cambio": {
+    "moeda_base": "Brazil Real",
+    "pares_usados": 0,
+    "transacoes_usadas": 0,
+    "moedas_sem_taxa": []
+  },
+  "mundos": [
+    {
+      "nome": "mundo301",
+      "versao_gerador": "0.3.0",
+      "semente": 301,
+      "inicio": "2025-06-02",
+      "dias": 56,
+      "sha256_transacoes": "276c41bbedf5ac76cc34a946e9d714416159965f092e9cc825862d505235f231",
+      "transacoes": 254187,
+      "lavagem": 2931,
+      "treino_ate": "2025-07-07",
+      "validacao_ate": "2025-07-28",
+      "treino": [
+        158123,
+        1543
+      ],
+      "validacao": [
+        96064,
+        1388
+      ]
+    },
+    {
+      "nome": "mundo303",
+      "versao_gerador": "0.3.0",
+      "semente": 303,
+      "inicio": "2025-06-02",
+      "dias": 56,
+      "sha256_transacoes": "8116b4e7e97218cd3bf6944d881c57aae1f8b003f52c1f54a0c0871cb3edea2a",
+      "transacoes": 256017,
+      "lavagem": 3203,
+      "treino_ate": "2025-07-07",
+      "validacao_ate": "2025-07-28",
+      "treino": [
+        158650,
+        1839
+      ],
+      "validacao": [
+        97367,
+        1364
+      ]
+    },
+    {
+      "nome": "mundo304",
+      "versao_gerador": "0.3.0",
+      "semente": 304,
+      "inicio": "2025-06-02",
+      "dias": 56,
+      "sha256_transacoes": "89da35f840470df2ec4e2c7f22d1fc86608255282f8ef1fe26203c3f47294be6",
+      "transacoes": 255791,
+      "lavagem": 2861,
+      "treino_ate": "2025-07-07",
+      "validacao_ate": "2025-07-28",
+      "treino": [
+        159443,
+        1680
+      ],
+      "validacao": [
+        96348,
+        1181
+      ]
+    }
+  ],
+  "dias_treino": 35,
+  "separacao_por_tentativa": {
+    "linhas_excluidas": 751,
+    "positivos_excluidos": 751,
+    "positivos_restantes": 3182
+  }
+}

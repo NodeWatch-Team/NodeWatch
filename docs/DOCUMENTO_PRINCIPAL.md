@@ -44,8 +44,8 @@ pastas e regras de negócio. Os fatos saem do código e foram conferidos no diag
 | **O que é** | Painel local de **priorização de investigações de lavagem de dinheiro**. Lê um arquivo de transações, pontua cada uma com um modelo de Machine Learning e entrega uma fila: score de 0 a 1000, alertas com motivos verificáveis, contas que concentram alertas e o grafo da conta em foco. |
 | **O que não é** | Não bloqueia, não aprova, não paga e não confirma crime. Não detecta fraude em geral. O score é ordem de prioridade, não probabilidade. |
 | **Para quem** | A pessoa analista de prevenção à lavagem de dinheiro, que decide o que investigar primeiro. |
-| **Situação** | Protótipo acadêmico, local (uma estação, `127.0.0.1`), treinado e avaliado em dados **sintéticos** (IBM AML HI-Small). |
-| **Modelo em uso** | `lavagem-20261102T083253Z`: Random Forest (scikit-learn 1.9.1, 100 árvores), 49 atributos, limiar de alerta 0,0910 (= score 701). É o modelo do cenário estrangeiro, hoje o único distribuído ([decisão 0004](decisoes/0004-um-modelo-por-cenario.md)). |
+| **Situação** | Protótipo acadêmico, local (uma estação, `127.0.0.1`), treinado e avaliado em dados **sintéticos**: o IBM AML HI-Small e, no cenário brasileiro, mundos do gerador da equipe. |
+| **Modelos em uso** | Um por cenário ([decisão 0004](decisoes/0004-um-modelo-por-cenario.md)), os dois Random Forest (scikit-learn 1.9.1, 100 árvores). No cenário estrangeiro, `lavagem-20261102T083253Z`: 49 atributos, limiar de alerta 0,0910 (= score 701). No cenário brasileiro, desde 09/12/2026, `lavagem-brasil-20261209T220530Z`: 34 atributos, limiar de alerta 0,2444 (= score 701). Cada análise usa o modelo do cenário dos formatos de pagamento do arquivo (RN-M13). |
 | **Versão do sistema** | `1.0.1`. O que mudou em cada versão, desde a de Teoria dos Grafos: [`CHANGELOG.md`](../CHANGELOG.md). A versão do modelo é outra coisa e só muda com um novo treino. |
 | **Tecnologia** | Python 3.12 ou mais novo (testado no 3.14 e no 3.15, que o CI também roda), Flask, SQLite, React 18 vendorizado sem build, scikit-learn. |
 | **Equipe** | Caio Winkler Marangoni, Guilherme Lombardi, Ryan dos Santos Veloso e Guilherme Libório Camargo. Orientação: Profa. Dra. Andrea Ono Sakai. |
@@ -91,7 +91,7 @@ flowchart TB
     end
     subgraph ML["Núcleo de ML · src/ml"]
         direction LR
-        PREP["preparacao + incremental<br/>49 atributos point-in-time"] --> MOD["modelos + previsao<br/>Random Forest"]
+        PREP["preparacao + incremental<br/>49 atributos point-in-time<br/>(34 no modelo brasileiro)"] --> MOD["modelos + previsao<br/>Random Forest"]
         PROV["provisionamento<br/>confere SHA-256"]
     end
     subgraph DISCO["artefatos_ml/ · disco local, fora do Git"]
@@ -239,10 +239,10 @@ flowchart LR
 ```
 
 O fluxo vale para cada cenário presente ([decisão 0004](decisoes/0004-um-modelo-por-cenario.md)). O modelo do
-cenário estrangeiro fica na raiz de `modelos/` e de `artefatos_ml/`. O do brasileiro, quando houver, fica em
-`brasil/` nas duas pastas, com manifesto próprio e download por `NODEWATCH_MODELO_URL_BRASIL`. A falha de um não
-mexe no outro: só ficam bloqueadas as análises que escolherem o modelo com erro. Hoje `modelos/` tem só o modelo do
-IBM, e a mensagem de início é a mesma de antes.
+cenário estrangeiro fica na raiz de `modelos/` e de `artefatos_ml/`. O do brasileiro fica em `brasil/` nas duas
+pastas, com manifesto próprio e download por `NODEWATCH_MODELO_URL_BRASIL`. A falha de um não mexe no outro: só
+ficam bloqueadas as análises que escolherem o modelo com erro. Desde 09/12/2026, `modelos/` tem os dois modelos, e a
+mensagem de início traz uma linha para cada cenário.
 
 ### 4.6 Treino offline (fora do painel)
 
@@ -362,7 +362,7 @@ versionados) e `artefatos_ml/exemplos/`, além do caminho configurado em `ml_con
 |---|---|
 | Algoritmo | Random Forest, 100 árvores, negativos subamostrados no treino (scikit-learn 1.9.1) |
 | Atributos | 49, calculados só com transações de minutos anteriores: contagens e somas em janelas de 6, 24 e 72 h, tempo desde o último recebimento, desvio do valor, par novo, contrapartes distintas, formato e moeda. Lista e cálculo: [manual, seção 6](guias/COMO_FUNCIONA_O_NODEWATCH.md) |
-| Cenários | Um modelo por cenário ([decisão 0004](decisoes/0004-um-modelo-por-cenario.md)): estrangeiro (IBM AML) e brasileiro (gerador da equipe). Cada análise usa o modelo do cenário dos formatos de pagamento do arquivo (RN-M13). O modelo brasileiro usa a representação G2: 34 atributos, com o formato trocado por uma categoria comum (PIX e ACH são "transferência de varejo", por exemplo) e sem as colunas de identidade da moeda. Hoje só o modelo do IBM é distribuído, e toda análise usa esse modelo |
+| Cenários | Um modelo por cenário ([decisão 0004](decisoes/0004-um-modelo-por-cenario.md)): estrangeiro (IBM AML) e brasileiro (gerador da equipe). Cada análise usa o modelo do cenário dos formatos de pagamento do arquivo (RN-M13). O modelo brasileiro usa a representação G2: 34 atributos, com o formato trocado por uma categoria comum (PIX e ACH são "transferência de varejo", por exemplo) e sem as colunas de identidade da moeda. Os dois modelos são distribuídos desde 09/12/2026; os números do brasileiro estão na tabela seguinte |
 | Grafo no modelo | Só medidas de 1 salto (grau distinto e par novo). DFS, Kosaraju e centralidade foram medidos e descartados ([decisão 0001](decisoes/0001-grafos-e-ml.md)) |
 | Limiar de alerta | 0,0910 no valor bruto, escolhido na validação; corresponde ao score **701** |
 | Teste | HI-Small, 09 e 10/09/2022, 862.792 transações, 0,11% de lavagem, com o modelo congelado pela validação. O período foi consultado três vezes até 02/11/2026: os números descrevem esse período e não são uma avaliação inédita |
@@ -370,6 +370,19 @@ versionados) e `artefatos_ml/exemplos/`, além do caminho configurado em `ml_con
 | Métricas no LI-Small | Outro mundo simulado do IBM AML, analisado inteiro no painel em 15/11/2026: average precision 0,175; precisão 0,275 (713 de 2.592 alertas); recall 0,200 |
 | Ressalva | Dados sintéticos: os números não se transferem automaticamente para dados reais |
 | Validade e plano | Dez problemas conhecidos no treino e na avaliação (P1 a P10) e as etapas para corrigi-los: [trilha de melhoria do modelo](projeto/TRILHA_DO_MODELO.md). Desde 09/12/2026, todo treino e toda avaliação seguem o protocolo da [decisão 0003](decisoes/0003-protocolo-de-treino-e-avaliacao.md) (RN-M08-v2, RN-M09-v2, RN-M12). A etapa M0 (08/12/2026) mediu a variação entre 5 sementes, só na validação: AP de 0,472 a 0,498, e de 0,212 a 0,228 sem a continuação de tentativas ([relatório](../pesquisa/trilha_modelo/M0_RELATORIO.md)) |
+
+**Modelo do cenário brasileiro** (etapas 1 a 4 da decisão 0004):
+
+| item | valor |
+|---|---|
+| Versão | `lavagem-brasil-20261209T220530Z`, em `modelos/brasil/` |
+| Atributos | 34, na representação G2: os mesmos atributos *point-in-time*, com o formato trocado por uma categoria comum e sem as colunas de identidade da moeda |
+| Treino | Mundos 301, 303 e 304 do gerador brasileiro 0.3.0, dias 1 a 35, com a Random Forest do modelo do IBM e semente 42. Escolhido na [BR1](../pesquisa/trilha_modelo/BR1_RELATORIO.md) |
+| Limiar de alerta | 0,2444 no valor bruto, escolhido na validação; corresponde ao score **701** |
+| Confirmação | Medido uma vez, nos mundos 901 a 905 do gerador 0.3.0 (dias 36 a 56, 481.320 transações), com registro antes ([relatório](../pesquisa/trilha_modelo/CONFIRMACAO_BR_RELATORIO.md)) |
+| Métricas na confirmação | Average precision sem a continuação de tentativas iniciadas antes do período (a métrica principal, RN-M09-v2): **0,447**, com intervalo de 95% de 0,407 a 0,502 e de 0,420 a 0,447 entre 5 sementes. AP inteira 0,504; precisão 0,780 e recall 0,435 no limiar. O modelo do IBM, nos mesmos mundos: 0,018, sem nenhum alerta |
+| Limites | As transferências isoladas, sem tipologia, quase não recebem alerta (recall de 0,004). Os mundos de confirmação vêm do mesmo gerador do treino |
+| Ressalva | Dados gerados pela própria equipe: os números mostram o quanto as regras do gerador são aprendíveis, não o desempenho num banco. Não é modelo de banco brasileiro |
 
 **Score 0–1000** (`src/painel/score.py`). O valor bruto do modelo não é probabilidade calibrada; a escala é linear
 por partes, ancorada no limiar:
@@ -380,7 +393,9 @@ por partes, ancorada no limiar:
 | ≈0,0391 até abaixo de 0,0910 | 301–700 | Intermediária | mesma fórmula, até 700 |
 | 0,0910 a 1 | 701–1000 | Alta = **alerta** | `701 + ⌊(bruto − 0,0910) / (1 − 0,0910) × 299⌋` |
 
-Scores de versões de modelo com limiares diferentes não são comparáveis; versão e limiar ficam no manifesto.
+A tabela usa o limiar do modelo do IBM. O modelo brasileiro usa a mesma fórmula com o limiar dele, 0,2444. Scores
+de modelos ou versões com limiares diferentes não são comparáveis (RN-S04); o modelo, a versão e o limiar ficam no
+manifesto.
 
 **Motivos verificáveis** (`src/ml/preparacao.py`, `motivos`). São fatos conferíveis sobre a transação, não
 explicação do modelo:
@@ -401,6 +416,11 @@ participa no recorte; 2º maior score entre elas; 3º ordem alfabética. Até 10
 arestas desenhadas, com "x de y" quando há corte. A ordem no tempo marca só os repasses com horários compatíveis.
 
 ## 9. Regras de negócio
+
+**Nota de 09/12/2026, etapa 4 da decisão 0004:** o modelo brasileiro foi distribuído em `modelos/brasil/`, depois da
+[confirmação única](../pesquisa/trilha_modelo/CONFIRMACAO_BR_RELATORIO.md) (RN-M11-v2). A RN-M13 passou a ter efeito: um arquivo com os formatos do gerador usa o
+modelo brasileiro, e um arquivo do IBM AML continua com o modelo do IBM e os mesmos scores. Como a decisão previa,
+o porquê da RN-P03 e a ressalva da RN-C01 passaram a citar também o gerador da equipe.
 
 **Nota de 09/12/2026, etapa 2 da decisão 0004:** a RN-M13 foi implementada (`src/ml/cenarios.py` e
 `src/painel/pipeline.py`). A representação G2 entrou nas duas implementações dos atributos (RN-M04), e o
@@ -454,7 +474,7 @@ código e o teste que a garante. "Sem teste" quer dizer que a regra depende de r
 |---|---|---|---|
 | RN-P01 | O NodeWatch **não bloqueia, não aprova e não paga** nenhuma transação. Não existe integração bancária nem ação automática sobre o cliente. | O sistema prioriza a investigação; a decisão e as consequências são humanas. | `src/painel/score.py` (`AVISO_FAIXAS`) · sem teste de código (é ausência de função) |
 | RN-P02 | Um alerta é um **pedido de atenção**, nunca um veredito. A decisão final (arquivar, escalar, comunicar) é do analista, fora do sistema. | Cerca de 59% da lavagem do teste não gera alerta e 37% dos alertas são falsos. | Manual, 1.1 e 3.2 · sem teste |
-| RN-P03 | O sistema fala em **sinais de lavagem de dinheiro**, aprendidos em dados sintéticos. Não detecta "fraude" em geral e não confirma crime. | O rótulo de treino é a lavagem gerada pelo simulador do IBM AML. | `src/ml/previsao.py` (`AVISO_LAVAGEM`), `src/painel/assistente.py` (`_CONCLUSAO`) · `test_assistente_responde_so_com_base_verificavel` |
+| RN-P03 | O sistema fala em **sinais de lavagem de dinheiro**, aprendidos em dados sintéticos. Não detecta "fraude" em geral e não confirma crime. | O rótulo de treino é a lavagem gerada pelo simulador do IBM AML e, no modelo do cenário brasileiro, pelo gerador da equipe. | `src/ml/previsao.py` (`AVISO_LAVAGEM`), `src/painel/assistente.py` (`_CONCLUSAO`) · `test_assistente_responde_so_com_base_verificavel` |
 | RN-P04 | O NodeWatch é um **protótipo local**: roda numa estação, sobre arquivos, sem fonte ao vivo e sem autenticação. | Escopo acadêmico; a segurança vem de ser local (RN-O01). | `src/servidor.py` · `test_servidor_e_local_por_padrao_e_sem_cors_curinga` |
 
 ### RN-D · Dados de entrada
@@ -564,7 +584,7 @@ Valem para a tela, o README, os manuais, o site, os slides e o vídeo.
 
 | ID | Regra | Por quê | Onde |
 |---|---|---|---|
-| RN-C01 | Todo resultado de desempenho vem com a ressalva de que foi medido em **dados sintéticos** e não se transfere automaticamente para dados reais. | Honestidade científica. | README, manual 13, site bloco 6 |
+| RN-C01 | Todo resultado de desempenho vem com a ressalva de que foi medido em **dados sintéticos** (o IBM AML ou, no cenário brasileiro, o gerador da equipe) e não se transfere automaticamente para dados reais. | Honestidade científica. | README, manual 13, site bloco 6, painel (métricas históricas de cada modelo) |
 | RN-C02 | Todo número público tem **fonte versionada** (arquivo de resultados ou código). Número sem fonte não entra. | Os números precisam ser conferíveis. | `docs/apresentacao/SITE.md` ("Fonte dos números") |
 | RN-C03 | **Afirmações proibidas:** "detecta fraude"; "probabilidade de lavagem"; "o modelo usa DFS/Kosaraju" ou "foi treinado com grafos"; "o painel detecta ciclos ou grupos fortemente conectados"; "a disposição circular mostra que detectamos um ciclo"; "a ordem no tempo usa DFS"; "a telemetria de rede ajuda a detectar lavagem"; "49 + 21 atributos"; "sem alerta = seguro"; "a sessão é autenticação". | Cada uma é falsa no sistema atual. | [Decisão 0001](decisoes/0001-grafos-e-ml.md), seções 4.4 e 5 · `testes/documentacao/test_comunicacao.py` (termos de fraude na tela, no site e nos guias) |
 | RN-C04 | **Formas seguras de dizer:** "prioriza para investigação", "sinal para investigação, não prova", "score é ordem de prioridade", "o modelo usa medidas de grafo de 1 salto calculadas só com o passado (grau distinto e par novo)", "no painel, a rede da conta investigada é explorada salto a salto". | Vocabulário comum da equipe. | Decisão 0001, seção 5 |
@@ -589,7 +609,7 @@ NodeWatch/
 ├── .github/workflows/         CI: testes no Windows e no Ubuntu, Python 3.14 e 3.15
 ├── src/                       código do sistema (servidor, painel, ML, treino)
 ├── interface/                 painel do analista (HTML, JS, CSS, React vendorizado)
-├── modelos/                   modelo distribuído de cada cenário (o do IBM na raiz; brasil/ quando houver),
+├── modelos/                   modelo distribuído de cada cenário (o do IBM na raiz; o brasileiro em brasil/),
 │                              manifesto com SHA-256, metadados e resultados oficiais
 ├── dados/exemplos/            transações inventadas para testar o painel
 ├── testes/                    pytest: painel, ml e documentação
@@ -640,7 +660,7 @@ Convenções de nomes e de documentos: [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 | arquivo | uso |
 |---|---|
 | `ml_config.exemplo.toml` → `ml_config.local.toml` | caminhos do HI-Small, datas de treino, validação e teste, semente, pastas; em `[brasil]`, os mundos do gerador do treino e da avaliação do modelo brasileiro |
-| `modelos/MANIFESTO_MODELO.json` | versão, SHA-256 e endereço de download do modelo distribuído (fim de linha LF); o do cenário brasileiro, quando houver, fica na subpasta `brasil` de `modelos/` |
+| `modelos/MANIFESTO_MODELO.json` | versão, SHA-256 e endereço de download do modelo distribuído (fim de linha LF); o do cenário brasileiro fica na subpasta `brasil` de `modelos/`, com os mesmos três arquivos e `resultados/` |
 
 **Limites fixos no código.** Cada um fica num lugar só (diretriz D7), e
 `testes/documentacao/test_coerencia.py` confere esta tabela contra o código.

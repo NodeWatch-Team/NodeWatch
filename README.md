@@ -2,10 +2,12 @@
 
 **Priorização de investigações de lavagem de dinheiro com Machine Learning e grafos.**
 
-![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB) ![scikit--learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E) ![Flask](https://img.shields.io/badge/Flask-3-000000) ![Testes](https://img.shields.io/badge/testes-511%20passando-2EA44F) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB) ![scikit--learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E) ![Flask](https://img.shields.io/badge/Flask-3-000000) ![Testes](https://img.shields.io/badge/testes-513%20passando-2EA44F) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
 
-O NodeWatch lê um arquivo de transações financeiras e pontua cada transação com um modelo de Machine Learning
-treinado no IBM AML HI-Small (dados sintéticos). O analista recebe uma fila de prioridades:
+O NodeWatch lê um arquivo de transações financeiras e pontua cada transação com um modelo de Machine Learning.
+Há um modelo por cenário, escolhido pelos formatos de pagamento do arquivo: um treinado no IBM AML HI-Small e outro,
+para o cenário brasileiro (PIX, TED, boleto), treinado em dados gerados pela própria equipe. Os dois conjuntos são
+sintéticos. O analista recebe uma fila de prioridades:
 - score de 0 a 1000;
 - alertas com motivos verificáveis;
 - contas que concentram alertas;
@@ -77,8 +79,8 @@ todas as vistas.
 flowchart LR
     A["CSV ou ZIP de transações<br/>(formato IBM AML ou em português)"] --> B["Validação em blocos<br/>linhas inválidas ficam fora e são contadas"]
     B --> C["Ordem cronológica"]
-    C --> D["49 atributos por transação<br/>só com o passado de cada conta"]
-    D --> E["Random Forest<br/>modelos/modelo_unificado.joblib"]
+    C --> D["Atributos por transação<br/>só com o passado de cada conta<br/>(49 no modelo do IBM, 34 no brasileiro)"]
+    D --> E["Random Forest do cenário do arquivo<br/>modelos/ (IBM) ou modelos/brasil/"]
     E --> F["Score 0–1000<br/>alerta a partir de 701 + motivos"]
     F --> G[("resultados.sqlite<br/>+ manifesto.json")]
     G --> H["Painel do analista<br/>visão geral · contas · grafo · tabela"]
@@ -86,17 +88,20 @@ flowchart LR
 
 1. **Validação.** Datas, bancos, contas, valores e moedas são conferidos linha a linha. Nada é corrigido nem
    inventado: cada problema vem com a coluna, uma linha de exemplo e como corrigir.
-2. **Atributos.** O sistema mantém o estado de cada conta e calcula 49 atributos por transação, usando só
-   transações de minutos anteriores:
+2. **Atributos.** O sistema mantém o estado de cada conta e calcula os atributos de cada transação, usando só
+   transações de minutos anteriores. São 49 no modelo do IBM e 34 no brasileiro, que agrupa os formatos de
+   pagamento em categorias comuns e não usa a identidade da moeda:
    - contagens e somas em janelas de 6, 24 e 72 h;
    - tempo desde o último recebimento;
    - desvio do valor;
    - se o par de contas é novo;
    - quantas contrapartes distintas cada conta tem;
    - formato de pagamento e moeda.
-3. **Modelo.** Um Random Forest (scikit-learn, 100 árvores) devolve um valor de 0 a 1. Ele não é uma
+3. **Modelo.** Cada análise usa o modelo do cenário cujo treino viu os formatos de pagamento de mais linhas do
+   arquivo (RN-M13): o do IBM AML ou o brasileiro. Os dois são Random Forest (scikit-learn, 100 árvores) e devolvem
+   um valor de 0 a 1. Ele não é uma
    probabilidade calibrada: o painel o converte numa escala de prioridade de 0 a 1000, em que **701 corresponde
-   exatamente ao limiar de alerta** escolhido na validação.
+   exatamente ao limiar de alerta** escolhido na validação de cada modelo.
 4. **Investigação.** Os resultados ficam num SQLite por análise. O painel filtra e pagina no servidor, ordena
    as contas pela quantidade de alertas e desenha a rede da conta em foco, salto a salto, mostrando quais
    repasses têm horários compatíveis.
@@ -157,11 +162,12 @@ python -m venv .venv
 .venv/bin/python src/servidor.py
 ```
 
-Ao iniciar, o servidor instala o modelo de `modelos/` em `artefatos_ml/` (pasta de trabalho, fora do Git) e
-confere o SHA-256. Saída esperada:
+Ao iniciar, o servidor instala os modelos de `modelos/` em `artefatos_ml/` (pasta de trabalho, fora do Git) e
+confere o SHA-256 de cada um. Saída esperada, além das linhas das bibliotecas:
 
 ```
-[OK] Modelo de ML pronto: lavagem-20261102T083253Z (instalado agora a partir de modelos/); 49 atributos; limiar de alerta 0.0910.
+[OK] Modelo de ML pronto (cenário estrangeiro): lavagem-20261102T083253Z (instalado agora a partir de modelos/); 49 atributos; limiar de alerta 0.0910.
+[OK] Modelo de ML pronto (cenário brasileiro): lavagem-brasil-20261209T220530Z (instalado agora a partir de modelos/); 34 atributos; limiar de alerta 0.2444.
 ```
 
 </details>
@@ -208,7 +214,7 @@ colunas extras são guardadas sem entrar no modelo. Regras completas no
 
 ## Resultados do modelo
 
-O modelo distribuído (`lavagem-20261102T083253Z`) foi medido em dois conjuntos sintéticos do IBM AML. Os dois são
+O modelo do cenário estrangeiro (`lavagem-20261102T083253Z`) foi medido em dois conjuntos sintéticos do IBM AML. Os dois são
 mundos simulados diferentes, com contas diferentes:
 
 | métrica | teste do HI-Small | LI-Small inteiro |
@@ -235,6 +241,23 @@ mundos simulados diferentes, com contas diferentes:
   mundo simulado só.
 - **Dados sintéticos** não se transferem automaticamente para dados reais.
 
+### Modelo do cenário brasileiro
+
+O modelo brasileiro (`lavagem-brasil-20261209T220530Z`, 34 atributos, limiar 0,2444) foi treinado em três mundos
+do gerador brasileiro da equipe (versão 0.3.0) e medido **uma vez**, com registro antes, em cinco mundos que nunca
+tinham sido consultados (901 a 905, 481.320 transações):
+
+| métrica | modelo brasileiro | modelo do IBM nos mesmos mundos |
+|---|---|---|
+| Average precision sem a continuação de tentativas (métrica principal) | **0,447** (intervalo de 95%: 0,407 a 0,502; 5 sementes: 0,420 a 0,447) | 0,018 |
+| Average precision inteira | 0,504 | 0,023 |
+| Precisão no limiar (score 701) | 0,780: 2.438 de 3.127 alertas eram lavagem | nenhum alerta |
+| Recall no limiar | 0,435; 0,004 nas transferências isoladas, sem tipologia | 0 |
+| Fonte | [relatório da confirmação](pesquisa/trilha_modelo/CONFIRMACAO_BR_RELATORIO.md) | |
+
+**Como ler estes números:** os mundos de confirmação vêm do mesmo gerador do treino. Os números mostram o quanto as
+regras do gerador são aprendíveis, não o desempenho num banco. O modelo não é de um banco brasileiro.
+
 Os dez problemas conhecidos no treino e na avaliação, e o plano para corrigi-los, estão na
 [trilha de melhoria do modelo](docs/projeto/TRILHA_DO_MODELO.md).
 
@@ -251,7 +274,7 @@ NodeWatch/
 ├── iniciar.bat, iniciar.sh  início com um comando (Windows / Linux e macOS)
 ├── src/                     servidor, painel (API, pipeline, SQLite, score, sessão, assistente), ml/ e treino/
 ├── interface/               painel do analista (React 18 sem build)
-├── modelos/                 modelo distribuído, manifesto com SHA-256, metadados e avaliação
+├── modelos/                 modelos distribuídos (o do IBM na raiz, o brasileiro em brasil/), manifestos, metadados e avaliação
 ├── dados/exemplos/          transações inventadas para testar o painel
 ├── testes/                  pytest: painel, ml e documentação
 ├── scripts/                 inicializador do Windows, ambiente de teste, exemplos, PDF e imagens do site
@@ -323,7 +346,7 @@ qual é a atual, está no [CHANGELOG](CHANGELOG.md).
 ## Desenvolvimento
 
 ```bash
-python -m pytest -q                       # 511 testes, dados sintéticos, nenhum precisa do HI-Small nem de chave
+python -m pytest -q                       # 513 testes, dados sintéticos, nenhum precisa do HI-Small nem de chave
 python -m pytest -q testes/documentacao   # links, documentação contra o código, imagens do site, termos proibidos
 python scripts/ambiente_teste.py          # painel de teste em http://127.0.0.1:5001/, numa pasta isolada (artefatos_teste/)
 python -m src.treino.cli --help           # auditar, treinar, avaliar, prever, relatorio (precisa do HI-Small)

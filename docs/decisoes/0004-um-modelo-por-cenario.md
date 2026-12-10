@@ -1,5 +1,15 @@
 # 0004 · Um modelo por cenário: estrangeiro e brasileiro
 
+**Nota de 09/12/2026, etapa 4 feita:** o C1 congelado foi distribuído em `modelos/brasil/`, sem novo treino, com
+os três arquivos gerados por `--preparar-distribuicao --cenario brasil` e a avaliação da confirmação em
+`resultados/` (RN-M11-v2). A versão é `lavagem-brasil-20261209T220530Z`. O arquivo regravado tem outro SHA-256, mas
+dá os mesmos scores do congelado nos mundos 901 a 905 (diferença máxima de 3e-16). No ambiente de teste, um arquivo
+do gerador usou o modelo brasileiro, e o arquivo IBM de 5 mil transações continuou com o modelo do IBM e os mesmos
+143 alertas. O painel passou a mostrar também a AP sem continuação nas métricas históricas, quando o modelo a tem, e
+o Assistente cita os dados de treino do modelo da análise. O porquê da RN-P03 e a ressalva da RN-C01 passaram a
+citar o gerador. Pela seção "Ordem", a mudança abre a versão MAIOR, que a equipe fecha quando pedir. A apresentação e
+o site ainda descrevem um modelo só.
+
 **Nota de 09/12/2026, etapa 3 feita:** a [confirmação única](../../pesquisa/trilha_modelo/CONFIRMACAO_BR_RELATORIO.md) rodou como registrada. O C1 congelado passou
 nas três condições:
 - nos mundos 901 a 905 juntos, AP sem continuação de 0,447, contra 0,018 do modelo do IBM;

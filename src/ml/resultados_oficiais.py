@@ -92,7 +92,7 @@ def avaliacao_oficial(raiz: Path, cenario: str = cn.PADRAO) -> Dict[str, Any]:
         for parte in ("teste", "cauda"):
             p = aval.get(parte) or {}
             bloco[parte] = {}
-            for ref in ("modelo", "baseline_prevalencia", "baseline_formato"):
+            for ref in ("modelo", "modelo_sem_continuacao", "baseline_prevalencia", "baseline_formato"):
                 if ref in p:
                     bloco[parte][ref] = {k: v for k, v in p[ref].items() if k != "curva_pr_resumida"}
             if "padroes" in p:

@@ -218,3 +218,19 @@ def test_manifesto_do_repositorio_confere_com_o_modelo_distribuido():
     assert arq.stat().st_size == m["bytes"] and pv.sha256(arq) == m["sha256"]
     assert pv.sha256(pv.RAIZ / pv.PASTA_DISTRIBUIDA / pv.NOME_METADADOS) == m["sha256_metadados"]
     assert m["lavagem"]["colunas"] == 49 and m["download"]["url"].startswith("https://")
+
+
+def test_manifesto_do_modelo_brasileiro_confere_com_o_arquivo_distribuido():
+    """Etapa 4 da decisão 0004: o C1 congelado na BR1 e confirmado nos mundos 901 a 905, em modelos/brasil/."""
+    from src.ml import cenarios as cn
+    m = pv.ler_manifesto(pv.RAIZ, cn.BRASIL)
+    pasta = cn.pasta_distribuida(pv.RAIZ, cn.BRASIL)
+    arq = pasta / pv.NOME_MODELO
+    assert m["cenario"] == cn.BRASIL and arq.stat().st_size == m["bytes"] and pv.sha256(arq) == m["sha256"]
+    assert pv.sha256(pasta / pv.NOME_METADADOS) == m["sha256_metadados"]
+    assert m["lavagem"]["versao"] == "lavagem-brasil-20261209T220530Z" and m["lavagem"]["colunas"] == 34
+    assert m["lavagem"]["representacao"] == "G2" and m["download"]["url"].endswith("/modelos/brasil/modelo_unificado.joblib")
+    aval = json.loads((pasta / "resultados" / "avaliacao_lavagem.json").read_text(encoding="utf-8"))
+    assert aval["versao"] == m["lavagem"]["versao"]
+    assert [x["semente"] for x in aval["teste"]["mundos"]] == [901, 902, 903, 904, 905]
+    assert round(aval["teste"]["modelo_sem_continuacao"]["average_precision"], 3) == 0.447

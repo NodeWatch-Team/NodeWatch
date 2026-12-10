@@ -208,9 +208,9 @@ A conversão (`src/painel/score.py`) é linear por partes, ancorada no limiar:
 | limiar | 701 |
 | 1 | 1000 |
 
-O score de 0 a 1000 é um índice, não probabilidade de lavagem nem de fraude. A tela mostra o limiar original (0,0910 no modelo atual) e o trecho do score original de cada faixa: baixa de 0 a 0,0391, intermediária de 0,0391 a 0,0910, alta de 0,0910 a 1.
+O score de 0 a 1000 é um índice, não probabilidade de lavagem nem de fraude. A tela mostra o limiar original do modelo usado na análise e o trecho do score original de cada faixa. No modelo do IBM, o limiar é 0,0910: baixa de 0 a 0,0391, intermediária de 0,0391 a 0,0910, alta de 0,0910 a 1. No modelo brasileiro, o limiar é 0,2444: baixa de 0 a 0,1049, intermediária de 0,1049 a 0,2444, alta de 0,2444 a 1.
 
-Consequências testadas: a conversão é monótona; score ≥ 701 equivale exatamente a alerta; scores de modelos com limiares diferentes não são comparáveis entre si (o limiar fica no manifesto). O score bruto aparece nos detalhes.
+Consequências testadas: a conversão é monótona; score ≥ 701 equivale exatamente a alerta; scores de modelos com limiares diferentes não são comparáveis entre si, inclusive os do modelo do IBM e os do brasileiro (o modelo e o limiar ficam no manifesto). O score bruto aparece nos detalhes.
 
 | faixa | intervalo | recomendação |
 |---|---|---|

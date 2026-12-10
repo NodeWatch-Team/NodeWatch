@@ -49,7 +49,7 @@ A ideia original vem da disciplina de Teoria dos Grafos. Um grafo é um conjunto
 | Componente | Situação | Observação |
 |---|---|---|
 | Painel do analista (envio, validação, análise, investigação, desempenho, logs) | Implementado e verificado | `http://127.0.0.1:5000/`, funciona sem chave de API. |
-| Modelo de lavagem (Random Forest) | Implementado e verificado | Distribuído em `modelos/`, instalado com conferência de SHA-256. Medido só em dados sintéticos. |
+| Modelo de lavagem (Random Forest) | Implementado e verificado | Um por cenário: o do IBM AML em `modelos/` e, desde 09/12/2026, o brasileiro em `modelos/brasil/`. Instalados com conferência de SHA-256. Medidos só em dados sintéticos. |
 | Grafo da conta em foco | Implementado e verificado | Consulta ao SQLite da análise; até 3 saltos. |
 | Treino e avaliação | Implementado; **não refeito** para este manual | Só pela linha de comando, com o HI-Small. |
 | Assistente de dúvidas (Sentinel AI) | Modo local verificado; **com chave real, não verificado** | O modelo de linguagem é externo e opcional. |
@@ -77,7 +77,7 @@ Exemplo: você tem um arquivo de transações e quer saber quais merecem atenç�
 3. **Você clica em Analisar.** Só agora o trabalho começa, em cinco etapas que a tela acompanha.
 4. **O sistema põe as transações em ordem de tempo** e cria um estado vazio das contas, só desta análise.
 5. **Para cada transação, calcula atributos.** Atributos são números que descrevem o contexto: quanto essa conta enviou nas últimas 24 horas, se o destino é novo, se o valor foge do costume dela. Só entra o que aconteceu **antes** daquele minuto.
-6. **O modelo dá uma nota.** O modelo já treinado recebe os 49 atributos e devolve um número entre 0 e 1. Nada é treinado aqui.
+6. **O modelo dá uma nota.** O modelo já treinado recebe os atributos e devolve um número entre 0 e 1. Nada é treinado aqui. O modelo é o do cenário do arquivo, escolhido pelos formatos de pagamento: o do IBM AML, com 49 atributos, ou o brasileiro (PIX, TED, boleto), com 34.
 7. **A nota vira um score de 0 a 1000.** A partir de 701 (o limiar do modelo), a transação vira **alerta** e ganha motivos conferíveis.
 8. **Tudo é gravado** num banco SQLite da análise, e o estado das contas avança. Atualizar o estado não é treinar: o modelo não muda.
 9. **Você investiga** na visão geral, nas contas prioritárias, no grafo e na tabela. Filtrar e paginar consultam o que foi gravado, sem refazer nenhum cálculo.
@@ -373,6 +373,8 @@ Sem ganho, os dois ficaram de fora, e o código da linha de comando saiu do repo
 
 Sem custos de erro fornecidos, o limiar usa o máximo F1. Com custos ou capacidade de investigação, o critério poderia ser outro.
 
+**Modelo do cenário brasileiro** (desde 09/12/2026, [decisão 0004](../decisoes/0004-um-modelo-por-cenario.md)): a mesma Random Forest, versão `lavagem-brasil-20261209T220530Z`, treinada em três mundos do gerador brasileiro da equipe (0.3.0). A entrada são 34 atributos: os desta seção, com o formato trocado por uma categoria comum (PIX e ACH são "transferência de varejo", por exemplo) e sem as colunas de identidade da moeda. O limiar é 0,2444, também o máximo F1 na validação. Cada análise usa o modelo do cenário cujo treino viu os formatos de mais linhas do arquivo (RN-M13). Os números estão na seção 13.8.
+
 ## 8.4 Score de 0 a 1000
 
 O valor bruto não é probabilidade: as transações com valor entre 0,1 e 0,2 foram lavagem em 65% dos casos, e o limiar é cerca de 0,09. Multiplicar por 1000 colocaria todo alerta na faixa baixa. Por isso a escala é **linear por partes, ancorada no limiar** `l` (`src/painel/score.py`):
@@ -398,7 +400,7 @@ Nenhuma tela nem rota da API treina. Atualizar o estado de uma conta não muda o
 
 ![Figura 5 — O artefato distribuído: um codificador e uma cabeça.](../img/modelo_unificado.svg)
 
-- `modelos/modelo_unificado.joblib` (3,0 MB) e `modelos/MANIFESTO_MODELO.json` (SHA-256, versões das bibliotecas, origem e licença dos dados) vêm no repositório. A avaliação deste modelo fica em `modelos/resultados/`.
+- `modelos/modelo_unificado.joblib` (3,0 MB) e `modelos/MANIFESTO_MODELO.json` (SHA-256, versões das bibliotecas, origem e licença dos dados) vêm no repositório. A avaliação deste modelo fica em `modelos/resultados/`. O modelo brasileiro tem os mesmos arquivos em `modelos/brasil/` (3,2 MB), com manifesto próprio.
 - Ao iniciar, `src/ml/provisionamento.py` confere as bibliotecas (scikit-learn igual; NumPy, pandas e joblib na mesma versão principal), copia o modelo para `artefatos_ml/` só se o SHA-256 conferir (ou o baixa e confere) e faz uma previsão de teste. Uma cópia de versão distribuída anterior é trocada sozinha; um modelo treinado na própria máquina nunca é sobrescrito.
 - O nome "unificado" vem da versão anterior, que também guardava as cabeças do módulo de telemetria de rede, removidas em 17/11/2026 sem alterar a cabeça de lavagem (scores idênticos, conferidos em 100 mil linhas e em análises de 5 mil e 200 mil transações).
 
@@ -590,6 +592,22 @@ O painel mede e mostra, em cada análise, o tempo por etapa, a vazão, a latênc
 ## 13.7 Próximos passos de maior valor
 
 Reservar um período novo (por exemplo o HI-Medium) e medir uma vez candidatos congelados pela validação, incluindo o XGBoost; obter custos de erro e capacidade de investigação para escolher o limiar; revisar os limites dos motivos.
+
+## 13.8 Modelo do cenário brasileiro
+
+**Origem:** `modelos/brasil/resultados/avaliacao_lavagem.json` e o [relatório da confirmação](../../pesquisa/trilha_modelo/CONFIRMACAO_BR_RELATORIO.md), execução de **09/12/2026**, artefato `lavagem-brasil-20261209T220530Z`.
+
+O modelo foi escolhido na BR1, nos mundos de desenvolvimento do gerador, e medido **uma vez**, com registro antes, em cinco mundos nunca consultados (901 a 905 do gerador 0.3.0, dias 36 a 56, 481.320 transações, 5.609 de lavagem).
+
+| Medida | Modelo brasileiro | Modelo do IBM nos mesmos mundos |
+|---|---|---|
+| AP sem a continuação de tentativas iniciadas antes do período (métrica principal) | **0,447** (intervalo de 95%: 0,407 a 0,502; 5 sementes: 0,420 a 0,447) | 0,018 |
+| AP inteira | 0,504 | 0,023 |
+| Precisão no limiar | 0,780 (2.438 de 3.127 alertas) | sem alerta |
+| Recall no limiar | 0,435 | 0 |
+| Recall nas transferências isoladas, sem tipologia | 0,004 | 0 |
+
+O modelo do IBM não dá nenhum alerta nesses mundos, e por isso o cenário brasileiro precisa do próprio modelo. Os mundos de confirmação vêm do mesmo gerador do treino: os números mostram o quanto as regras do gerador são aprendíveis, não o desempenho num banco. O modelo não é de um banco brasileiro.
 
 # 14 Referência técnica e reprodução
 

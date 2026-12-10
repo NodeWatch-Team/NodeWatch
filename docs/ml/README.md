@@ -16,7 +16,7 @@ treino: mude o gerador, não o arquivo. Manual completo do sistema:
 | `exemplos/` | Amostra de previsões e relatórios de inferência | copiado de `artefatos_ml/` |
 | `resultados/` | Auditoria dos dados do HI-Small em JSON | copiado de `artefatos_ml/` |
 
-Uma tarefa, em scikit-learn: a cabeça `lavagem`, com o preparador `financeiro`, salva em um único artefato (`modelos/modelo_unificado.joblib`, instalado em `artefatos_ml/`).
+Uma tarefa, em scikit-learn: a cabeça `lavagem`, com o preparador `financeiro`, salva em um único artefato (`modelos/modelo_unificado.joblib`, instalado em `artefatos_ml/`). O modelo do cenário brasileiro tem o próprio artefato, em `modelos/brasil/` (instalado em `artefatos_ml/brasil/`).
 
 | cabeça | dados | saída | status |
 | --- | --- | --- | --- |
@@ -94,6 +94,10 @@ dos mundos do gerador (`pesquisa/gerador_brasil/gerar_dados.py --saida <pasta>`)
 - `avaliar --cenario brasil` mede o modelo congelado, uma vez, nos mundos de `mundos_avaliacao`, a partir do mesmo
   dia de corte. Mundo que entrou no treino é recusado;
 - os mundos de confirmação (901 a 905 do gerador 0.3.0) nunca entram no treino e só são gerados depois do registro.
+
+O modelo brasileiro distribuído (`lavagem-brasil-20261209T220530Z`, em `modelos/brasil/`) foi treinado assim nos
+mundos 301, 303 e 304 e medido uma vez nos mundos 901 a 905, com AP sem continuação de 0,447
+([confirmação](../../pesquisa/trilha_modelo/CONFIRMACAO_BR_RELATORIO.md)).
 
 ```bash
 python -m src.treino.cli prever --tarefa lavagem --entrada transacoes.csv --historico HI-Small_Trans.zip --saida previsoes_lavagem.csv

@@ -289,6 +289,8 @@ def test_metricas_historicas_separadas_das_contagens_atuais(cliente, analise, tm
     assert hi["arquivo_gravado_em"] and "não é uma avaliação inédita" in hi["ressalva"]
     teste = hi["conjuntos"][0]
     assert (teste["precisao"], teste["recall"], teste["f1"], teste["average_precision"]) == (0.6, 0.4, 0.48, 0.46)
+    # sem a AP sem continuação gravada (caso do modelo do IBM), não aparece a linha dela
+    assert "teste_sem_continuacao" not in [c["id"] for c in hi["conjuntos"]]
     assert teste["transacoes"] == 1000 and "2022-09-09" in teste["periodo"]
     assert m["do_dataset"]["precisao"] == pytest.approx(0.8)  # não se confunde com a histórica (0,6)
 

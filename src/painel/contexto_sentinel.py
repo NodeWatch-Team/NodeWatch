@@ -45,8 +45,14 @@ LIMITES = [
     "Horário compatível entre transações no grafo não prova que é o mesmo dinheiro.",
     "Cada análise começa sem histórico anterior ao arquivo: contas com menos de 72 h observadas têm atributos "
     "incompletos (historico_incompleto).",
-    "O modelo foi treinado e avaliado em dados sintéticos (IBM AML HI-Small); desempenho em dados reais é desconhecido.",
 ]
+
+
+def limites(cenario: Optional[str] = None) -> List[str]:
+    """:data:`LIMITES` mais a origem dos dados de treino do modelo do cenário (RN-C01), que muda com o modelo usado."""
+    cen = cn.CENARIOS.get(cenario or cn.PADRAO) or cn.CENARIOS[cn.PADRAO]
+    return [*LIMITES, f"O modelo usado (cenário {cen.nome}) foi treinado e avaliado em {cen.dados}; desempenho em "
+                      "dados reais é desconhecido."]
 
 _importancias_cache: Dict[str, List[Dict[str, Any]]] = {}
 
@@ -101,7 +107,7 @@ def montar(manifesto: Optional[Dict[str, Any]], conexao: Optional[Callable[[], A
         "tela": "Painel do analista do NodeWatch (nova interface); o assistente se chama 'Assistente de dúvidas'.",
         "escala_do_score": {"faixas": sc.FAIXAS, "score_de_alerta": sc.SCORE_ALERTA, "aviso": sc.AVISO_FAIXAS},
         "regra_contas_de_maior_risco": arm.REGRA_CONTAS,
-        "limites": LIMITES,
+        "limites": limites(cenario),
     }
     if modelo is not None:
         cab = modelo.cabeca("lavagem")

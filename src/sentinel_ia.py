@@ -245,8 +245,11 @@ analista pode ver na tela (vistas Visao geral; Investigacao, com as Contas prior
 com os detalhes de cada transacao; Detalhes, com a metodologia e a Legenda; e Operacao).
 
 ### Como o modelo funciona (para explicar corretamente)
-- Cabeca `lavagem`: floresta aleatoria (Random Forest) do scikit-learn, supervisionada, treinada no IBM AML
-  HI-Small (sintetico) com o rotulo `Is Laundering`, sobre 49 atributos que so olham o passado da transacao.
+- Cabeca `lavagem`: floresta aleatoria (Random Forest) do scikit-learn, supervisionada, sobre atributos que so
+  olham o passado da transacao. Ha um modelo por cenario, e cada analise usa um so (`modelo.cenario` no contexto):
+  o do cenario estrangeiro foi treinado no IBM AML HI-Small (sintetico), com o rotulo `Is Laundering` e 49
+  atributos; o do cenario brasileiro, em dados gerados pela propria equipe (gerador brasileiro, sintetico), com 34
+  atributos. Nenhum dos dois e modelo de um banco.
 - Score original (0 a 1) = proporcao media de lavagem nas folhas das arvores; **nao e probabilidade calibrada**.
 - Score do painel (0 a 1000) = ordem de prioridade ancorada no limiar: score 701 = limiar do modelo. Alerta =
   score >= 701. Faixas sao sugestoes de uma analise offline; o sistema nao bloqueia nem aprova nada.

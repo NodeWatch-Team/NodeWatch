@@ -150,8 +150,20 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
   e recusa os mundos de confirmação (901 a 905 do gerador 0.3.0). A avaliação só aceita mundos que não entraram no
   treino, e o painel mostra essas métricas como "mundos de avaliação do gerador". A grade ganhou a opção
   `referencia`, só com a Random Forest do modelo distribuído, que é o padrão do cenário brasileiro.
+- **Modelo do cenário brasileiro distribuído** (R40, etapa 4 da
+  [decisão 0004](docs/decisoes/0004-um-modelo-por-cenario.md)), em `modelos/brasil/`:
+  `lavagem-brasil-20261209T220530Z`, com 34 atributos e limiar 0,2444 (= score 701). É o candidato da BR1, sem
+  novo treino, confirmado uma vez nos mundos 901 a 905 do gerador 0.3.0: AP sem continuação de 0,447 (intervalo de
+  0,407 a 0,502), precisão 0,780 e recall 0,435 no limiar. Um arquivo com PIX, TED, boleto, cartão e espécie passa a
+  usar esse modelo; com o modelo do IBM, ele não recebia nenhum alerta. Um arquivo do IBM AML continua com o modelo
+  do IBM e os mesmos scores. O início do servidor mostra uma linha para cada modelo.
 
 ### Alterado
+- Métricas históricas do painel (Operação): quando a avaliação do modelo traz a AP sem a continuação de tentativas,
+  ela aparece num conjunto próprio, marcado como métrica principal (RN-M09-v2). Hoje isso vale para o modelo
+  brasileiro; as do modelo do IBM não mudam.
+- Assistente de dúvidas: o contexto e as instruções do Sentinel AI citam os dados de treino do modelo usado na
+  análise, e não mais só o HI-Small (RN-C01).
 - Gerador brasileiro 0.2.0 (R38). Cada tentativa de lavagem tem duração própria, de horas a três semanas: na 0.1.0,
   quatro tipologias se espalhavam pelo período inteiro, e de 73% a 88% dos positivos da validação eram continuação
   de tentativas. Agora são 16% no mundo de conferência. Também gera transferências de lavagem isoladas, sem
@@ -199,6 +211,10 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
   gerar os mundos 901 a 905, resultado e [relatório](pesquisa/trilha_modelo/CONFIRMACAO_BR_RELATORIO.md). O
   candidato congelado na BR1 passou, com AP sem continuação de 0,447 contra 0,018 do modelo do IBM, que não deu
   nenhum alerta nesses mundos. A distribuição é a etapa 4. O modelo distribuído não mudou.
+- Com a distribuição do modelo brasileiro, o README, o documento principal, o CONTEXTO, o estado de funcionamento, o
+  manual (1.3, passo 6, 8.3, 8.6 e a nova 13.8), o guia do painel, o README de ML, o de `modelos/` e o `CLAUDE.md`
+  passaram a citar os dois modelos. A apresentação, o site e os PDFs ainda descrevem um modelo só. O
+  `.gitattributes` protege o fim de linha dos arquivos de `modelos/brasil/`.
 
 ### Regras e decisões
 - [Decisão 0003](docs/decisoes/0003-protocolo-de-treino-e-avaliacao.md), de 09/12/2026: a RN-M08 e a RN-M09 foram
@@ -208,6 +224,8 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
   estrangeiro e brasileiro. A RN-M11 foi substituída pela RN-M11-v2, e foi criada a RN-M13, a escolha do modelo pelos
   formatos de pagamento do arquivo. A RN-M13 foi implementada no mesmo dia (veja "Adicionado"); o modelo
   distribuído não mudou.
+- Com o modelo brasileiro distribuído (etapa 4 da decisão 0004), o porquê da RN-P03 e a ressalva da RN-C01 passaram
+  a citar também o gerador da equipe, como a decisão previa. O texto das regras não mudou de sentido.
 - Até a decisão 0003, tudo aqui era de classe B (versão 1.1.0). As decisões 0003 e 0004 são de classe C, que sobe o número MAIOR
   e, pela seção "Como atualizar", fecha uma versão própria. A equipe escolhe ao fechar: a 1.1.0 com as mudanças de
   classe B e depois a 2.0.0 com a decisão, ou tudo junto na 2.0.0.
@@ -217,8 +235,11 @@ Deixe de fora as partes sem conteúdo, menos "Regras e decisões" e "Ao atualiza
   usa `true` e precisa de `padroes` configurado.
 - Quem treina o modelo brasileiro: gere os mundos com `pesquisa/gerador_brasil/gerar_dados.py --saida <pasta>` e
   aponte `[brasil].mundos_treino` e `mundos_avaliacao` para as pastas. O `ml_config.exemplo.toml` mostra a seção.
-- Quem usa: nada muda enquanto houver só o modelo do IBM. Um modelo brasileiro em `artefatos_ml/brasil/` passa a ser
-  usado nos arquivos com formatos brasileiros. As análises gravadas antes abrem normalmente, sem o cenário.
+- Quem usa: depois de atualizar o repositório, o próximo início do servidor (ou
+  `python -m src.ml.provisionamento`) instala o modelo brasileiro em `artefatos_ml/brasil/`, conferido pelo SHA-256.
+  Sem o arquivo, ele é baixado de `NODEWATCH_MODELO_URL_BRASIL` ou do endereço do manifesto. Um modelo brasileiro
+  treinado na própria máquina em `artefatos_ml/brasil/` não é sobrescrito. As análises gravadas antes abrem
+  normalmente, e as de arquivos do IBM AML dão os mesmos scores.
 
 ---
 

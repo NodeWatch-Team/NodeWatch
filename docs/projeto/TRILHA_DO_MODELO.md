@@ -4,6 +4,11 @@ Plano para refazer o treino e a avaliação do modelo de lavagem com um protocol
 para aproximar o NodeWatch do que um banco vê de verdade. Junta numa lista só os problemas que hoje estão espalhados
 em vários relatórios, diz o efeito de cada um e propõe etapas em ordem, cada uma com critério de pronto.
 
+**Nota de 09/12/2026, noite: modelo brasileiro distribuído.** O C1 congelado foi para `modelos/brasil/` sem novo
+treino (etapa 4 da [decisão 0004](../decisoes/0004-um-modelo-por-cenario.md)). Um arquivo com os formatos do gerador
+passa a usar o modelo brasileiro, e um arquivo do IBM AML continua com o modelo do IBM e os mesmos scores. Os números
+publicados do modelo brasileiro são os da confirmação (0,447), com a ressalva do gerador.
+
 **Nota de 09/12/2026, noite: confirmação feita.** A confirmação única rodou como registrada
 ([relatório](../../pesquisa/trilha_modelo/CONFIRMACAO_BR_RELATORIO.md)). Nos mundos 901 a 905, a AP sem continuação do C1 congelado foi de 0,447, com intervalo de 95%
 de 0,407 a 0,502 e faixa das 5 sementes de 0,420 a 0,447. A do modelo do IBM foi de 0,018, sem nenhum alerta. O C1

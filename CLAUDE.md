@@ -1,9 +1,11 @@
 # NodeWatch: instruções para o Claude Code
 
-Painel local de **priorização de investigações de lavagem de dinheiro**: um Random Forest com 49 atributos
-*point-in-time* dá a cada transação um score de 0 a 1000, e alerta quando o score é 701 ou mais. Também mostra
-motivos verificáveis, contas prioritárias e o grafo da conta em foco. É um protótipo acadêmico, treinado em dados
-sintéticos (IBM AML HI-Small). O sistema **não bloqueia, não aprova e não confirma crime**.
+Painel local de **priorização de investigações de lavagem de dinheiro**: um Random Forest com atributos
+*point-in-time* dá a cada transação um score de 0 a 1000, e alerta quando o score é 701 ou mais. Há um modelo por
+cenário, escolhido pelos formatos de pagamento do arquivo: o do IBM AML (49 atributos) e o brasileiro (34). Também
+mostra motivos verificáveis, contas prioritárias e o grafo da conta em foco. É um protótipo acadêmico, treinado em
+dados sintéticos (IBM AML HI-Small e, no cenário brasileiro, mundos do gerador da equipe). O sistema **não bloqueia,
+não aprova e não confirma crime**.
 
 ## Leia primeiro
 

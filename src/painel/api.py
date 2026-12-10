@@ -777,21 +777,27 @@ def _historicas(c: Dict[str, Any], cenario: Optional[str] = None) -> Dict[str, A
         limites = lav.get("limites") or {}
         conjuntos = []
         mundos = (oficial.get("teste") or {}).get("mundos")  # modelo brasileiro: outros mundos do gerador
-        for nome, rotulo, periodo in (
-            ("teste", "Mundos de avaliação do gerador (não entraram no treino)",
-             ("mundo " if len(mundos) == 1 else "mundos ") + ", ".join(str(x.get("semente")) for x in mundos)
-             + " do gerador "
-             + ", ".join(sorted({str(x.get("versao_gerador")) for x in mundos}))
-             + ", a partir de " + ", ".join(sorted({str(x.get("avaliacao_a_partir_de")) for x in mundos})))
+        periodo_mundos = (("mundo " if len(mundos) == 1 else "mundos ")
+                          + ", ".join(str(x.get("semente")) for x in mundos) + " do gerador "
+                          + ", ".join(sorted({str(x.get("versao_gerador")) for x in mundos}))
+                          + ", a partir de " + ", ".join(sorted({str(x.get("avaliacao_a_partir_de")) for x in mundos}))
+                          if mundos else None)
+        for cid, nome, ref, rotulo, periodo in (
+            ("teste", "teste", "modelo", "Mundos de avaliação do gerador (não entraram no treino)", periodo_mundos)
             if mundos else
-            ("teste", "Teste (período posterior ao treino e à validação)",
+            ("teste", "teste", "modelo", "Teste (período posterior ao treino e à validação)",
              f"de {limites.get('validacao_ate', '?')} até antes de {limites.get('teste_ate', '?')}"),
-            ("cauda", "Cauda (transações após o fim do período regular)",
+            # RN-M09-v2: a métrica principal, sem as tentativas iniciadas antes do período (só se foi gravada)
+            ("teste_sem_continuacao", "teste", "modelo_sem_continuacao",
+             ("Mundos de avaliação do gerador" if mundos else "Teste")
+             + ", sem a continuação de tentativas iniciadas antes do período (métrica principal)",
+             periodo_mundos or f"de {limites.get('validacao_ate', '?')} até antes de {limites.get('teste_ate', '?')}"),
+            ("cauda", "cauda", "modelo", "Cauda (transações após o fim do período regular)",
              f"a partir de {limites.get('inicio_cauda', '?')}"),
         ):
-            mod = (oficial.get(nome) or {}).get("modelo")
+            mod = (oficial.get(nome) or {}).get(ref)
             if mod:
-                conjuntos.append({"id": nome, "nome": rotulo, "periodo": periodo, "transacoes": mod.get("n"),
+                conjuntos.append({"id": cid, "nome": rotulo, "periodo": periodo, "transacoes": mod.get("n"),
                                   "rotuladas_lavagem": mod.get("positivos"), "precisao": mod.get("precisao"),
                                   "recall": mod.get("recall"), "f1": mod.get("f1"),
                                   "average_precision": mod.get("average_precision"), "limiar": mod.get("limiar")})

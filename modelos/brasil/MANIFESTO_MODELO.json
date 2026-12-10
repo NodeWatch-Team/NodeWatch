@@ -1,0 +1,51 @@
+{
+  "formato_manifesto": 1,
+  "cenario": "brasil",
+  "artefato": "modelo_unificado.joblib",
+  "sha256": "3455da53c8e430fca45a52c5eb28b20f88e64d87183d261baf9027307becddf2",
+  "sha256_anteriores": [],
+  "bytes": 3203804,
+  "metadados": "metadados_modelo.json",
+  "sha256_metadados": "93bc8524ffba65b5b5ce89d5a55d34ec661a59bab47b6128b47ced82e22bf260",
+  "salvo_em": "2026-12-09T22:05:30+00:00",
+  "preparado_em": "2026-12-09T23:44:12+00:00",
+  "lavagem": {
+    "versao": "lavagem-brasil-20261209T220530Z",
+    "familia": "random_forest",
+    "params": {
+      "n_estimators": 100,
+      "min_samples_leaf": 50,
+      "max_samples": 0.5
+    },
+    "colunas": 34,
+    "limiar_alerta": 0.2444042540816969,
+    "representacao": "G2",
+    "treinado_ate": "2025-07-07",
+    "sha256_dados_treino": null
+  },
+  "formatos_vistos": [
+    "Boleto",
+    "Cartão",
+    "Espécie",
+    "PIX",
+    "TED"
+  ],
+  "outras_cabecas": {},
+  "dependencias": {
+    "python": "3.15.2",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "joblib": "1.6.0"
+  },
+  "politica_compatibilidade": "scikit-learn igual; numpy, pandas e joblib na mesma versão principal",
+  "dados_de_treino": {
+    "nome": "Mundos do gerador brasileiro da equipe NodeWatch (sintético)",
+    "fonte": "pesquisa/gerador_brasil (versão e mundos nos metadados do modelo)",
+    "licenca": "dados gerados pela própria equipe, sem dados de terceiros"
+  },
+  "licenca_do_modelo": "Os dados de treino foram gerados pela própria equipe; não há licença de terceiros.",
+  "download": {
+    "url": "https://raw.githubusercontent.com/NodeWatch-Team/NodeWatch/main/modelos/brasil/modelo_unificado.joblib"
+  }
+}

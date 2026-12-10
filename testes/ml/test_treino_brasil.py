@@ -133,6 +133,11 @@ def test_avaliacao_mede_outro_mundo_e_o_painel_le_o_resultado(projeto: Path):
     h = api._historicas({"raiz": projeto}, "brasil")
     assert h["cenario"] == "brasil" and h["conjuntos"][0]["nome"].startswith("Mundos de avaliação do gerador")
     assert h["conjuntos"][0]["periodo"] == f"mundo 12 do gerador {g.VERSAO}, a partir de 2025-06-11"
+    # RN-M09-v2: a AP sem continuação aparece ao lado, com as mesmas transações menos as excluídas
+    sem = h["conjuntos"][1]
+    assert sem["id"] == "teste_sem_continuacao" and "métrica principal" in sem["nome"]
+    assert sem["average_precision"] == t["modelo_sem_continuacao"]["average_precision"]
+    assert sem["transacoes"] == t["modelo_sem_continuacao"]["n"] and sem["periodo"] == h["conjuntos"][0]["periodo"]
 
 
 def test_mundo_de_confirmacao_nao_entra_no_treino(mundos: Path, tmp_path: Path, capsys):

@@ -3,19 +3,21 @@
 Resumo curto para entender o projeto ou para colar no início de uma conversa com um assistente de IA. Para os
 detalhes, veja o [documento principal](../DOCUMENTO_PRINCIPAL.md).
 
-**Atualizado em 08/12/2026.**
+**Atualizado em 09/12/2026.**
 
 ## O que é
 
 O NodeWatch é um **painel local de priorização de investigações de lavagem de dinheiro**. A pessoa analista envia
-um arquivo de transações (CSV ou ZIP). Um Random Forest com 49 atributos calculados só com o passado pontua cada
-transação de 0 a 1000. O painel então mostra:
+um arquivo de transações (CSV ou ZIP). Um Random Forest com atributos calculados só com o passado pontua cada
+transação de 0 a 1000. Há um modelo por cenário, escolhido pelos formatos de pagamento do arquivo: o do IBM AML, com
+49 atributos, e o brasileiro, com 34. O painel então mostra:
 - os alertas (score 701 ou mais), com motivos verificáveis;
 - as contas que concentram alertas;
 - o grafo da conta em foco.
 
 O sistema **não bloqueia, não aprova e não confirma crime**: o score é ordem de prioridade, não probabilidade. Foi
-treinado e avaliado em dados **sintéticos** (IBM AML HI-Small).
+treinado e avaliado em dados **sintéticos**: o IBM AML HI-Small e, no cenário brasileiro, dados gerados pela própria
+equipe.
 
 ## Situação
 
@@ -28,7 +30,11 @@ treinado e avaliado em dados **sintéticos** (IBM AML HI-Small).
   errado no treino e o plano para corrigir: [`TRILHA_DO_MODELO.md`](TRILHA_DO_MODELO.md). Na etapa M0 (08/12/2026),
   só a semente do treino mudou a AP de validação de 0,472 a 0,498.
 - Dados brasileiros inventados (PIX, TED, boleto, cartão, espécie) saem do gerador em `pesquisa/gerador_brasil/`. O
-  modelo atual não se transfere para eles.
+  modelo do IBM não serve a eles: nos mundos de confirmação, AP de 0,018 e nenhum alerta.
+- Modelo brasileiro `lavagem-brasil-20261209T220530Z`, com limiar 0,2444 (= score 701), distribuído em 09/12/2026
+  ([decisão 0004](../decisoes/0004-um-modelo-por-cenario.md)). Treinado em três mundos do gerador e medido uma vez em
+  cinco mundos nunca consultados: average precision sem a continuação de tentativas de 0,447, precisão 0,780 e
+  recall 0,435 no limiar. Mostra o quanto as regras do gerador são aprendíveis, não o desempenho num banco.
 - Trajetória:
   - Teoria dos Grafos (Grupo 4, 1º sem/2026);
   - Linguagens Formais e Autômatos (Grupo 1, 2º sem/2026): o autômato foi descartado e o ML foi a entrega;

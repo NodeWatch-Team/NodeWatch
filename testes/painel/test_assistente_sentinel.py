@@ -96,7 +96,15 @@ def test_sentinel_recebe_o_contexto_verificado_da_analise(cliente, analise, com_
     assert ctx["modelo"]["importancias_globais"]["maiores"] == [] and "não a decisão" in ctx["modelo"]["importancias_globais"]["o_que_e"]
     assert ctx["modelo"]["versao"] == "teste-painel-v1"
     assert any("não há explicação por transação" in x for x in ctx["limites"])
+    assert ctx["limites"][-1].startswith("O modelo usado (cenário estrangeiro)") and "HI-Small" in ctx["limites"][-1]
     assert "transacao_em_foco" not in ctx
+
+
+def test_limites_citam_os_dados_de_treino_do_modelo_do_cenario():
+    from src.painel import contexto_sentinel as cs
+    assert "gerador brasileiro" in cs.limites("brasil")[-1] and "HI-Small" not in cs.limites("brasil")[-1]
+    assert "HI-Small" in cs.limites(None)[-1] and cs.limites("brasil")[:-1] == cs.LIMITES
+    assert "cenario brasileiro" in sentinel_ia.PROMPT_PAINEL and "34" in sentinel_ia.PROMPT_PAINEL
 
 
 def test_transacao_em_foco_vai_no_contexto_com_score_e_motivos(cliente, analise, com_chave):
